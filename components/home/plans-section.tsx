@@ -7,10 +7,12 @@ import { PlansCards, type PublicPlans } from "./plans-cards";
 // so a price or a card line changes in one place. Each card's button goes to
 // the Studio's pay-first /join for that plan, with its free trial period.
 // If the Studio can't be read, the section is left out rather than guessed.
+// Re-read every 5 minutes (was an hour): after a Studio release changed the
+// plans on 2026-12-09, the site kept the old cards for up to an hour.
 
 async function readPlans(locale: Locale): Promise<PublicPlans | null> {
   try {
-    const res = await fetch(`${SITE.studioAppUrl}/api/plans/public?lang=${locale}`, { next: { revalidate: 3600 } });
+    const res = await fetch(`${SITE.studioAppUrl}/api/plans/public?lang=${locale}`, { next: { revalidate: 300 } });
     if (!res.ok) return null;
     return (await res.json()) as PublicPlans;
   } catch {

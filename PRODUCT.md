@@ -1,4 +1,4 @@
-> Updated 2026-11-25. Current direction: Coflow is one system for course, coaching and service businesses: payments through her own processor, courses, a membership club, landing pages, email, automations, booking, agreements, CRM and a money screen, with Claude and ChatGPT able to build drafts inside her account. **Courses are live** (since October 2026), on every plan. Content creation (Instagram, YouTube, brand strategy) is no longer the pitch: it was taken off the Studio plans page on 2026-11-21. Sign-up is open, three plans, each with a free trial. The open rewrite and its rules: `docs/landing-rewrite-2026-11.md`. The sections below from September are partly historical: verify any claim against production Studio (`shebossit-cms` `origin/main`) before using it.
+> Updated 2026-11-25. Current direction: Coflow is one system for course, coaching and service businesses: payments through her own processor, courses, a membership club, landing pages, email, automations, booking, agreements, CRM and a money screen, with Claude and ChatGPT able to build drafts inside her account. **Courses are live** (since October 2026), on Online Business and Pro (since 2026-12-11; plans bought before keep them). Content creation (Instagram, YouTube, brand strategy) is no longer the pitch: it was taken off the Studio plans page on 2026-11-21. Sign-up is open, three plans, each with a free trial. The open rewrite and its rules: `docs/landing-rewrite-2026-11.md`. The sections below from September are partly historical: verify any claim against production Studio (`shebossit-cms` `origin/main`) before using it.
 
 # What Coflow actually is
 
@@ -83,7 +83,9 @@ no claims with a number in them unless the number was checked at its source.
 
 ## Commercial state
 
-Sign-up is open. Three plans, each with a free trial (card taken at sign-up): **Starter, Business,
-Pro**. Prices, lines and "soon" flags come from Studio at `GET https://studio.coflow.social/api/plans/public`;
+Sign-up is open. Three plans by the stage of a business (since 2026-12-09), each with a free trial
+(card taken at sign-up): **Freelancer** (working with clients: agreements, hour banks, invoicing),
+**Online Business** (selling knowledge to many: courses, automations, launches, own domain) and
+**Pro** (club, dated chapters, API). Prices, lines and "soon" flags come from Studio at `GET https://studio.coflow.social/api/plans/public`;
 never type a price into the site by hand. Prices are in euros, VAT not included. 0% Coflow fee on
 sales. Beta members keep the price they joined at, so never write "was X, now Y" as an upgrade story.
