@@ -24,7 +24,7 @@ export const LEGAL: Record<"terms" | "privacy", Record<"he" | "en", LegalDoc>> =
  "terms": {
   "he": {
    "title": "תנאי שימוש —Coflow",
-   "updated": "תאריך עדכון אחרון: 29/11/2026",
+   "updated": "תאריך עדכון אחרון: 09/12/2026",
    "blocks": [
     {
      "t": "h2",
@@ -184,7 +184,7 @@ export const LEGAL: Record<"terms" | "privacy", Record<"he" | "en", LegalDoc>> =
     },
     {
      "t": "p",
-     "x": "9.3א תקופת ניסיון: כל מסלול מתחיל בתקופת ניסיון בחינם של 30 יום. פרטי כרטיס האשראי נשמרים בהרשמה, והחיוב הראשון מתבצע רק בתום תקופת הניסיון. ביטול לפני תום תקופת הניסיון, דרך החשבון או בפנייה לתמיכה, מסיים את המנוי ללא חיוב. לאחר החיוב הראשון חל האמור בסעיף 9.3."
+     "x": "9.3א תקופת ניסיון: כל מסלול מתחיל בתקופת ניסיון בחינם של 14 יום. פרטי כרטיס האשראי נשמרים בהרשמה, והחיוב הראשון מתבצע רק בתום תקופת הניסיון. ביטול לפני תום תקופת הניסיון, דרך החשבון או בפנייה לתמיכה, מסיים את המנוי ללא חיוב. לאחר החיוב הראשון חל האמור בסעיף 9.3."
     },
     {
      "t": "p",
@@ -337,7 +337,7 @@ export const LEGAL: Record<"terms" | "privacy", Record<"he" | "en", LegalDoc>> =
   },
   "en": {
    "title": "Terms of Use — Coflow",
-   "updated": "Last updated: 29/11/2026",
+   "updated": "Last updated: 09/12/2026",
    "blocks": [
     {
      "t": "h2",
@@ -497,7 +497,7 @@ export const LEGAL: Record<"terms" | "privacy", Record<"he" | "en", LegalDoc>> =
     },
     {
      "t": "p",
-     "x": "9.3A Free trial: every plan starts with a free trial of 30 days. Your card details are saved at sign-up and the first charge is made only when the trial ends. If you cancel before the trial ends, via the account or by contacting support, the subscription ends and you are not charged. After the first charge, section 9.3 applies."
+     "x": "9.3A Free trial: every plan starts with a free trial of 14 days. Your card details are saved at sign-up and the first charge is made only when the trial ends. If you cancel before the trial ends, via the account or by contacting support, the subscription ends and you are not charged. After the first charge, section 9.3 applies."
     },
     {
      "t": "p",
