@@ -12,7 +12,7 @@ function copy(he: boolean) {
     description: he ? "קופלו (Coflow) היא מערכת לניהול מותג עם AI של SheBossIt (Cyprus) Ltd, שמחברת מוצרים, שיווק, מכירות ולקוחות." : "Coflow is an AI brand-management system by SheBossIt (Cyprus) Ltd, connecting offers, marketing, sales and clients.",
     intro: he ? "קופלו היא מערכת לניהול מותג עם AI, לעסקים שמוכרים ידע ושירותים: קורסים, ליווי, פגישות וסדנאות. היא מחברת את המוצרים, הקורסים, הדפים, המיילים והלקוחות באותה סביבת עבודה, והתשלום עובר בסליקה שלך." : "Coflow is an AI brand-management system for businesses selling knowledge and services: courses, coaching, appointments and workshops. It brings offers, courses, pages, email and clients into one workspace, with payments on your own card processor.",
     context: he ? "המוצר מגדיר מה את מוכרת. הדפים והטפסים מובילים אליו, ואנשי הקשר והעסקאות נשמרים ב-CRM. אפשר לחבר את קופלו לקלוד או ל-ChatGPT ולבקש ממנו לבנות טיוטות של דפים, מיילים, טפסים וקורסים." : "The offer defines what you sell. Pages and forms lead towards it, while contacts and deals stay in your CRM. You can connect Coflow to Claude or ChatGPT and ask it to build drafts of pages, emails, forms and courses.",
-    stage: he ? "ההרשמה לקופלו פתוחה: שלושה מסלולים, ובכל אחד תקופת ניסיון בחינם." : "Sign-up for Coflow is open: three plans, each with a free trial period.",
+    stage: he ? "ההרשמה לקופלו פתוחה: שלושה מסלולים, ובכל אחד 14 ימי ניסיון בחינם." : "Sign-up for Coflow is open: three plans, each with a 14-day free trial.",
   };
 }
 export async function generateMetadata() {

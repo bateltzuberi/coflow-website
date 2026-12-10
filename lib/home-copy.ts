@@ -328,13 +328,13 @@ const he = {
   // (withWaitlist puts them on every Join).
   beta: {
     waitlistCta: "להתחלת תקופת ניסיון בחינם ←",
-    waitlistFine: "שלושה מסלולים, ובכל אחד תקופת ניסיון בחינם.",
+    waitlistFine: "שלושה מסלולים, ובכל אחד 14 ימי ניסיון בחינם.",
     waitlistShort: "להרשמה",
   },
   // The three plans' section (from the Studio, components/home/plans-section.tsx).
   plans: {
     h2: "עסק שלם, דאשבורד אחד.",
-    sub: "שלושה מסלולים, ובכל אחד תקופת ניסיון בחינם. בלי עמלה של קופלו על המכירות.",
+    sub: "שלושה מסלולים, ובכל אחד 14 ימי ניסיון בחינם. בלי עמלה של קופלו על המכירות.",
   },
   footer: {
     links: [
@@ -645,12 +645,12 @@ const en: HomeCopy = {
   },
   beta: {
     waitlistCta: "Start your free trial →",
-    waitlistFine: "Three plans, each with a free trial period.",
+    waitlistFine: "Three plans, each with a 14-day free trial.",
     waitlistShort: "Sign up",
   },
   plans: {
     h2: "A whole business, one dashboard.",
-    sub: "Three plans, each with a free trial. No Coflow fee on your sales.",
+    sub: "Three plans, each with a 14-day free trial. No Coflow fee on your sales.",
   },
   footer: {
     links: [

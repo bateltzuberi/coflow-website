@@ -140,6 +140,6 @@ export function getSolution(slug: string, locale: Locale): DiscoveryPage | null 
 }
 
 export const discoveryLabels = {
-  he: { solutions: "מה אפשר לבנות", guides: "מדריכים", about: "על קופלו", faq: "שאלות נפוצות", details: "איך זה עובד", join: "להרשמה", academy: "הסבר מפורט באקדמיה", related: "עוד בקופלו", availability: "קופלו פתוחה להרשמה. בדקי את זמינות היכולות לפני הצטרפות.", home: "בית", joinClosed: "להרשמה", availabilityClosed: "ההרשמה פתוחה: שלושה מסלולים, ובכל אחד תקופת ניסיון בחינם." },
-  en: { solutions: "What you can build", guides: "Guides", about: "About Coflow", faq: "Common questions", details: "How it works", join: "Sign up", academy: "Detailed instructions in the Academy", related: "More in Coflow", availability: "Coflow is open for sign-up. Confirm feature availability before joining.", home: "Home", joinClosed: "Sign up", availabilityClosed: "Sign-up is open: three plans, each with a free trial period." },
+  he: { solutions: "מה אפשר לבנות", guides: "מדריכים", about: "על קופלו", faq: "שאלות נפוצות", details: "איך זה עובד", join: "להרשמה", academy: "הסבר מפורט באקדמיה", related: "עוד בקופלו", availability: "קופלו פתוחה להרשמה. בדקי את זמינות היכולות לפני הצטרפות.", home: "בית", joinClosed: "להרשמה", availabilityClosed: "ההרשמה פתוחה: שלושה מסלולים, ובכל אחד 14 ימי ניסיון בחינם." },
+  en: { solutions: "What you can build", guides: "Guides", about: "About Coflow", faq: "Common questions", details: "How it works", join: "Sign up", academy: "Detailed instructions in the Academy", related: "More in Coflow", availability: "Coflow is open for sign-up. Confirm feature availability before joining.", home: "Home", joinClosed: "Sign up", availabilityClosed: "Sign-up is open: three plans, each with a 14-day free trial." },
 };
