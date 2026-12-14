@@ -14,7 +14,7 @@ Your sentence is wrong if she would have to stop and work out what a word means.
 
 | Don't write | Write |
 |---|---|
-| "Shift the frame. 'AI that writes your content' is a commodity claim." | "Stop leading with content. AI writing is free inside Canva and TikTok now, so nobody pays €24 for it." |
+| "Shift the frame. 'AI that writes your content' is a commodity claim." | "Stop leading with content. AI writing is free inside Canva and TikTok now, so nobody pays a monthly subscription for it." |
 | "The proof gap is unchanged and it's still the real blocker to press." | "We can't go to press yet: we have no customer count, no revenue tracked, no named customer." |
 | "Lock the positioning decision — everything else is downstream and I won't write copy against a fork." | "I've written it as 'the business behind your brand'. If you'd rather keep it about the personal brand, say so and I'll swap it." |
 | "AD 3 argues we stop organising around platforms." | "The third ad says we should stop organising the product by platform. The app still opens platform-first, so the ad promises something the first screen breaks." |
