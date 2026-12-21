@@ -22,7 +22,7 @@ export function localizedPath(path: string, locale: Locale): string {
 export function localeRoute(path: string): { locale: Locale; path: string; redirect: string | null } {
   const locale = localeFromPath(path) ?? DEFAULT_LOCALE;
   const bare = withoutLocale(path);
-  const aliases = ["/home", "/index", "/join", "/diagnosis", "/pricing", "/studio", "/how-it-works"];
+  const aliases = ["/home", "/index", "/join", "/diagnosis", "/pricing", "/studio"];
   if (aliases.includes(bare)) return { locale, path: "/", redirect: localizedPath("/", locale) };
   return { locale, path: bare, redirect: localeFromPath(path) ? null : localizedPath(path, locale) };
 }

@@ -1,23 +1,22 @@
 import type { Metadata } from "next";
 
-import "./home.css";
-import { HomeDock, PlusHint } from "@/components/home/home-dock";
-import { inHebrew } from "@/components/home/in-hebrew";
-import { ClaudeSection, ContentSection, CrmSection, HomeFooter, MoveSection, ProductsSection, SellingSection, TopBar } from "@/components/home/sections";
-import { PlansSection } from "@/components/home/plans-section";
-import { TypedLine } from "@/components/home/typed-line";
+import "./home3.css";
+import { Examples, Hero, HowSteps, Leads, Plan2027 } from "@/components/home3/home-sections";
+import { MotionRoot } from "@/components/home3/motion-root";
+import { Plans } from "@/components/home3/plans";
+import { Closing, Footer, ToTop, TopBar } from "@/components/home3/shell";
 import { JsonLd, softwareApplicationJsonLd, buildMetadata } from "@/lib/seo";
 import { getLocale } from "@/lib/locale";
-import { getHomeCopy, withWaitlist } from "@/lib/home-copy";
+import { getHomeCopy } from "@/lib/home-copy";
+import { getHome3Copy } from "@/lib/home3-copy";
 
-// The home page.
+// The home page, as Batel approved it on 2026-12-21 (artifact "coflow.social ·
+// new homepage mockup", 1797861132-c1f9). Order: hero with the three starts,
+// three steps, leads and clients, the 2027 plan, examples, the plans, and a
+// closing section that asks again (she moved it after the plans on purpose).
 //
-// Built from the new studio (shebossit-cms `staging`): the page is navigated by
-// the studio's own dock, its "+" opens the studio's fan of six set-ups, and
-// every picture on it is a real Coflow screen drawn as a customer would meet
-// it. Colours are the studio's yellow theme (app/home.css).
-//
-// Every "Join" scrolls to the three plan cards (#price); a card goes to the Studio.
+// The three start cards go to Studio's /build with her pick; the plan buttons
+// go to Studio's /join with that plan. Words: lib/home3-copy.ts. Look: app/home3.css.
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
@@ -27,13 +26,10 @@ export async function generateMetadata(): Promise<Metadata> {
     description: t.meta.description,
     path: "/",
     locale,
-    // The share card in the page's own language. Crawlers (WhatsApp, Google)
-    // arrive with no language and get the Hebrew one, the site's default.
     ogImage: `/og/home-${locale}.png`,
   });
   return {
     ...base,
-    // The copy already carries the brand, so skip the layout's "· Coflow".
     title: { absolute: t.meta.title },
     openGraph: { ...base.openGraph, title: t.meta.ogTitle },
     twitter: { ...base.twitter, title: t.meta.ogTitle },
@@ -42,55 +38,24 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function Home() {
   const locale = await getLocale();
-  // Sign-up with the three plans (2026-11-25): the trial wording on every Join.
-  const t = withWaitlist(getHomeCopy(locale));
-  // Every Join scrolls to the price section, where she picks a plan (2026-11-25).
-  const joinHref = "#price";
-
+  const t = getHome3Copy(locale);
   return (
-    <div className="hm" lang={locale}>
+    <MotionRoot className="co3 co3-cq" lang={locale} dir={t.dir}>
+      <span id="top" />
       <JsonLd data={softwareApplicationJsonLd(locale)} />
-      <HomeDock t={t} locale={locale} joinHref={joinHref} />
-
-      <TopBar t={t} locale={locale} />
-
+      <div className="co3-glow" aria-hidden="true" />
+      <TopBar t={t} locale={locale} onHome />
       <main>
-        <header className="hm-hero">
-          <div className="hm-wrap">
-            <h1>
-              {t.hero.h1a}
-              <br />
-              {inHebrew(t.hero.h1b, locale)}{" "}
-              <span className="hm-story" aria-hidden="true">
-                <span />
-              </span>
-            </h1>
-            <TypedLine lead={t.hero.builtFor} words={t.hero.audiences} />
-            <p className="hm-sub">{inHebrew(t.hero.sub, locale)}</p>
-            <a className="hm-btn" href={joinHref}>
-              {t.hero.cta}
-            </a>
-            <PlusHint t={t} />
-          </div>
-
-        </header>
-
-        <div className="hm-wrap">
-          {/* The order Yuval and Batel set on 2026-11-26: setting up in Coflow,
-              the AI personal assistant, then the dock's own order: products,
-              marketing, sales, clients. */}
-          <MoveSection t={t} locale={locale} />
-          <ClaudeSection t={t} locale={locale} />
-          <ProductsSection t={t} locale={locale} />
-          <ContentSection t={t} locale={locale} />
-          <SellingSection t={t} locale={locale} />
-          <CrmSection t={t} locale={locale} />
-        </div>
-
-        <PlansSection locale={locale} title={t.plans.h2} sub={t.plans.sub} />
+        <Hero t={t} locale={locale} />
+        <HowSteps t={t} locale={locale} />
+        <Leads t={t} locale={locale} />
+        <Plan2027 t={t} locale={locale} />
+        <Examples t={t} locale={locale} />
+        <Plans t={t} locale={locale} />
+        <Closing t={t} locale={locale} />
       </main>
-
-      <HomeFooter t={t} locale={locale} />
-    </div>
+      <Footer t={t} locale={locale} />
+      <ToTop t={t} />
+    </MotionRoot>
   );
 }
