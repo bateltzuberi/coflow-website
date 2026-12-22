@@ -13,7 +13,7 @@ import { buildMetadata } from "@/lib/seo";
 
 export async function generateMetadata() {
   const locale = await getLocale();
-  return buildMetadata({ title: locale === "he" ? "מדריכים לקורסים ולמשפכים" : "Course and funnel guides", description: locale === "he" ? "מדריכים מעשיים לבחירת מערכת קורסים ולבניית משפך מכירה, עם דוגמאות ובדיקות לפני השקה." : "Practical guides to choosing a course platform and building a sales funnel, with examples and pre-launch checks.", path: "/guides", locale });
+  return buildMetadata({ title: locale === "he" ? "מדריכים לקורסים דיגיטליים, דפי נחיתה ומשפכים" : "Course and funnel guides", description: locale === "he" ? "מדריכים מעשיים: מערכת לבניית קורסים דיגיטליים, פלטפורמה למכירת קורסים, מערכת ניהול עסק מבוססת AI, דף נחיתה לקורס ומשפך מכירה." : "Practical guides: a system for building digital courses, a platform for selling courses, an AI business management system, a course landing page and a sales funnel.", path: "/guides", locale });
 }
 
 export default async function Guides() {

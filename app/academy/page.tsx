@@ -30,7 +30,7 @@ const PREVIEW_QUESTIONS = 3;
 export async function generateMetadata() {
   const locale = await getLocale();
   const t = getDict(locale).academy;
-  return buildMetadata({ title: "Coflow Academy", description: t.heroSub, path: "/academy", locale });
+  return buildMetadata({ title: locale === "he" ? "האקדמיה של קופלו" : "Coflow Academy", description: t.heroSub, path: "/academy", locale });
 }
 
 export default async function AcademyIndexPage() {
@@ -43,7 +43,7 @@ export default async function AcademyIndexPage() {
       <JsonLd
         data={breadcrumbsJsonLd([
           { name: "Home", path: "/" },
-          { name: "Coflow Academy", path: "/academy" },
+          { name: t.title, path: "/academy" },
         ], locale)}
       />
       <Nav />

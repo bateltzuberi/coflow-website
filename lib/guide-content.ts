@@ -1,5 +1,6 @@
 import type { Locale } from "./locale-path";
 import type { DiscoveryPage } from "./discovery-content";
+import { getNeedGuide } from "./guide-need-content";
 
 export type GuidePage = DiscoveryPage & {
   sources?: { name: string; url: string }[];
@@ -33,8 +34,8 @@ export function getGuide(slug: string, locale: Locale): GuidePage | null {
     ],
   };
   if (slug === "course-sales-funnel") return {
-    title: he ? "איך לבנות משפך מכירה לקורס דיגיטלי" : "How to build a sales funnel for an online course",
-    description: he ? "דוגמה מעשית למשפך קורס: מוצר, מדריך חינמי, טופס, רצף מיילים ומעקב ב-CRM. מה להכין ומה לבדוק לפני ההשקה." : "A practical course funnel: offer, free guide, form, email sequence and CRM follow-up. What to prepare and test before launching.",
+    title: he ? "איך לבנות משפך מכירה לקורס דיגיטלי" : "Online course sales funnel structure: how to build one",
+    description: he ? "דוגמה מעשית למשפך קורס: מוצר, מדריך חינמי, טופס, רצף מיילים ומעקב ב-CRM. מה להכין ומה לבדוק לפני ההשקה." : "The structure of an online course sales funnel: offer, free guide, form, email sequence and CRM follow-up. What to prepare and test before launching.",
     intro: he ? "התחילי בקורס שאת מוכרת ובצעד שמישהי צריכה לעשות לפני הרכישה. קורס במחיר נגיש יכול להימכר ישירות. תוכנית שמצריכה בדיקת התאמה יכולה להתחיל בפנייה ובשיחה. אין צורך להוסיף שלבים שלא עוזרים לקונה להחליט." : "Start with the course you sell and the step someone needs before buying. A lower-priced course may sell directly. A programme needing a fit check may start with an enquiry and call. Avoid steps that do not help the buyer decide.",
     sections: [
       { title: he ? "דוגמה: מדריך חינמי ואז קורס" : "Example: a free guide followed by a course", paragraphs: [he ? "נניח שאת מלמדת תמחור. המדריך החינמי עוזר לזהות טעות אחת, והקורס מלמד תהליך מלא. בדף המדריך מסבירים מה מקבלים, ובטופס אוספים את המידע הדרוש למסירה ולמעקב. זו דוגמה לתכנון, לא תוצאה של לקוחה." : "Suppose you teach pricing. The free guide helps identify one mistake and the course teaches the full process. The guide page explains what someone gets, and the form collects what is needed for delivery and follow-up. This is a planning example, not a customer result."], steps: he ? ["הגדירי תוצאה וקהל לקורס, ותנאי רכישה ברורים.", "כתבי דף קצר שמסביר את המדריך ואת הקשר שלו לקורס.", "חברי טופס לרשימה ולמוצר, עם הסכמה מתאימה לדיוור.", "שלחי את המדריך, הסבר על יישום שלו, ואז הזמנה רלוונטית לקורס.", "אחרי רכישה, בדקי אישור ותהליך גישה לקורס."] : ["Define the course outcome, audience and clear purchase terms.", "Write a short page explaining the guide and its connection to the course.", "Connect the form to a list and offer, with appropriate email consent.", "Deliver the guide, help the reader use it, then make a relevant course invitation.", "After purchase, verify confirmation and the course access flow."] },
@@ -47,5 +48,5 @@ export function getGuide(slug: string, locale: Locale): GuidePage | null {
       { q: he ? "האם המשפך יגלה איזה פוסט הביא כל קונה?" : "Will the funnel identify the post behind every buyer?", a: he ? "לפי ערוץ, כן. כל מוצר מראה מאיזה ערוץ הגיעו הקונות שלו, למשל הלינק בביו או דף נחיתה מסוים. פוסט אורגני מסוים אי אפשר תמיד לזהות." : "By channel, yes. Each product shows which channel its buyers came from, such as the link in bio or a specific landing page. A specific organic post can't always be identified." },
     ], academy: "funnels",
   };
-  return null;
+  return getNeedGuide(slug, locale);
 }

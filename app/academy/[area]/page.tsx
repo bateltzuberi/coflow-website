@@ -38,10 +38,10 @@ export async function generateMetadata({
   const { area: areaId } = await params;
   const area = await getAcademyArea(areaId);
   const locale = await getLocale();
-  if (!area) return buildMetadata({ title: "Coflow Academy", description: "", path: "/academy", noindex: true, locale });
+  if (!area) return buildMetadata({ title: locale === "he" ? "האקדמיה של קופלו" : "Coflow Academy", description: "", path: "/academy", noindex: true, locale });
   const side = academySide(area, locale);
   return buildMetadata({
-    title: `${side.title} · Coflow Academy`,
+    title: `${side.title} · ${locale === "he" ? "האקדמיה של קופלו" : "Coflow Academy"}`,
     description: side.blurb,
     path: `/academy/${area.id}`,
     locale,

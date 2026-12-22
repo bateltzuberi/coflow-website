@@ -69,6 +69,10 @@ All plans: 14 days free, cancel any time, 0% Coflow fee on sales. Sign up: ${u}/
 
 - [Choosing a course platform](${u}/en/guides/choose-course-platform)
 - [A sales funnel for a course](${u}/en/guides/course-sales-funnel)
+- [A system for building digital courses](${u}/en/guides/digital-course-building-system): what it needs to include and how Coflow builds it (Hebrew: ${u}/he/guides/digital-course-building-system)
+- [A platform for selling digital courses](${u}/en/guides/digital-course-platform): buy page, payment and access (Hebrew: ${u}/he/guides/digital-course-platform)
+- [An AI-based business management system](${u}/en/guides/ai-business-management-system): what it does and how Coflow works with Claude and ChatGPT (Hebrew: ${u}/he/guides/ai-business-management-system)
+- [A landing page for a course or workshop](${u}/en/guides/course-landing-page): what to write, step by step (Hebrew: ${u}/he/guides/course-landing-page)
 
 ## Help centre
 
