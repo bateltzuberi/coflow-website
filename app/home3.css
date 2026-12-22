@@ -567,3 +567,31 @@
 .co3 .en{font-family:var(--font-redhat),system-ui,sans-serif}
 /* the How page pictures sit on paper (was inline in the mockup) */
 .co3 .co3-pic{background:var(--co3-paper)}
+
+/* "Built for …" under the hero headline (components/home/typed-line.tsx), in the
+   headline's own light/medium pair. One line, always, so the page never jumps
+   while it types. Approved by Batel 2026-12-22. */
+.co3 .co3-hc .hm-typed{margin:clamp(12px,2.2vh,20px) 0 0;font-weight:300;font-size:clamp(20px,min(2.2vw,3.8vh),32px);line-height:1.35;min-height:1.35em;color:var(--co3-cocoa-soft);white-space:nowrap}
+.co3 .co3-hc .hm-typed .hm-tw{font-weight:500;color:var(--co3-cocoa)}
+.co3 .co3-hc .hm-typed .hm-caret{display:inline-block;width:3px;height:1.05em;vertical-align:-.15em;margin-inline-start:4px;border-radius:2px;background:var(--co3-pink);animation:co3-caret 1s steps(1) infinite}
+@keyframes co3-caret{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.co3 .co3-hc .hm-typed .hm-caret{animation:none}}
+
+/* /about: the inner-page hero without its full-window height, her story as a
+   reading column, the yellow band, two cards and the company line. */
+.co3 .co3-hh.co3-ab{min-height:0;padding-bottom:clamp(32px,5vh,56px)}
+.co3 .co3-abst{position:relative;max-width:800px;padding-bottom:clamp(72px,11vh,112px)}
+.co3 .co3-abst p{margin:0;font-size:clamp(18px,1.7vw,22px);line-height:1.65;color:var(--co3-cocoa-2)}
+.co3 .co3-abst p+p{margin-top:24px}
+.co3 .co3-abst b{font-weight:500;color:var(--co3-cocoa)}
+.co3 .co3-abct{text-align:center}
+.co3 .co3-abct .co3-h2{margin-top:0}
+.co3 .co3-abct p.co3-l{max-width:720px;margin-inline:auto;font-size:clamp(18px,1.7vw,22px);line-height:1.6}
+.co3 .co3-abcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;padding-top:clamp(72px,11vh,112px)}
+.co3 .co3-abcards article{background:var(--co3-white);border:1px solid var(--co3-line);border-radius:26px;padding:clamp(24px,3vw,40px)}
+.co3 .co3-abcards h2{margin:0;font-weight:500;font-size:clamp(21px,2vw,26px);line-height:1.3;text-wrap:balance}
+.co3 .co3-abcards article p{margin:12px 0 0;font-size:17px;line-height:1.6;color:var(--co3-cocoa-2)}
+.co3 .co3-abco{grid-column:1/-1;margin:12px 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;font-size:15px;color:var(--co3-cocoa-soft)}
+.co3 .co3-abco a{color:inherit;text-decoration:underline;text-underline-offset:4px}
+@container (max-width:900px){.co3 .co3-abcards{grid-template-columns:minmax(0,1fr);gap:12px;padding-top:56px}
+.co3 .co3-abst{padding-bottom:64px}}

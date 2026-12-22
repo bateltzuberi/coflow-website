@@ -32,7 +32,7 @@ Product claims: `PRODUCT.md`. How to talk to Batel: `WORKING-WITH-BATEL.md`.
 
 ## 2. Home page contract (do not break)
 
-Order is fixed: **top bar → hero (headline, orb, three start cards) → three steps → leads and
+Order is fixed: **top bar → hero (headline, typed "Built for …" line, orb, three start cards) → three steps → leads and
 clients → the 2027 plan → examples → plans → closing (asks again, the same three cards) → footer.**
 
 - **After the plans comes only the closing section, then the footer.** Batel put the closing
@@ -65,6 +65,8 @@ Reference implementations: `app/academy/page.tsx` (index) and `app/[locale]/guid
 - Card: `rounded-[24px] bg-surface border border-line p-6 md:p-7`. Title 19/21px bold, body 15px
   `text-ink-700`, `leading-[1.6]`. The title is the link.
 - Grid: `grid grid-cols-1 md:grid-cols-2 gap-5`.
+- `/how-it-works` and `/about` use the home page design instead: `co3-` classes, `TopBar`, `Closing` and
+  `Footer` from `components/home3/shell.tsx`.
 - Article pages are `max-w-3xl`, body 18px, and are built by `DiscoveryPage`. Do not hand-build
   an article page.
 - Exactly one `<h1>` per page.

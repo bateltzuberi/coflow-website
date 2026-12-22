@@ -3,17 +3,22 @@ import Image from "next/image";
 import { SITE } from "@/lib/site";
 import type { Locale } from "@/lib/locale-path";
 import type { Home3Copy } from "@/lib/home3-copy";
+import { getHomeCopy } from "@/lib/home-copy";
+import { TypedLine } from "@/components/home/typed-line";
 import { Orb } from "./icons";
 import { Rich } from "./rich";
 import { Picks } from "./shell";
 
-/** Hero: the headline, the orb, the three starts. Nothing else. */
+/** Hero: the headline, who it is built for (typed, one audience at a time), the orb, the three starts. */
 export function Hero({ t, locale }: { t: Home3Copy; locale: Locale }) {
+  // The same line and words as /for/[source], kept once in lib/home-copy.ts.
+  const { builtFor, audiences } = getHomeCopy(locale).hero;
   return (
     <section className="co3-wrap co3-hero co3-hc">
       <h1>
         <Rich text={t.hero.h1} locale={locale} />
       </h1>
+      <TypedLine lead={builtFor} words={audiences} />
       <Orb className="co3-horb" />
       <p className="co3-cta co3-hcta">{t.hero.cta}</p>
       <Picks t={t} locale={locale} />

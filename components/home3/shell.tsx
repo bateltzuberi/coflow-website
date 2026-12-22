@@ -18,7 +18,8 @@ export function buildHref(locale: Locale, choice: string) {
   return `${SITE.studioAppUrl}/build?choice=${encodeURIComponent(choice)}&lang=${locale}`;
 }
 
-export function TopBar({ t, locale, onHome }: { t: Home3Copy; locale: Locale; onHome: boolean }) {
+/** `current` marks "how it works" as the page she is on; other inner pages leave it out. */
+export function TopBar({ t, locale, onHome, current }: { t: Home3Copy; locale: Locale; onHome: boolean; current?: "how" }) {
   const home = localizedPath("/", locale);
   const onPage = (hash: string) => (onHome ? hash : `${home}${hash}`);
   return (
@@ -28,7 +29,7 @@ export function TopBar({ t, locale, onHome }: { t: Home3Copy; locale: Locale; on
           <Image src="/brand/coflow-wordmark-blue.png" alt="coflow" width={105} height={24} priority />
         </a>
         <nav className="co3-sbnav">
-          <a href={howHref(locale)} aria-current={onHome ? undefined : "page"}>
+          <a href={howHref(locale)} aria-current={current === "how" ? "page" : undefined}>
             {t.nav.how}
           </a>
           <a href={onPage("#plan2027")}>{t.nav.plan2027}</a>
@@ -87,7 +88,8 @@ export function Closing({ t, locale }: { t: Home3Copy; locale: Locale }) {
   );
 }
 
-export function Footer({ t, locale }: { t: Home3Copy; locale: Locale }) {
+/** `path` is the page she is on, so the other language opens the same page. */
+export function Footer({ t, locale, path = "/" }: { t: Home3Copy; locale: Locale; path?: string }) {
   const other: Locale = locale === "he" ? "en" : "he";
   return (
     <footer className="co3-foot">
@@ -99,7 +101,7 @@ export function Footer({ t, locale }: { t: Home3Copy; locale: Locale }) {
               {l.label}
             </a>
           ))}
-          <a href={localizedPath("/", other)} lang={other} hrefLang={other}>
+          <a href={localizedPath(path, other)} lang={other} hrefLang={other}>
             {t.otherLang.label}
           </a>
         </nav>
