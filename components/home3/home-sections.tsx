@@ -113,7 +113,7 @@ export function Leads({ t, locale }: { t: Home3Copy; locale: Locale }) {
   );
 }
 
-/** 2027: a free plan; the first question is right here, the rest at /2027. */
+/** 2027: a free plan; one button into the questionnaire at /2027 (no question on the homepage). */
 export function Plan2027({ t, locale }: { t: Home3Copy; locale: Locale }) {
   const o = t.plan2027;
   return (
@@ -126,22 +126,21 @@ export function Plan2027({ t, locale }: { t: Home3Copy; locale: Locale }) {
               <Rich text={o.h} locale={locale} />
             </h2>
             <p className="co3-one">{o.one}</p>
-            <form className="co3-q" action={`${SITE.studioAppUrl}/2027`} method="get">
-              <input type="hidden" name="from" value="home" />
-              <input type="hidden" name="lang" value={locale} />
-              <small>{o.question}</small>
-              <label htmlFor="rev2026">{o.ask}</label>
-              <div className="co3-in">
-                <span className="co3-fld">
-                  <span>{o.currency}</span>
-                  <input id="rev2026" name="revenue2026" inputMode="numeric" autoComplete="off" placeholder={o.placeholder} />
-                </span>
-                <button className="co3-go2" type="submit">
-                  {o.button}
-                </button>
-              </div>
-            </form>
-            <p className="co3-fine">{o.fine}</p>
+            <ol className="co3-steps">
+              {o.rows.map((r, i) => (
+                <li key={r}>
+                  <span>{i + 1}</span>
+                  {r}
+                </li>
+              ))}
+            </ol>
+            <a className="co3-go2" href={`${SITE.studioAppUrl}/2027?start=1&from=home&lang=${locale}`}>
+              {o.button}
+            </a>
+            <p className="co3-fine">
+              <span aria-hidden="true">✓ </span>
+              {o.fine}
+            </p>
           </div>
           <div className="co3-cov" aria-hidden="true">
             <div className="co3-sheet" />

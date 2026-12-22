@@ -125,13 +125,14 @@ export const HOME3 = {
     "plan2027": {
       "badge": "חדש · חינם עד 31 בינואר",
       "h": "היעד שלך ל־2027, <b>מפורק לחודשים.</b>",
-      "one": "סיכום 2026, תוכנית ל־2027 עם תחזית, ומוצר חינמי שקופלו בונה לך.",
-      "question": "שאלה 1 מתוך 10",
-      "ask": "כמה הכנסתם ב־2026?",
-      "currency": "₪",
-      "placeholder": "150,000",
-      "button": "להמשיך ←",
-      "fine": "בלי חשבון ובלי כרטיס. הסיכום והתוכנית מגיעים למייל.",
+      "one": "עונים על 10 שאלות על השנה, וקופלו מכין לך:",
+      "rows": [
+        "סיכום של 2026, במספרים",
+        "תוכנית ל־2027 עם תחזית לכל חודש",
+        "מוצר חינמי שקופלו בונה לך"
+      ],
+      "button": "לתכנן את 2027 ←",
+      "fine": "בערך 6 דקות. בלי חשבון ובלי כרטיס. התוכנית מגיעה למייל.",
       "cover": {
         "top": "התוכנית שלך ל־2027",
         "year": "2027",
@@ -456,13 +457,14 @@ export const HOME3 = {
     "plan2027": {
       "badge": "New · free until January 31",
       "h": "Your 2027 goal, <b>broken down by month.</b>",
-      "one": "Your 2026 in review, a 2027 plan with a forecast, and a free product Coflow builds for you.",
-      "question": "Question 1 of 10",
-      "ask": "How much did you make in 2026?",
-      "currency": "$",
-      "placeholder": "150,000",
-      "button": "Continue →",
-      "fine": "No account, no card. Your review and plan arrive by email.",
+      "one": "Answer 10 questions about your year, and Coflow prepares:",
+      "rows": [
+        "Your 2026 recap, in numbers",
+        "A 2027 plan with a forecast for every month",
+        "A free product Coflow builds for you"
+      ],
+      "button": "Plan my 2027 →",
+      "fine": "About 6 minutes. No account, no card. The plan arrives by email.",
       "cover": {
         "top": "Your plan for 2027",
         "year": "2027",
