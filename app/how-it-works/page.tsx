@@ -33,7 +33,7 @@ export default async function HowItWorksPage() {
       <span id="top" />
       <JsonLd data={webPageJsonLd(TITLE[locale], h.sub, "/how-it-works", locale)} />
       <div className="co3-glow" aria-hidden="true" />
-      <TopBar t={t} locale={locale} onHome={false} />
+      <TopBar t={t} locale={locale} onHome={false} current="how" />
       <main>
         <section className="co3-wrap co3-hh">
           <Orb className="co3-horb" />
@@ -90,7 +90,7 @@ export default async function HowItWorksPage() {
         </div>
         <Closing t={t} locale={locale} />
       </main>
-      <Footer t={t} locale={locale} />
+      <Footer t={t} locale={locale} path="/how-it-works" />
       <ToTop t={t} />
     </MotionRoot>
   );
