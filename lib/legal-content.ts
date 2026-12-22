@@ -172,7 +172,7 @@ export const LEGAL: Record<"terms" | "privacy", Record<"he" | "en", LegalDoc>> =
     },
     {
      "t": "p",
-     "x": "9.1 מנוי ותשלום: השירות ניתן במסלול מנוי (ריטיינר חודשי) בתשלום, המעובד באמצעות חברת הסליקה Stripe ו/או בהנפקת חשבונית. המחירים כוללים מע\"מ כדין, אלא אם צוין אחרת."
+     "x": "9.1 מנוי ותשלום: השירות ניתן במסלול מנוי (ריטיינר חודשי) בתשלום, המעובד באמצעות חברת הסליקה Stripe ו/או בהנפקת חשבונית. המחירים מוצגים ללא מע\"מ. קופלו היא חברה קפריסאית, ומע\"מ מתווסף בקופה רק כשהחוק מחייב זאת, לפי המדינה והמעמד של הלקוחה. לקוחות בישראל אינן משלמות מע\"מ על המנוי."
     },
     {
      "t": "p",
@@ -485,7 +485,7 @@ export const LEGAL: Record<"terms" | "privacy", Record<"he" | "en", LegalDoc>> =
     },
     {
      "t": "p",
-     "x": "9.1 Subscription and payment: the Service is provided on a paid subscription (monthly retainer) basis, processed via Stripe and/or by invoice. Prices include VAT as applicable, unless stated otherwise."
+     "x": "9.1 Subscription and payment: the Service is provided on a paid subscription (monthly retainer) basis, processed via Stripe and/or by invoice. Prices are shown without VAT. Coflow is a Cyprus company; VAT is added at checkout only where the law requires it, according to the customer's country and status. Customers in Israel do not pay VAT on the subscription."
     },
     {
      "t": "p",

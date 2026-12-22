@@ -59,7 +59,7 @@ Coaches, course creators, consultants and personal-brand owners selling digital 
 
 ${planText}
 
-All plans: 14 days free, cancel any time, 0% Coflow fee on sales. Sign up: ${u}/en#price
+All plans: 14 days free, cancel any time, 0% Coflow fee on sales. Prices exclude VAT; VAT is added only where the law requires it (Coflow is a Cyprus company). Sign up: ${u}/en#price
 
 ## What it does
 
