@@ -1,9 +1,12 @@
 # Landing page design guide (coflow.social)
 
-> Sign-up is open: three plans, each with a free trial, and every "Join" leads to the price section.
-> Never add a code field or a waitlist back without Batel asking. The open rewrite of the home page
-> (four sections, new order) is in `docs/landing-rewrite-2026-11.md`; it overrides §2's "three
-> sections" once built.
+> **New home page (Batel approved it on 2026-12-21).** The home page and `/how-it-works` are now
+> built from `app/home3.css` (`co3-` classes, colour tokens on `.co3`), `components/home3/` and
+> `lib/home3-copy.ts`. Its order is in §2. The three start cards go to Studio's `/build`; the plan
+> buttons go to Studio's `/join` with the plan. `app/home.css`, `lib/home-copy.ts` and
+> `components/home/` belong to the previous home page (the home page still takes its title and
+> description from `lib/home-copy.ts`).
+> Never add a code field or a waitlist back without Batel asking.
 
 Read this before changing any page on coflow.social. It exists because a change once added a
 block of different-looking content to the end of the home page, after the price, in another
@@ -18,7 +21,8 @@ Product claims: `PRODUCT.md`. How to talk to Batel: `WORKING-WITH-BATEL.md`.
 
 | Page | Job | File |
 |---|---|---|
-| `/` (home) | One story, ends at the price. Nothing else. | `app/page.tsx`, `app/home.css`, `lib/home-copy.ts` |
+| `/` (home) | One story: start building, or pick a plan. Nothing else. | `app/page.tsx`, `app/home3.css`, `components/home3/`, `lib/home3-copy.ts` |
+| `/how-it-works` | What is in the studio, in four parts | `app/how-it-works/page.tsx`, same files as home |
 | `/guides` | What you can build + the guides. All explanatory and SEO content goes here. | `app/[locale]/guides/page.tsx` |
 | `/guides/[slug]`, `/solutions/[slug]` | One article or one solution each | `components/discovery-page.tsx`, `lib/guide-content.ts`, `lib/discovery-content.ts` |
 | `/academy` | Help centre | `app/academy/page.tsx` |
@@ -28,17 +32,16 @@ Product claims: `PRODUCT.md`. How to talk to Batel: `WORKING-WITH-BATEL.md`.
 
 ## 2. Home page contract (do not break)
 
-Order is fixed: **dock → top bar → hero → three sections (sales, marketing, clients) → price →
-footer.**
+Order is fixed: **top bar → hero (headline, orb, three start cards) → three steps → leads and
+clients → the 2027 plan → examples → plans → closing (asks again, the same three cards) → footer.**
 
-- **The page ends at the price.** The price section (the three plans) is the last content block.
-  Nothing goes between the price and the footer. Nothing goes after it.
+- **After the plans comes only the closing section, then the footer.** Batel put the closing
+  section after the plans on purpose (2026-12-21). Nothing else goes after the plans.
 - Do not add blocks, link lists, SEO text, FAQs or "what you can build" to the home page.
   They go on `/guides` (or a new page), and the home page links there from the footer only.
 - Do not add a section by copying a class from another page. The home page is built only from
-  `hm-` classes in `app/home.css`. New home content, if Batel ever asks for it, is a new `hm-`
-  section built like the existing ones (`hm-sec` > `hm-row` > `hm-copy` + `hm-vis`), with its
-  words in `lib/home-copy.ts`.
+  `co3-` classes in `app/home3.css`. New home content, if Batel ever asks for it, is a new `co3-`
+  section built like the existing ones, with its words in `lib/home3-copy.ts`.
 - Home is one picture, not a document. Sections have a short heading, one lead line, and a
   drawn product screen. No headings of 28px with grey paragraph text underneath.
 
@@ -121,7 +124,7 @@ Reference implementations: `app/academy/page.tsx` (index) and `app/[locale]/guid
 1. `npm run build` passes.
 2. Open the page in a browser, on a phone width and a laptop width, in Hebrew and in English.
    Look at the bottom of the page and at the seam between each pair of sections.
-3. Home ends at the price. The footer follows it directly.
+3. On the home page, only the closing section and the footer come after the plans.
 4. One `<h1>`. All text in both languages. No new hex values. No new fonts.
 5. `node --experimental-strip-types tests/discovery-smoke.mjs` passes (after a build).
 6. Say what you changed in three lines. Do not merge on your own: Batel or Yuval approves the merge, because a merge
@@ -137,11 +140,11 @@ Hebrew first, RTL). Before any change, read docs/landing-page-design-guide.md in
 follow it exactly.
 
 Hard rules:
-1. The home page ends at the price tile. Never add a block after the price or between the price
-   and the footer. Explanatory, SEO and "what you can build" content goes on /guides.
+1. On the home page, only the closing section comes after the plans. Never add another block
+   after the plans. Explanatory, SEO and "what you can build" content goes on /guides.
 2. Build new pages from the existing skeleton (cream band + white cards, see
    app/[locale]/guides/page.tsx). Never invent a new style, font, colour or layout.
-3. Home page sections use only hm- classes from app/home.css.
+3. Home page sections use only co3- classes from app/home3.css.
 4. Colours only from the tokens. Buttons are cream with cocoa text. No black or blue buttons.
 5. Every string in Hebrew and English, written natively, in a content file, not inside the
    component. RTL logical properties only.

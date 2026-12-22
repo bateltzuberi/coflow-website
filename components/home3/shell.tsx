@@ -1,0 +1,117 @@
+import Image from "next/image";
+
+import { SITE } from "@/lib/site";
+import { localizedPath, type Locale } from "@/lib/locale-path";
+import type { Home3Copy } from "@/lib/home3-copy";
+import { ArrowUp, PickIcon } from "./icons";
+import { Rich } from "./rich";
+
+/** Where "how it works" goes: its own page, in the page's language. */
+export const howHref = (locale: Locale) => localizedPath("/how-it-works", locale);
+
+/**
+ * A start card's address: Studio's onboarding that builds the first thing
+ * (studio.coflow.social/build), with what she picked. Sign-up without a build
+ * stays on /join (Batel, 2026-12-21).
+ */
+export function buildHref(locale: Locale, choice: string) {
+  return `${SITE.studioAppUrl}/build?choice=${encodeURIComponent(choice)}&lang=${locale}`;
+}
+
+export function TopBar({ t, locale, onHome }: { t: Home3Copy; locale: Locale; onHome: boolean }) {
+  const home = localizedPath("/", locale);
+  const onPage = (hash: string) => (onHome ? hash : `${home}${hash}`);
+  return (
+    <header className="co3-sbar">
+      <div className="co3-sbin">
+        <a href={home} aria-label={t.homeLabel} className="co3-sblogo">
+          <Image src="/brand/coflow-wordmark-blue.png" alt="coflow" width={105} height={24} priority />
+        </a>
+        <nav className="co3-sbnav">
+          <a href={howHref(locale)} aria-current={onHome ? undefined : "page"}>
+            {t.nav.how}
+          </a>
+          <a href={onPage("#plan2027")}>{t.nav.plan2027}</a>
+          <a href={onPage("#plans")}>{t.nav.plans}</a>
+          <a href={`${SITE.studioAppUrl}/login?lang=${locale}`}>{t.nav.login}</a>
+        </nav>
+      </div>
+    </header>
+  );
+}
+
+export function Picks({ t, locale }: { t: Home3Copy; locale: Locale }) {
+  return (
+    <div className="co3-picks">
+      {t.picks.map((p) => (
+        <a key={p.choice} className="co3-go" href={buildHref(locale, p.choice)}>
+          <span className="co3-ic" aria-hidden="true">
+            <PickIcon name={p.icon as "gift" | "mail" | "compass"} />
+          </span>
+          <span>
+            <b>{p.title}</b>
+            <small>{p.sub}</small>
+          </span>
+          <span className="co3-ar" aria-hidden="true">
+            {t.arrow}
+          </span>
+        </a>
+      ))}
+    </div>
+  );
+}
+
+export function Trial({ t }: { t: Home3Copy }) {
+  return (
+    <p className="co3-trial">
+      {t.trial.map((x) => (
+        <span key={x}>{x}</span>
+      ))}
+    </p>
+  );
+}
+
+/** The closing section: asks again, then the footer. */
+export function Closing({ t, locale }: { t: Home3Copy; locale: Locale }) {
+  return (
+    <section className="co3-close">
+      <div className="co3-glow co3-glow-fill" aria-hidden="true" />
+      <div className="co3-wrap co3-rv co3-rel">
+        <h2 className="co3-h2">
+          <Rich text={t.close.h} locale={locale} />
+        </h2>
+        <Picks t={t} locale={locale} />
+        <Trial t={t} />
+      </div>
+    </section>
+  );
+}
+
+export function Footer({ t, locale }: { t: Home3Copy; locale: Locale }) {
+  const other: Locale = locale === "he" ? "en" : "he";
+  return (
+    <footer className="co3-foot">
+      <div className="co3-wrap co3-footin">
+        <Image src="/brand/coflow-wordmark-blue.png" alt="coflow" width={79} height={18} />
+        <nav>
+          {t.footer.map((l) => (
+            <a key={l.href} href={l.href === "#how" ? howHref(locale) : localizedPath(l.href, locale)}>
+              {l.label}
+            </a>
+          ))}
+          <a href={localizedPath("/", other)} lang={other} hrefLang={other}>
+            {t.otherLang.label}
+          </a>
+        </nav>
+      </div>
+    </footer>
+  );
+}
+
+export function ToTop({ t }: { t: Home3Copy }) {
+  return (
+    <a className="co3-totop" href="#top" aria-label={t.toTop}>
+      <ArrowUp />
+    </a>
+  );
+}
