@@ -1,6 +1,7 @@
 import Image from "next/image";
 
-import { localizedPath, type Locale } from "@/lib/locale-path";
+import { SITE } from "@/lib/site";
+import type { Locale } from "@/lib/locale-path";
 import type { Home3Copy } from "@/lib/home3-copy";
 import { Orb } from "./icons";
 import { Rich } from "./rich";
@@ -125,8 +126,9 @@ export function Plan2027({ t, locale }: { t: Home3Copy; locale: Locale }) {
               <Rich text={o.h} locale={locale} />
             </h2>
             <p className="co3-one">{o.one}</p>
-            <form className="co3-q" action={localizedPath("/2027", locale)} method="get">
+            <form className="co3-q" action={`${SITE.studioAppUrl}/2027`} method="get">
               <input type="hidden" name="from" value="home" />
+              <input type="hidden" name="lang" value={locale} />
               <small>{o.question}</small>
               <label htmlFor="rev2026">{o.ask}</label>
               <div className="co3-in">
