@@ -1,5 +1,6 @@
 import type { Locale } from "./locale-path";
 import type { GuidePage } from "./guide-content";
+import { getCompareGuide } from "./guide-compare-content";
 
 // Guides written for what people type into a search box: "a system for
 // building digital courses", "a platform for selling courses", "an AI-based
@@ -418,5 +419,5 @@ export function getNeedGuide(slug: string, locale: Locale): GuidePage | null {
     academy: "funnels",
   };
 
-  return null;
+  return getCompareGuide(slug, locale);
 }
