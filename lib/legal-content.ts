@@ -485,7 +485,7 @@ export const LEGAL: Record<"terms" | "privacy", Record<"he" | "en", LegalDoc>> =
     },
     {
      "t": "p",
-     "x": "9.1 Subscription and payment: the Service is provided on a paid subscription (monthly retainer) basis, processed via Stripe and/or by invoice. Prices are shown without VAT. Coflow is a Cyprus company; VAT is added at checkout only where the law requires it, according to the customer's country and status. Customers in Israel do not pay VAT on the subscription."
+     "x": "9.1 Subscription and payment: the Service is provided on a paid subscription (monthly retainer) basis, processed via Stripe and/or by invoice. Prices exclude VAT. VAT may apply depending on your location and is added at checkout where required."
     },
     {
      "t": "p",
