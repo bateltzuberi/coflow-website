@@ -2,8 +2,10 @@ import Link from "next/link";
 import { planCardHref } from "@/lib/site";
 import { getLocale } from "@/lib/locale";
 import { localizedPath } from "@/lib/locale-path";
-import { Nav } from "@/components/nav";
-import { Footer } from "@/components/footer";
+import "../../home3.css";
+import { MotionRoot } from "@/components/home3/motion-root";
+import { Footer, ToTop, TopBar } from "@/components/home3/shell";
+import { getHome3Copy } from "@/lib/home3-copy";
 import { buildMetadata, JsonLd, webPageJsonLd, softwareApplicationJsonLd } from "@/lib/seo";
 
 function copy(he: boolean) {
@@ -24,8 +26,10 @@ export async function generateMetadata() {
 }
 export default async function About() {
   const locale = await getLocale(); const he = locale === "he"; const t = copy(he);
-  return <><Nav /><JsonLd data={webPageJsonLd(t.title, t.description, "/about", locale, "AboutPage")} /><JsonLd data={softwareApplicationJsonLd(locale)} />
-    <main className="container-page py-16 md:py-24"><article className="max-w-3xl mx-auto">
+  const h3 = getHome3Copy(locale);
+  return <MotionRoot className="co3 co3-cq" lang={locale} dir={h3.dir}><span id="top" /><JsonLd data={webPageJsonLd(t.title, t.description, "/about", locale, "AboutPage")} /><JsonLd data={softwareApplicationJsonLd(locale)} />
+    <div className="co3-glow" aria-hidden="true" /><TopBar t={h3} locale={locale} onHome={false} />
+    <main className="co3-wrap py-16 md:py-24"><article className="max-w-3xl mx-auto">
       <h1 className="font-display text-[40px] md:text-[56px]">{t.title}</h1>
       <p className="mt-8 text-[20px] leading-relaxed text-ink-700">{t.intro}</p>
       <h2 className="mt-16 text-[28px] font-bold">{he ? "למי קופלו מתאים" : "Who Coflow is for"}</h2>
@@ -41,5 +45,5 @@ export default async function About() {
       <p className="mt-6 text-[18px] leading-relaxed">{t.company}</p>
       <p className="mt-6"><a href="mailto:contact@shebossit.com" className="underline underline-offset-4">contact@shebossit.com</a></p>
       <ul className="mt-6 flex flex-wrap gap-6"><li><Link className="underline" href={localizedPath("/terms", locale)}>{he ? "תנאי שימוש" : "Terms of use"}</Link></li><li><Link className="underline" href={localizedPath("/privacy", locale)}>{he ? "מדיניות פרטיות" : "Privacy policy"}</Link></li><li><Link className="underline" href={localizedPath("/solutions", locale)}>{he ? "מה אפשר לבנות" : "What you can build"}</Link></li></ul>
-    </article></main><Footer /></>;
+    </article></main><Footer t={h3} locale={locale} /><ToTop t={h3} /></MotionRoot>;
 }
