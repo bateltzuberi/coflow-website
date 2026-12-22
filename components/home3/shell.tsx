@@ -64,8 +64,8 @@ export function Picks({ t, locale }: { t: Home3Copy; locale: Locale }) {
 export function Trial({ t }: { t: Home3Copy }) {
   return (
     <p className="co3-trial">
-      {t.trial.map((x) => (
-        <span key={x}>{x}</span>
+      {t.trial.map((x, i) => (
+        <span key={x}>{i === 0 ? <b>{x}</b> : x}</span>
       ))}
     </p>
   );

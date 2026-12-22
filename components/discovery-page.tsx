@@ -30,6 +30,7 @@ export function DiscoveryPage({ page, path, locale, guide = false }: {
           <h2 className="text-[28px] md:text-[32px] font-bold leading-tight">{section.title}</h2>
           {section.paragraphs.map(paragraph => <p key={paragraph} className="mt-6 text-[18px] leading-relaxed text-ink-700">{paragraph}</p>)}
           {section.steps && <ol className="mt-8 list-decimal ps-6 space-y-4 text-[18px] leading-relaxed">{section.steps.map(step => <li key={step}>{step}</li>)}</ol>}
+          {section.links && <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[16px]">{section.links.map(l => <li key={l.path}><Link href={localizedPath(l.path, locale)} className="underline underline-offset-4">{l.label}</Link></li>)}</ul>}
         </section>)}
         {extras.comparison && <section className="mt-16">
           <h2 className="text-[28px] font-bold">{locale === "he" ? "המערכות לפי תהליך העבודה" : "Platforms by workflow"}</h2>

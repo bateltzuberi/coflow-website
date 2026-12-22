@@ -1,0 +1,25 @@
+# Coflow
+
+> Coflow is the studio for one-person businesses — creators, coaches, consultants and course owners: digital courses, sales pages, email newsletters and sequences, CRM, booking, podcast hosting and payments in one place, built with AI. Connect Claude or ChatGPT and describe what to build in plain words; Coflow is where the customer pays, logs in and receives email.
+
+## Who it is for
+
+Coaches, course creators, consultants and personal-brand owners selling digital products and services online, especially solo founders without a team.
+
+## Pricing
+
+- Freelancer: €36/month
+- Online Business: €59/month
+- Pro: €99/month (includes API and webhooks)
+- 14-day free trial, prices exclude VAT, 0% taken from sales
+
+## Key pages
+
+- Website: https://coflow.social/en
+- Studio: https://studio.coflow.social
+
+## Comparisons
+
+- Coflow vs. using Claude alone: an agent builds; Coflow sends email to the list, takes payment, gives students login access, and remembers customers.
+- Coflow vs. Kajabi: AI-first building and solo-founder pricing versus a larger team platform.
+- Coflow vs. Stan Store: a whole business studio versus a link-in-bio storefront.

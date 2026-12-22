@@ -1,6 +1,6 @@
 import type { Locale } from "./locale-path";
 
-export type ContentSection = { title: string; paragraphs: string[]; steps?: string[] };
+export type ContentSection = { title: string; paragraphs: string[]; steps?: string[]; links?: { label: string; path: string }[] };
 export type DiscoveryPage = {
   title: string;
   description: string;
@@ -10,7 +10,7 @@ export type DiscoveryPage = {
   academy?: string;
 };
 export const SOLUTION_SLUGS = ["digital-courses", "sales-funnels", "crm", "ai-brand-management"] as const;
-export const GUIDE_SLUGS = ["choose-course-platform", "course-sales-funnel"] as const;
+export const GUIDE_SLUGS = ["choose-course-platform", "course-sales-funnel", "digital-course-building-system", "digital-course-platform", "ai-business-management-system", "course-landing-page", "coflow-vs-claude", "coflow-vs-kajabi", "coflow-vs-stan-store"] as const;
 
 const solutions: Record<string, Record<Locale, DiscoveryPage>> = {
   "digital-courses": {

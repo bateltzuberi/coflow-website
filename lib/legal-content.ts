@@ -172,7 +172,7 @@ export const LEGAL: Record<"terms" | "privacy", Record<"he" | "en", LegalDoc>> =
     },
     {
      "t": "p",
-     "x": "9.1 מנוי ותשלום: השירות ניתן במסלול מנוי (ריטיינר חודשי) בתשלום, המעובד באמצעות חברת הסליקה Stripe ו/או בהנפקת חשבונית. המחירים כוללים מע\"מ כדין, אלא אם צוין אחרת."
+     "x": "9.1 מנוי ותשלום: השירות ניתן במסלול מנוי (ריטיינר חודשי) בתשלום, המעובד באמצעות חברת הסליקה Stripe ו/או בהנפקת חשבונית."
     },
     {
      "t": "p",
@@ -485,7 +485,7 @@ export const LEGAL: Record<"terms" | "privacy", Record<"he" | "en", LegalDoc>> =
     },
     {
      "t": "p",
-     "x": "9.1 Subscription and payment: the Service is provided on a paid subscription (monthly retainer) basis, processed via Stripe and/or by invoice. Prices include VAT as applicable, unless stated otherwise."
+     "x": "9.1 Subscription and payment: the Service is provided on a paid subscription (monthly retainer) basis, processed via Stripe and/or by invoice. Prices exclude VAT. VAT may apply depending on your location and is added at checkout where required."
     },
     {
      "t": "p",
