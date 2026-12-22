@@ -567,3 +567,12 @@
 .co3 .en{font-family:var(--font-redhat),system-ui,sans-serif}
 /* the How page pictures sit on paper (was inline in the mockup) */
 .co3 .co3-pic{background:var(--co3-paper)}
+
+/* "Built for …" under the hero headline (components/home/typed-line.tsx), in the
+   headline's own light/medium pair. One line, always, so the page never jumps
+   while it types. Approved by Batel 2026-12-22. */
+.co3 .co3-hc .hm-typed{margin:clamp(12px,2.2vh,20px) 0 0;font-weight:300;font-size:clamp(20px,min(2.2vw,3.8vh),32px);line-height:1.35;min-height:1.35em;color:var(--co3-cocoa-soft);white-space:nowrap}
+.co3 .co3-hc .hm-typed .hm-tw{font-weight:500;color:var(--co3-cocoa)}
+.co3 .co3-hc .hm-typed .hm-caret{display:inline-block;width:3px;height:1.05em;vertical-align:-.15em;margin-inline-start:4px;border-radius:2px;background:var(--co3-pink);animation:co3-caret 1s steps(1) infinite}
+@keyframes co3-caret{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.co3 .co3-hc .hm-typed .hm-caret{animation:none}}

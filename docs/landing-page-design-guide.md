@@ -32,7 +32,7 @@ Product claims: `PRODUCT.md`. How to talk to Batel: `WORKING-WITH-BATEL.md`.
 
 ## 2. Home page contract (do not break)
 
-Order is fixed: **top bar → hero (headline, orb, three start cards) → three steps → leads and
+Order is fixed: **top bar → hero (headline, typed "Built for …" line, orb, three start cards) → three steps → leads and
 clients → the 2027 plan → examples → plans → closing (asks again, the same three cards) → footer.**
 
 - **After the plans comes only the closing section, then the footer.** Batel put the closing
