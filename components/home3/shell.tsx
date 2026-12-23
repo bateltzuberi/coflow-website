@@ -3,6 +3,7 @@ import Image from "next/image";
 import { SITE } from "@/lib/site";
 import { localizedPath, type Locale } from "@/lib/locale-path";
 import type { Home3Copy } from "@/lib/home3-copy";
+import { LocaleSwitcher } from "@/components/locale-switcher";
 import { ArrowUp, PickIcon } from "./icons";
 import { Rich } from "./rich";
 
@@ -34,7 +35,8 @@ export function TopBar({ t, locale, onHome, current }: { t: Home3Copy; locale: L
           </a>
           <a href={onPage("#plan2027")}>{t.nav.plan2027}</a>
           <a href={onPage("#plans")}>{t.nav.plans}</a>
-          <a href={`${SITE.studioAppUrl}/login?lang=${locale}`}>{t.nav.login}</a>
+          <a href={`${SITE.studioAppUrl}/login?lang=${locale}`} className="co3-sblogin">{t.nav.login}</a>
+          <LocaleSwitcher locale={locale} className="co3-sblang" />
         </nav>
       </div>
     </header>
