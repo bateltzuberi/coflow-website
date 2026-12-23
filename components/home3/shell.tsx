@@ -30,12 +30,15 @@ export function TopBar({ t, locale, onHome, current }: { t: Home3Copy; locale: L
           <Image src="/brand/coflow-wordmark-blue.png" alt="coflow" width={105} height={24} priority />
         </a>
         <nav className="co3-sbnav">
-          <a href={howHref(locale)} aria-current={current === "how" ? "page" : undefined}>
+          <a href={howHref(locale)} aria-current={current === "how" ? "page" : undefined} className="co3-sbhow">
             {t.nav.how}
           </a>
           <a href={onPage("#plan2027")}>{t.nav.plan2027}</a>
           <a href={onPage("#plans")}>{t.nav.plans}</a>
-          <a href={`${SITE.studioAppUrl}/login?lang=${locale}`} className="co3-sblogin">{t.nav.login}</a>
+          <a href={`${SITE.studioAppUrl}/login?lang=${locale}`} className="co3-sblogin">
+            <span className="co3-sbwide">{t.nav.login}</span>
+            <span className="co3-sbshort">{t.nav.loginShort}</span>
+          </a>
           <LocaleSwitcher locale={locale} className="co3-sblang" />
         </nav>
       </div>
