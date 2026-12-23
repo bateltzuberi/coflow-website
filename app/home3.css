@@ -387,8 +387,7 @@
 @container (max-width:900px){.co3 .co3-pgrid{grid-template-columns:minmax(0,1fr);gap:16px}
 .co3 .co3-plans{padding:64px 0}
 .co3 .co3-pl-desc{min-height:0}
-.co3 .co3-sbnav{gap:12px;font-size:12.5px}
-.co3 .co3-sbnav a.co3-sblogin{display:none}}
+.co3 .co3-sbnav{gap:12px;font-size:12.5px}}
 .co3 .co3-hero.co3-hc{padding-top:clamp(24px,5.5vh,88px);padding-bottom:clamp(40px,8vh,104px)}
 .co3 .co3-hc .co3-horb{margin:clamp(18px,3.6vh,44px) 0 clamp(14px,2.6vh,28px)}
 .co3 .co3-hc .co3-picks{gap:clamp(8px,1.2vh,10px)}
@@ -561,6 +560,10 @@
 .co3 .co3-sbnav a[aria-current="page"]{color:var(--co3-cocoa);font-weight:500}
 /* the language link joins the menu: the logo never squeezes to make room for it on a narrow phone */
 .co3 .co3-sblogo{flex:none}
+/* logging in is always in the menu: a phone shows the short word, and "how it works" (also in the footer) gives it the room */
+.co3 .co3-sbshort{display:none}
+@container (max-width:560px){.co3 .co3-sbwide,.co3 .co3-sbnav a.co3-sbhow{display:none}
+.co3 .co3-sbshort{display:inline}}
 @container (max-width:900px){.co3 .co3-sbin{gap:12px}}
 @container (max-width:374px){.co3 .co3-sblogo img{height:20px}}
 @container (max-width:350px){.co3 .co3-sbin{gap:8px}

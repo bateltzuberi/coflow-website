@@ -16,7 +16,8 @@ export const HOME3 = {
       "how": "איך זה עובד",
       "plan2027": "תכנון 2027",
       "plans": "מסלולים",
-      "login": "כבר יש לי חשבון"
+      "login": "כבר יש לי חשבון",
+      "loginShort": "כניסה"
     },
     "otherLang": {
       "label": "English"
@@ -348,7 +349,8 @@ export const HOME3 = {
       "how": "How it works",
       "plan2027": "Plan 2027",
       "plans": "Plans",
-      "login": "I have an account"
+      "login": "I have an account",
+      "loginShort": "Log in"
     },
     "otherLang": {
       "label": "עברית"
