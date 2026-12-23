@@ -1,11 +1,15 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
 import { SITE } from "@/lib/site";
 
 // Counts two steps of the sign-up funnel for /admin/traffic in the Studio:
-// a visit to a page here, and a tap on a link to the Studio sign-up.
+// a visit to a page here, and a tap on a link to the Studio sign-up. Also
+// `page_view`: a visit to each address, once per tab, so every page here has
+// its own number (the "visit" step only knows the first page of the visit).
+// The Studio's public pages (/2027, /build…) count themselves the same way.
 //
 // Anonymous by design: no cookie, nothing about the person. The Studio's POST
 // /api/funnel stores the step, the page, where the visitor came from
@@ -49,6 +53,7 @@ function send(body: Record<string, string | boolean | null>) {
 }
 
 export function FunnelBeacon({ locale }: { locale: "he" | "en" }) {
+  const pathname = usePathname();
   useEffect(() => {
     // Where she came from is decided on the first page of the visit and kept
     // for the rest of it, so a click through to /guides still counts as
@@ -88,10 +93,15 @@ export function FunnelBeacon({ locale }: { locale: "he" | "en" }) {
 
     if (once("visit")) send({ step: "visit", path: window.location.pathname, source: src, campaign, locale, visitId });
 
+    const path = window.location.pathname;
+    if (once(`page:${path}`)) send({ step: "page_view", path, source: src, campaign, locale, visitId });
+
     const onClick = (e: MouseEvent) => {
       const a = (e.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
-      if (!a || !/^\/(join|signup)\b/.test(a.href.slice(SITE.studioAppUrl.length)) || !a.href.startsWith(SITE.studioAppUrl)) return;
-      if (once("join_click")) send({ step: "join_click", path: window.location.pathname, source: src, campaign, locale, visitId });
+      if (!a || !a.href.startsWith(`${SITE.studioAppUrl}/`)) return;
+      const to = a.href.slice(SITE.studioAppUrl.length);
+      if (!/^\/(join|signup|build|2027)\b/.test(to)) return;
+      if (/^\/(join|signup)\b/.test(to) && once("join_click")) send({ step: "join_click", path: window.location.pathname, source: src, campaign, locale, visitId });
       try {
         const url = new URL(a.href);
         if (!url.searchParams.has("utm_source")) url.searchParams.set("utm_source", src);
@@ -104,7 +114,7 @@ export function FunnelBeacon({ locale }: { locale: "he" | "en" }) {
     };
     document.addEventListener("click", onClick, true);
     return () => document.removeEventListener("click", onClick, true);
-  }, [locale]);
+  }, [locale, pathname]);
 
   return null;
 }
