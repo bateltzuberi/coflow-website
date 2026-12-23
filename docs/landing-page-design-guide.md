@@ -47,28 +47,24 @@ clients → the 2027 plan → examples → plans → closing (asks again, the sa
 
 ## 3. Every other page: how it is built
 
-Use the same skeleton on every non-home page:
+Every inner page is in the home page's design (Batel, 2026-12-23). Build it with
+`components/home3/inner-page.tsx`, never with a menu or footer of its own:
 
 ```
-<Nav />
-<main>
-  band      py-16 md:py-20, background var(--color-surface-2), centred h1 + one sentence
-  section   .section pt-0 > .container-page > h2.font-display-h2 + grid of cards
-</main>
-<Footer />
+<InnerPage closing>            top bar, glow, footer; `closing` adds the three start cards
+  <InnerHero h1 sub />         index pages: orb, centred h1 (<b> marks the heavier words), one sentence
+  <section co3-wrap co3-ipsec> h2 + co3-ipcards > co3-ipcard
+  <article co3-wrap co3-doc>   reading pages: h1, co3-lede, then a co3-prose body
+</InnerPage>
 ```
 
-Reference implementations: `app/academy/page.tsx` (index) and `app/[locale]/guides/page.tsx`.
+Reference implementations: `app/academy/page.tsx` (index), `components/discovery-page.tsx` (article),
+`components/legal-page.tsx` (terms, privacy, accessibility). Styles: end of `app/home3.css`.
 
-- Page title: `h1.font-display`, `text-[32px] sm:text-[46px] md:text-[56px]`.
-- Section heading: `h2.font-display-h2`, `text-[24px] md:text-[30px]`, `mb-6`.
-- Card: `rounded-[24px] bg-surface border border-line p-6 md:p-7`. Title 19/21px bold, body 15px
-  `text-ink-700`, `leading-[1.6]`. The title is the link.
-- Grid: `grid grid-cols-1 md:grid-cols-2 gap-5`.
-- `/how-it-works` and `/about` use the home page design instead: `co3-` classes, `TopBar`, `Closing` and
-  `Footer` from `components/home3/shell.tsx`.
-- Article pages are `max-w-3xl`, body 18px, and are built by `DiscoveryPage`. Do not hand-build
-  an article page.
+- `/how-it-works` and `/about` mount the same `TopBar`, `Closing` and `Footer` directly.
+- `/for/[source]` (campaign landing pages) still uses the previous home design (`app/home.css`).
+- `closing` is for pages that sell (guides, solutions). Not on legal pages, the help centre or the 404.
+- Article pages are built by `DiscoveryPage`. Do not hand-build an article page.
 - Exactly one `<h1>` per page.
 
 ## 4. Colour

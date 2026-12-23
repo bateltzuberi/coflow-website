@@ -1,8 +1,7 @@
 import Link from "next/link";
 import { planCardHref } from "@/lib/site";
 import { localizedPath } from "@/lib/locale-path";
-import { Nav } from "@/components/nav";
-import { Footer } from "@/components/footer";
+import { InnerHero, InnerPage } from "@/components/home3/inner-page";
 import { getLocale } from "@/lib/locale";
 
 export const metadata = {
@@ -21,18 +20,13 @@ export default async function NotFound() {
   const locale = await getLocale();
   const t = COPY[locale];
   return (
-    <>
-      <Nav />
-      <section className="mx-auto max-w-2xl px-6 py-28 text-center">
-        <p className="font-mono-label">404</p>
-        <h1 className="mt-6 font-black text-[40px] md:text-[56px] leading-[1] tracking-[-0.03em] text-ink-900">{t.title}</h1>
-        <p className="mt-4 text-[18px] text-ink-700">{t.sub}</p>
-        <div className="mt-8 flex justify-center gap-3 flex-wrap">
-          <Link href={localizedPath("/", locale)} className="btn btn-lime btn-sm">{t.home}</Link>
-          <Link href={planCardHref(locale)} className="btn btn-ghost btn-sm">{t.join}</Link>
+    <InnerPage>
+      <InnerHero eye="404" h1={t.title} sub={t.sub}>
+        <div className="co3-ipbtns">
+          <Link href={localizedPath("/", locale)} className="co3-ipbtn">{t.home}</Link>
+          <Link href={planCardHref(locale)} className="co3-ipbtn co3-quiet">{t.join}</Link>
         </div>
-      </section>
-      <Footer />
-    </>
+      </InnerHero>
+    </InnerPage>
   );
 }

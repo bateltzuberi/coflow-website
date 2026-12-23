@@ -2,8 +2,7 @@ import { localizedPath } from "@/lib/locale-path";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { Nav } from "@/components/nav";
-import { Footer } from "@/components/footer";
+import { InnerPage } from "@/components/home3/inner-page";
 import { JsonLd, breadcrumbsJsonLd, buildMetadata, faqJsonLd } from "@/lib/seo";
 import { getLocale } from "@/lib/locale";
 import { getDict } from "@/lib/dictionary";
@@ -62,7 +61,7 @@ export default async function AcademyAreaPage({
   const side = academySide(area, locale);
 
   return (
-    <>
+    <InnerPage>
       <JsonLd
         data={breadcrumbsJsonLd([
           { name: "Home", path: "/" },
@@ -78,34 +77,22 @@ export default async function AcademyAreaPage({
           })),
         )}
       />
-      <Nav />
-      <main>
-        <section className="section">
-          <div className="container-page">
-            <div className="max-w-2xl mx-auto pt-8 md:pt-12">
-              <Link
-                href={localizedPath("/academy", locale)}
-                className="font-mono-label text-ink-500 underline-offset-4 hover:underline"
-              >
+        <section className="co3-wrap co3-doc">
+              <Link href={localizedPath("/academy", locale)} className="co3-eye">
                 {t.backToIndex}
               </Link>
-              <h1 className="mt-4 font-display text-[30px] sm:text-[40px] md:text-[48px] leading-[1.1]">
-                {side.title}
-              </h1>
-              <p className="mt-5 text-[17px] md:text-[19px] leading-[1.55] text-ink-700">
-                {side.intro}
-              </p>
+              <h1>{side.title}</h1>
+              <p className="co3-lede">{side.intro}</p>
 
               {/* A table of contents, so a long page is still navigable and every
                   answer has an internal link pointing at it. */}
-              <nav className="mt-8 rounded-[24px] bg-surface border border-line p-6">
-                <p className="font-mono-label text-ink-500">{t.inThisArea}</p>
-                <ul className="mt-3 space-y-1.5">
+              <nav className="co3-iptoc" aria-label={t.inThisArea}>
+                <span className="co3-eye">{t.inThisArea}</span>
+                <ul className="co3-iplinks">
                   {area.articles.map((article) => (
                     <li key={article.id}>
                       <a
                         href={`#${article.id}`}
-                        className="text-[15px] leading-[1.5] text-ink-700 underline-offset-4 hover:underline"
                       >
                         {articleSide(article, locale).q}
                       </a>
@@ -113,51 +100,44 @@ export default async function AcademyAreaPage({
                   ))}
                 </ul>
               </nav>
-            </div>
-          </div>
-        </section>
 
-        <section className="section pt-0">
-          <div className="container-page">
-            <div className="max-w-2xl mx-auto space-y-8">
+            <div className="co3-prose">
               {area.articles.map((article) => {
                 const a = articleSide(article, locale);
                 return (
-                  <article key={article.id} id={article.id} className="scroll-mt-24">
-                    <h2 className="text-[20px] md:text-[23px] font-bold text-ink-900 leading-snug">
+                  <article key={article.id} id={article.id} >
+                    <h2>
                       {a.q}
                     </h2>
                     {article.asked && (
-                      <p className="mt-2 font-mono-label text-ink-500">{t.askedBadge}</p>
+                      <p className="co3-small">{t.askedBadge}</p>
                     )}
                     {a.a.map((paragraph, i) => (
                       <p
                         key={i}
-                        className="mt-3 text-[16px] md:text-[17px] leading-[1.65] text-ink-700"
                       >
                         {paragraph}
                       </p>
                     ))}
                     {a.steps && a.steps.length > 0 && (
-                      <ol className="mt-4 space-y-3">
+                      <ol className="co3-steplist">
                         {a.steps.map((step, k) => (
-                          <li key={k} className="flex gap-3">
+                          <li key={k}>
                             <span
                               aria-hidden
-                              className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-surface-2 text-[12px] font-bold text-ink-900"
+                              className="co3-sn"
                             >
                               {k + 1}
                             </span>
                             <span className="min-w-0">
-                              <span className="block text-[16px] leading-[1.65] text-ink-700">
+                              <span className="block">
                                 {step.text}
                               </span>
                               {step.link && (
                                 <a
                                   href={academyLinkHref(step.link.href)}
-                                  className="mt-1 inline-block text-[14px] text-ink-900 underline-offset-4 hover:underline"
                                 >
-                                  {step.link.label} →
+                                  {step.link.label} {locale === "he" ? "←" : "→"}
                                 </a>
                               )}
                             </span>
@@ -170,12 +150,12 @@ export default async function AcademyAreaPage({
                       <AcademyShotFigure key={shot.src} shot={shot} />
                     ))}
                     {a.links && a.links.length > 0 && (
-                      <div className="mt-4 flex flex-wrap gap-2">
+                      <div className="co3-ipbtns">
                         {a.links.map((link) => (
                           <a
                             key={link.href}
                             href={academyLinkHref(link.href)}
-                            className="btn btn-ghost btn-sm"
+                            className="co3-ipbtn co3-quiet"
                           >
                             {link.label}
                           </a>
@@ -186,22 +166,17 @@ export default async function AcademyAreaPage({
                 );
               })}
             </div>
-          </div>
         </section>
 
-        <section className="section pt-0">
-          <div className="container-page">
-            <div className="max-w-2xl mx-auto rounded-[24px] bg-surface border border-line p-7 text-center">
-              <h2 className="text-[19px] md:text-[21px] font-bold text-ink-900">{t.ctaTitle}</h2>
-              <p className="mt-2 text-[15px] leading-[1.6] text-ink-700">{t.ctaBody}</p>
-              <a className="btn btn-lime mt-5" href={SITE.studioAppUrl}>
+        <section className="co3-wrap co3-ipsec">
+            <div className="co3-ipask">
+              <h2>{t.ctaTitle}</h2>
+              <p>{t.ctaBody}</p>
+              <a className="co3-ipbtn" href={SITE.studioAppUrl}>
                 {t.ctaButton}
               </a>
             </div>
-          </div>
         </section>
-      </main>
-      <Footer />
-    </>
+    </InnerPage>
   );
 }

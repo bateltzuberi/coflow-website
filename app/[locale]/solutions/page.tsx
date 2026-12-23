@@ -1,7 +1,6 @@
 import { getLocale } from "@/lib/locale";
-import { Nav } from "@/components/nav";
-import { Footer } from "@/components/footer";
 import { DiscoveryLinks } from "@/components/discovery-links";
+import { InnerHero, InnerPage } from "@/components/home3/inner-page";
 import { buildMetadata } from "@/lib/seo";
 
 export async function generateMetadata() {
@@ -10,5 +9,10 @@ export async function generateMetadata() {
 }
 export default async function Solutions() {
   const locale = await getLocale();
-  return <><Nav /><main className="container-page py-16 md:py-24"><h1 className="max-w-4xl mx-auto font-display text-[40px] md:text-[56px] mb-16">{locale === "he" ? "העסק שלך בקופלו" : "Your business in Coflow"}</h1><DiscoveryLinks locale={locale} /></main><Footer /></>;
+  return (
+    <InnerPage closing>
+      <InnerHero h1={locale === "he" ? "העסק שלך <b>בקופלו</b>" : "Your business <b>in Coflow</b>"} />
+      <DiscoveryLinks locale={locale} />
+    </InnerPage>
+  );
 }
