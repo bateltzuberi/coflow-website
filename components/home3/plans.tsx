@@ -31,6 +31,8 @@ export async function Plans({ t, locale }: { t: Home3Copy; locale: Locale }) {
   const eur = (v: number) => `€${Number.isInteger(v) ? whole.format(v) : cents.format(v)}`;
   return (
     <section className="co3-plans" id="plans">
+      {/* Older links, here and in Studio, still say #price. */}
+      <span id="price" className="co3-anc" />
       <div className="co3-wrap co3-rv">
         <h2 className="co3-h2">{t.plans.h}</h2>
         <Trial t={t} />

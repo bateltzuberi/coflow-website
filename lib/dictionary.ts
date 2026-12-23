@@ -51,7 +51,7 @@ export const DICT = {
       // here — they are published by the product app and fetched (lib/academy.ts).
       // Only the page's own framing lives in this dictionary.
       title: "האקדמיה של קופלו",
-      heroQuestion: "איך אפשר לעזור?",
+      heroQuestion: "איך אפשר <b>לעזור?</b>",
       searchPlaceholder: "חיפוש שאלה…",
       searchLabel: "חיפוש באקדמיה",
       searchNoResults: "לא נמצאה שאלה כזאת.",
@@ -139,7 +139,7 @@ export const DICT = {
 
     academy: {
       title: "Coflow Academy",
-      heroQuestion: "How can we help?",
+      heroQuestion: "How can we <b>help?</b>",
       searchPlaceholder: "Search for a question…",
       searchLabel: "Search the academy",
       searchNoResults: "No question matched that.",

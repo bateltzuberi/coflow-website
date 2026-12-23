@@ -1,5 +1,4 @@
-import { Nav } from "./nav";
-import { Footer } from "./footer";
+import { InnerPage } from "./home3/inner-page";
 import { getLocale } from "@/lib/locale";
 import { LEGAL } from "@/lib/legal-content";
 import { ACCESSIBILITY_STATEMENT } from "@/lib/accessibility-statement";
@@ -9,29 +8,27 @@ export async function LegalPage({ doc }: { doc: "terms" | "privacy" | "accessibi
   const locale = (await getLocale()) === "en" ? "en" : "he";
   const d = doc === "accessibility" ? ACCESSIBILITY_STATEMENT[locale] : LEGAL[doc][locale];
   return (
-    <>
-      <Nav />
-      <main className="container-page">
-        <article className="mx-auto max-w-[760px] pt-10 md:pt-16 pb-8 text-ink-900">
-          <h1 className="font-black text-[36px] md:text-[52px] leading-[1.05] tracking-[-0.03em]">{d.title}</h1>
-          <p className="mt-3 text-[15px] text-ink-500">{d.updated}</p>
-          <div className="mt-10 flex flex-col gap-4 text-[16.5px] leading-[1.75] text-ink-700">
+    <InnerPage>
+      <article className="co3-wrap co3-doc">
+        <h1>{d.title}</h1>
+        <p className="co3-date">{d.updated}</p>
+        <div className="co3-prose">
             {d.blocks.map((b, i) => {
               if (b.t === "h2")
                 return (
-                  <h2 key={i} className="mt-8 text-[22px] md:text-[24px] font-extrabold leading-tight text-ink-900">
+                  <h2 key={i}>
                     {b.x}
                   </h2>
                 );
               if (b.t === "h3")
                 return (
-                  <h3 key={i} className="mt-3 text-[18px] font-bold text-ink-900">
+                  <h3 key={i}>
                     {b.x}
                   </h3>
                 );
               if (b.t === "ul")
                 return (
-                  <ul key={i} className="list-disc ps-6 flex flex-col gap-2">
+                  <ul key={i}>
                     {b.items.map((it) => (
                       <li key={it}>{it}</li>
                     ))}
@@ -43,7 +40,6 @@ export async function LegalPage({ doc }: { doc: "terms" | "privacy" | "accessibi
                     {b.lead}{" "}
                     <a
                       href="https://studio.coflow.social/cookies"
-                      className="font-bold text-ink-900 underline underline-offset-4"
                     >
                       {b.link}
                     </a>
@@ -51,12 +47,12 @@ export async function LegalPage({ doc }: { doc: "terms" | "privacy" | "accessibi
                 );
               if (b.t === "table")
                 return (
-                  <div key={i} className="overflow-x-auto rounded-2xl border border-line bg-surface">
-                    <table className="w-full text-[14.5px] leading-snug">
-                      <thead className="bg-surface-2 text-ink-900">
+                  <div key={i} className="co3-tbl" tabIndex={0} role="region" aria-label={b.head.join(", ")}>
+                    <table>
+                      <thead>
                         <tr>
                           {b.head.map((h) => (
-                            <th key={h} className="text-start font-bold px-4 py-3">
+                            <th key={h}>
                               {h}
                             </th>
                           ))}
@@ -64,9 +60,9 @@ export async function LegalPage({ doc }: { doc: "terms" | "privacy" | "accessibi
                       </thead>
                       <tbody>
                         {b.rows.map((r) => (
-                          <tr key={r[0]} className="border-t border-line align-top">
+                          <tr key={r[0]}>
                             {r.map((c, j) => (
-                              <td key={j} className="px-4 py-3">
+                              <td key={j}>
                                 {c}
                               </td>
                             ))}
@@ -78,11 +74,11 @@ export async function LegalPage({ doc }: { doc: "terms" | "privacy" | "accessibi
                 );
               return (
                 <p key={i}>
-                  {"label" in b && b.label ? <b className="font-bold text-ink-900">{b.label}: </b> : null}
+                  {"label" in b && b.label ? <b>{b.label}: </b> : null}
                   {"link" in b && b.link && b.x.includes(b.link.text) ? (
                     <>
                       {b.x.slice(0, b.x.indexOf(b.link.text))}
-                      <a href={b.link.href} className="font-bold text-ink-900 underline underline-offset-4">
+                      <a href={b.link.href}>
                         {b.link.text}
                       </a>
                       {b.x.slice(b.x.indexOf(b.link.text) + b.link.text.length)}
@@ -93,10 +89,8 @@ export async function LegalPage({ doc }: { doc: "terms" | "privacy" | "accessibi
                 </p>
               );
             })}
-          </div>
-        </article>
-      </main>
-      <Footer />
-    </>
+        </div>
+      </article>
+    </InnerPage>
   );
 }
