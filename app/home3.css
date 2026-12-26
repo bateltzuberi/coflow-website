@@ -377,6 +377,7 @@
 .co3 .co3-pl-btn:hover{background:var(--co3-butter-hover);transform:translateY(-1px)}
 .co3 .co3-pl-btn:focus-visible{outline:3px solid var(--co3-pink);outline-offset:3px}
 .co3 .co3-pl-terms{margin:10px 0 0;font-size:13.5px;color:var(--co3-cocoa-soft);text-align:center}
+.co3 .co3-pl-vat{margin:24px 0 0;font-size:13.5px;color:var(--co3-cocoa-soft);text-align:center}
 .co3 .co3-pl-lab{margin:22px 0 0;font-size:14px;font-weight:500}
 .co3 .co3-plan ul{list-style:none;margin:22px 0 0;padding:22px 0 0;border-top:1px solid var(--co3-oat-2);display:flex;flex-direction:column;gap:10px}
 .co3 .co3-plan .co3-pl-lab+ul{margin-top:10px;padding-top:0;border-top:0}

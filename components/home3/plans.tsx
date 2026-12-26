@@ -74,6 +74,7 @@ export async function Plans({ t, locale }: { t: Home3Copy; locale: Locale }) {
             </div>
           ))}
         </div>
+        {t.plans.vat && <p className="co3-pl-vat">{t.plans.vat}</p>}
       </div>
     </section>
   );
