@@ -4,3 +4,10 @@
 
 [[plugins]]
   package = "@netlify/plugin-nextjs"
+
+# Netlify serves public/ itself and ignores next.config's headers. A font file
+# never changes under its name (app/fonts.css), so the browser keeps it a year.
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
