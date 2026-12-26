@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Heebo, Geist, JetBrains_Mono, Red_Hat_Display } from "next/font/google";
+import { preload } from "react-dom";
 import { SITE } from "@/lib/site";
 import { JsonLd, organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 import { getLocale, dirFor } from "@/lib/locale";
@@ -8,38 +8,14 @@ import { FunnelBeacon } from "@/components/funnel-beacon";
 import { getDict } from "@/lib/dictionary";
 import { AccessibilityMenu } from "@/components/accessibility-menu";
 import { localizedPath } from "@/lib/locale-path";
+import "./fonts.css";
 import "./globals.css";
 
-const heebo = Heebo({
-  variable: "--font-heebo",
-  subsets: ["hebrew", "latin"],
-  weight: ["300", "400", "500", "600", "700", "800", "900"],
-  display: "swap",
-});
-
-const geist = Geist({
-  variable: "--font-geist",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  display: "swap",
-});
-
-// The home page's English face (Batel's pick, 2026-10-08): built like Heebo
-// 900 (geometric, even strokes, solid), so the English page has the Hebrew's
-// presence. Used through --font-redhat in app/home.css.
-const redHat = Red_Hat_Display({
-  variable: "--font-redhat",
-  subsets: ["latin"],
-  weight: ["500", "600", "700", "800", "900"],
-  display: "swap",
-});
-
-const mono = JetBrains_Mono({
-  variable: "--font-mono",
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  display: "swap",
-});
+// The files every page needs first; the rest load only when a page uses them
+// (fonts.css). Red Hat Display is the home page's English face (Batel's pick,
+// 2026-10-08): built like Heebo 900 (geometric, even strokes, solid), so the
+// English page has the Hebrew's presence. Used through --font-redhat.
+const FIRST_FONTS = ["heebo-hebrew", "heebo-latin", "geist-latin", "red-hat-display-latin", "jetbrains-mono-latin"];
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -63,11 +39,12 @@ export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   const locale = await getLocale();
+  for (const f of FIRST_FONTS) preload(`/fonts/${f}-v1.woff2`, { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
   return (
     <html
       lang={locale}
       dir={dirFor(locale)}
-      className={`${heebo.variable} ${geist.variable} ${redHat.variable} ${mono.variable} h-full antialiased`}
+      className="site-fonts h-full antialiased"
     >
       <body className="min-h-full flex flex-col">
         <JsonLd data={organizationJsonLd()} />
