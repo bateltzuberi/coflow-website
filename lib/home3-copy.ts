@@ -171,7 +171,9 @@ export const HOME3 = {
       ]
     },
     "plans": {
-      "h": "המסלולים"
+      "h": "המסלולים",
+      // Hebrew never mentions VAT (owner, 2026-12-22).
+      "vat": ""
     },
     "close": {
       "h": "מה נבנה לך <b>עכשיו?</b>"
@@ -504,7 +506,8 @@ export const HOME3 = {
       ]
     },
     "plans": {
-      "h": "Plans"
+      "h": "Plans",
+      "vat": "Prices are in euros and exclude VAT. VAT may apply depending on your location."
     },
     "close": {
       "h": "What should Coflow <b>build for you?</b>"
