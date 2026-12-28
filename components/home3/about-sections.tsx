@@ -44,7 +44,7 @@ export function AboutSections({ a, locale }: { a: ReturnType<typeof getAboutCopy
         ))}
         <p className="co3-abco">
           <span>
-            {a.company} <span dir="ltr">SheBossIt (Cyprus) Ltd</span>
+            {a.company} <span dir="ltr">SHEBOSSIT LTD</span>
           </span>
           <a href="mailto:contact@shebossit.com" dir="ltr">
             contact@shebossit.com

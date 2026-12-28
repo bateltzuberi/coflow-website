@@ -31,7 +31,7 @@ try {
       assert.equal((html.match(/<h1(?:\s|>)/g) ?? []).length, 1, `${url}: one h1`);
       const visibleText = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "").replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#x27;/g, "'").replace(/\s+/g, " ");
       const json = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map(m => JSON.parse(m[1]));
-      assert.ok(json.some(s => s["@type"] === "Organization" && s.legalName === "SheBossIt (Cyprus) Ltd"));
+      assert.ok(json.some(s => s["@type"] === "Organization" && s.legalName === "SHEBOSSIT LTD"));
       for (const schema of json.filter(s => s["@type"] === "FAQPage")) {
         for (const question of schema.mainEntity) {
           assert.ok(visibleText.includes(question.name), `${url}: visible FAQ question`);

@@ -102,7 +102,7 @@ export function organizationJsonLd() {
     "@context": "https://schema.org",
     "@type": "Organization",
     "@id": `${SITE.url}/#organization`,
-    legalName: "SheBossIt (Cyprus) Ltd",
+    legalName: "SHEBOSSIT LTD",
     alternateName: "קופלו",
     name: SITE.name,
     url: SITE.url,

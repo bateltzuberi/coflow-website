@@ -37,7 +37,7 @@ export const LEGAL: Record<"terms" | "privacy", Record<"he" | "en", LegalDoc>> =
     },
     {
      "t": "p",
-     "x": "1.1 ברוך/ה הבא/ה לקופלו (Coflow), פלטפורמת תוכנה (SaaS) לניהול השיווק, המכירות והלקוחות של עסקים, מותגים אישיים וסוכנויות (להלן: \"הפלטפורמה\" או \"השירות\"), המופעלת על ידי SheBossIt (Cyprus) Ltd (להלן: \"קופלו\", \"החברה\" או \"אנחנו\")."
+     "x": "1.1 ברוך/ה הבא/ה לקופלו (Coflow), פלטפורמת תוכנה (SaaS) לניהול השיווק, המכירות והלקוחות של עסקים, מותגים אישיים וסוכנויות (להלן: \"הפלטפורמה\" או \"השירות\"), המופעלת על ידי SHEBOSSIT LTD (להלן: \"קופלו\", \"החברה\" או \"אנחנו\")."
     },
     {
      "t": "p",
@@ -354,7 +354,7 @@ export const LEGAL: Record<"terms" | "privacy", Record<"he" | "en", LegalDoc>> =
     },
     {
      "t": "p",
-     "x": "1.1 Welcome to Coflow, a software platform (SaaS) for managing the marketing, sales and clients of businesses, personal brands and agencies (the \"Platform\" or the \"Service\"), operated by SheBossIt (Cyprus) Ltd   (hereinafter: \"Coflow\", the \"Company\" or \"We\")."
+     "x": "1.1 Welcome to Coflow, a software platform (SaaS) for managing the marketing, sales and clients of businesses, personal brands and agencies (the \"Platform\" or the \"Service\"), operated by SHEBOSSIT LTD   (hereinafter: \"Coflow\", the \"Company\" or \"We\")."
     },
     {
      "t": "p",
@@ -673,7 +673,7 @@ export const LEGAL: Record<"terms" | "privacy", Record<"he" | "en", LegalDoc>> =
     },
     {
      "t": "p",
-     "label": "SheBossIt (Cyprus) Ltd (להלן",
+     "label": "SHEBOSSIT LTD (להלן",
      "x": "\"קופלו\" או \"אנחנו\"), המפעילה את פלטפורמת קופלו (Coflow) לניהול השיווק, המכירות והלקוחות של עסקים, מותגים אישיים וסוכנויות (להלן: \"הפלטפורמה\" או \"השירות\"), מכבדת את פרטיות המשתמשים והלקוחות שלה ומחויבת להגן על המידע האישי הנאסף אודותיהם. מדיניות פרטיות זו מפרטת כיצד קופלו אוספת, משתמשת, משמרת, חושפת ומגנה על מידע אישי (Personal Data) בעת השימוש בשירות, בהתאם לתקנות הגנת המידע הכלליות של האיחוד האירופי (GDPR) ולהוראות הדין החל."
     },
     {
@@ -1158,7 +1158,7 @@ export const LEGAL: Record<"terms" | "privacy", Record<"he" | "en", LegalDoc>> =
     },
     {
      "t": "p",
-     "label": "SheBossIt (Cyprus) Ltd  (hereinafter",
+     "label": "SHEBOSSIT LTD  (hereinafter",
      "x": "\"Coflow\" or \"We\"), which operates the Coflow platform for managing the marketing, sales and clients of businesses, personal brands and agencies (the \"Platform\" or the \"Service\"), respects the privacy of its users and customers and is committed to protecting the Personal Data collected about them. This privacy policy describes how Coflow collects, uses, retains, discloses, and protects Personal Data when you use the Service, in accordance with the EU General Data Protection Regulation (GDPR) and applicable law."
     },
     {
