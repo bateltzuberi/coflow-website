@@ -10,6 +10,7 @@
 // cookie answer, placed right after the two cookies it controls.
 // Terms 13.2's period was changed from 30 to 90 days by Batel on 2026-11-29
 // (one number everywhere: the studio's cancel screen and email say 90 too).
+// The contact blocks' company line and address are Batel's text of 2026-12-28.
 
 export type LegalBlock =
   | { t: "h2" | "h3"; x: string }
@@ -24,7 +25,7 @@ export const LEGAL: Record<"terms" | "privacy", Record<"he" | "en", LegalDoc>> =
  "terms": {
   "he": {
    "title": "תנאי שימוש —Coflow",
-   "updated": "תאריך עדכון אחרון: 09/12/2026",
+   "updated": "תאריך עדכון אחרון: 28/12/2026",
    "blocks": [
     {
      "t": "h2",
@@ -321,7 +322,7 @@ export const LEGAL: Record<"terms" | "privacy", Record<"he" | "en", LegalDoc>> =
     {
      "t": "p",
      "label": "שם החברה",
-     "x": "SheBossIt (Cyprus) Ltd"
+     "x": "SHEBOSSIT LTD (HE 484231)"
     },
     {
      "t": "p",
@@ -331,13 +332,13 @@ export const LEGAL: Record<"terms" | "privacy", Record<"he" | "en", LegalDoc>> =
     {
      "t": "p",
      "label": "כתובת",
-     "x": "Voreiou Ipeirou, Diana Gardens, Block A, Apartment 2, 8035 Paphos, Cyprus"
+     "x": "6A Voreiou Ipeirou, Diana Gardens, 8035 Paphos, Cyprus"
     }
    ]
   },
   "en": {
    "title": "Terms of Use — Coflow",
-   "updated": "Last updated: 09/12/2026",
+   "updated": "Last updated: 28/12/2026",
    "blocks": [
     {
      "t": "h2",
@@ -634,7 +635,7 @@ export const LEGAL: Record<"terms" | "privacy", Record<"he" | "en", LegalDoc>> =
     {
      "t": "p",
      "label": "Company name",
-     "x": "SheBossIt (Cyprus) Ltd"
+     "x": "SHEBOSSIT LTD (HE 484231)"
     },
     {
      "t": "p",
@@ -644,7 +645,7 @@ export const LEGAL: Record<"terms" | "privacy", Record<"he" | "en", LegalDoc>> =
     {
      "t": "p",
      "label": "Address",
-     "x": "Voreiou Ipeirou, Diana Gardens, Block A, Apartment 2, 8035 Paphos, Cyprus"
+     "x": "6A Voreiou Ipeirou, Diana Gardens, 8035 Paphos, Cyprus"
     }
    ]
   }
@@ -652,7 +653,7 @@ export const LEGAL: Record<"terms" | "privacy", Record<"he" | "en", LegalDoc>> =
  "privacy": {
   "he": {
    "title": "מדיניות פרטיות — קופלו (Coflow)",
-   "updated": "תאריך עדכון אחרון: 22/11/2026",
+   "updated": "תאריך עדכון אחרון: 28/12/2026",
    "blocks": [
     {
      "t": "h2",
@@ -1116,7 +1117,7 @@ export const LEGAL: Record<"terms" | "privacy", Record<"he" | "en", LegalDoc>> =
     {
      "t": "p",
      "label": "שם החברה",
-     "x": "SheBossIt (Cyprus) Ltd"
+     "x": "SHEBOSSIT LTD (HE 484231)"
     },
     {
      "t": "p",
@@ -1126,13 +1127,13 @@ export const LEGAL: Record<"terms" | "privacy", Record<"he" | "en", LegalDoc>> =
     {
      "t": "p",
      "label": "כתובת",
-     "x": "Voreiou Ipeirou, Diana Gardens, Block A, Apartment 2, 8035 Paphos, Cyprus"
+     "x": "6A Voreiou Ipeirou, Diana Gardens, 8035 Paphos, Cyprus"
     }
    ]
   },
   "en": {
    "title": "Privacy Policy — Coflow",
-   "updated": "Last updated: 22/11/2026",
+   "updated": "Last updated: 28/12/2026",
    "blocks": [
     {
      "t": "h2",
@@ -1592,7 +1593,7 @@ export const LEGAL: Record<"terms" | "privacy", Record<"he" | "en", LegalDoc>> =
     {
      "t": "p",
      "label": "Company name",
-     "x": "SheBossIt (Cyprus) Ltd"
+     "x": "SHEBOSSIT LTD (HE 484231)"
     },
     {
      "t": "p",
@@ -1602,7 +1603,7 @@ export const LEGAL: Record<"terms" | "privacy", Record<"he" | "en", LegalDoc>> =
     {
      "t": "p",
      "label": "Address",
-     "x": "Voreiou Ipeirou, Diana Gardens, Block A, Apartment 2, 8035 Paphos, Cyprus"
+     "x": "6A Voreiou Ipeirou, Diana Gardens, 8035 Paphos, Cyprus"
     }
    ]
   }
