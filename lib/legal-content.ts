@@ -11,6 +11,10 @@
 // Terms 13.2's period was changed from 30 to 90 days by Batel on 2026-11-29
 // (one number everywhere: the studio's cancel screen and email say 90 too).
 // The contact blocks' company line and address are Batel's text of 2026-12-28.
+// Terms 6.4 and the two privacy paragraphs on tracking codes (cookies section)
+// are the lawyer's update of 2026-12-23. His files were again built on an older
+// copy (old address, no 9A, 30 days in 13.2, Israeli law in the English 16.1),
+// so only the new clauses were taken.
 
 export type LegalBlock =
   | { t: "h2" | "h3"; x: string }
@@ -134,6 +138,10 @@ export const LEGAL: Record<"terms" | "privacy", Record<"he" | "en", LegalDoc>> =
     {
      "t": "p",
      "x": "6.3 הלקוח מתחייב שלא להעלות או להפיץ תוכן בלתי חוקי, פוגעני, מפר זכויות של אחר, או תוכן זדוני העלול לפגוע במערכות."
+    },
+    {
+     "t": "p",
+     "x": "6.4 קודי מעקב: השירות מאפשר ללקוח להוסיף לדפים הציבוריים שלו קודי מעקב או אנליטיקה של צד שלישי (כגון Meta Pixel או מזהה Google Analytics). ככל שהלקוח עושה כן: (א) הלקוח הוא הבקר ביחס למידע הנאסף באמצעות קודים אלו, והוא האחראי הבלעדי לחוקיות האיסוף, לרבות קיומו של בסיס חוקי, מסירת הודעת פרטיות מתאימה למבקרים בדפיו ועמידה בתנאי ספק הקוד; (ב) המידע נשלח ישירות מדפדפן המבקר לספק הקוד, וקופלו אינה מקבלת אותו ואינה מעבדת אותו; (ג) מנגנון ההסכמה שמספק השירות הוא כלי טכני בלבד, ואין בו כדי לגרוע מאחריות הלקוח לפי סעיף זה; (ד) הלקוח לא יוסיף קודים שנועדו לאסוף מידע רגיש או לעקוף את הסכמת המבקר. קופלו רשאית להסיר או להשבית כל קוד שלהערכתה הסבירה מפר את הדין או תנאים אלו."
     },
     {
      "t": "h2",
@@ -447,6 +455,10 @@ export const LEGAL: Record<"terms" | "privacy", Record<"he" | "en", LegalDoc>> =
     {
      "t": "p",
      "x": "6.3 The customer undertakes not to upload or distribute unlawful, offensive or infringing content, or malicious content that could harm the systems."
+    },
+    {
+     "t": "p",
+     "x": "6.4 Tracking codes: the Service allows the customer to add third-party tracking or analytics codes (such as a Meta Pixel or a Google Analytics ID) to its public pages. Where the customer does so: (a) the customer is the controller of the data collected through such codes and is solely responsible for the lawfulness of the collection, including having a lawful basis, providing an appropriate privacy notice to its visitors, and complying with the code provider’s terms; (b) the data is sent directly from the visitor’s browser to the code provider, and Coflow does not receive or process it; (c) the consent mechanism provided by the Service is a technical tool only and does not relieve the customer of its responsibility under this section; and (d) the customer shall not add codes intended to collect sensitive data or to circumvent the visitor’s consent. Coflow may remove or disable any code that it reasonably believes violates the law or these Terms."
     },
     {
      "t": "h2",
@@ -814,7 +826,12 @@ export const LEGAL: Record<"terms" | "privacy", Record<"he" | "en", LegalDoc>> =
     },
     {
      "t": "p",
-     "x": "הפלטפורמה אינה עושה שימוש בעוגיות צד-שלישי למטרות פרסום, אנליטיקה או מעקב אחר גולשים (כגון Google Analytics או Meta Pixel)."
+     "x": "קופלו עצמה אינה עושה שימוש בעוגיות צד-שלישי למטרות פרסום, אנליטיקה או מעקב אחר גולשים (כגון Google Analytics או Meta Pixel)."
+    },
+    {
+     "t": "p",
+     "label": "קודי מעקב שמוסיפים לקוחות",
+     "x": "השירות מאפשר ללקוחות להוסיף לדפים הציבוריים שלהם בשירות קודי מעקב או אנליטיקה של צד שלישי (כגון Meta Pixel או מזהה Google Analytics). ככל שלקוח עושה כן, מידע אודות המבקרים בדפים אלו נשלח מדפדפן המבקר ישירות לחשבונו של הלקוח אצל הספק הרלוונטי. קופלו אינה מקבלת מידע זה, אינה ניגשת אליו ואינה שומרת אותו. קודים אלו נטענים רק לאחר שהמבקר נתן את הסכמתו באמצעות באנר העוגיות המוצג בדף. הלקוח הוא הבקר ביחס למידע הנאסף באמצעות קודים אלו (יחד עם ספק הקוד, ככל שהדבר רלוונטי), והוא האחראי ליידע את המבקרים בדפיו במסגרת מדיניות הפרטיות שלו. פניות בנוגע למידע זה יש להפנות ללקוח שאת דפו ביקרת."
     },
     {
      "t": "p",
@@ -1295,7 +1312,12 @@ export const LEGAL: Record<"terms" | "privacy", Record<"he" | "en", LegalDoc>> =
     },
     {
      "t": "p",
-     "x": "The Platform does not use third-party cookies for advertising, analytics or user tracking (such as Google Analytics or Meta Pixel)."
+     "x": "Coflow itself does not use third-party cookies for advertising, analytics or user tracking (such as Google Analytics or Meta Pixel)."
+    },
+    {
+     "t": "p",
+     "label": "Tracking codes added by customers",
+     "x": "The Service allows customers to add their own third-party tracking or analytics codes (such as a Meta Pixel or a Google Analytics ID) to their public pages in the Service. Where a customer does so, data about visitors to those pages is sent by the visitor’s browser directly to the customer’s account with the relevant provider. Coflow does not receive, access or store this data. These codes are loaded only after the visitor has consented through the cookie banner displayed on the page. The customer is the controller of data collected through such codes (together with the code provider, as applicable) and is responsible for informing its visitors in its own privacy policy. Questions regarding such data should be directed to the customer whose page you visited."
     },
     {
      "t": "p",
