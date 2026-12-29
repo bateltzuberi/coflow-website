@@ -50,10 +50,23 @@ function isBareRoot(path: string): boolean {
   return !localeFromPath(path) && withoutLocale(path) === "/";
 }
 
+/** Where the language switcher should go. English-only pages have no Hebrew twin. */
+export function languageSwitchPath(path: string, next: Locale): string {
+  if (next === "he" && isEnglishOnlyPath(path)) return "/he";
+  return localizedPath(path, next);
+}
+
+/** English-only sections: unprefixed visits go to /en, not Hebrew. */
+export function isEnglishOnlyPath(path: string): boolean {
+  const bare = withoutLocale(path);
+  return bare === "/blog" || bare.startsWith("/blog/") || bare.startsWith("/compare/") || bare.startsWith("/alternatives/");
+}
+
 /** Explicit /he and /en URLs keep their language. `/` follows Accept-Language. Other old links stay Hebrew. */
 export function localeRoute(path: string, acceptLanguage?: string | null): { locale: Locale; path: string; redirect: string | null } {
-  const locale = localeFromPath(path) ?? (isBareRoot(path) ? localeFromAcceptLanguage(acceptLanguage) : DEFAULT_LOCALE);
   const bare = withoutLocale(path);
+  const englishOnly = isEnglishOnlyPath(path);
+  const locale = localeFromPath(path) ?? (isBareRoot(path) ? localeFromAcceptLanguage(acceptLanguage) : englishOnly ? "en" : DEFAULT_LOCALE);
   const aliases = ["/home", "/index", "/join", "/diagnosis", "/studio"];
   if (aliases.includes(bare)) return { locale, path: "/", redirect: localizedPath("/", locale) };
   return { locale, path: bare, redirect: localeFromPath(path) ? null : localizedPath(path, locale) };

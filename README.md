@@ -96,6 +96,27 @@ Helpers in [`lib/seo.tsx`](lib/seo.tsx): `buildMetadata()`, `organizationJsonLd(
 Netlify builds `main` automatically. `npm run build`, publish `.next`.
 A merge to `main` is a production deploy of `coflow.social`. Batel or Yuval approves the merge.
 
+## English blog
+
+Articles live as Markdown files in `content/blog/`. Adding an article is adding one file. The index at `/en/blog`, the article page, the sitemap and `llms.txt` pick it up from that file.
+
+Frontmatter fields:
+
+```
+---
+title: How to Price an Online Course in 2027
+description: One or two sentences for search and the article card.
+date: 2026-12-29
+author: Batel Tzuberi, Founder of Coflow
+slug: how-to-price-an-online-course-in-2027
+---
+```
+
+- `title`, `description`, `date` and `slug` are required. `slug` becomes `/en/blog/<slug>`.
+- `author` is optional. If it is missing, the page uses `Batel Tzuberi, Founder of Coflow`.
+- The body is Markdown: `##` and `###` headings, paragraphs, `-` lists, numbered lists, `**bold**`, and `[links](/en/...)`.
+- The blog is English only. `/he/blog` returns 404. Unprefixed `/blog` redirects to `/en/blog`.
+
 ## Public discovery content
 
 Solution pages are `/he|en/solutions/{digital-courses,sales-funnels,crm,ai-brand-management}`.

@@ -11,6 +11,9 @@ type PageSEO = {
   noindex?: boolean;
   /** The language the page is served in, so a share card says so. */
   locale: "he" | "en";
+  /** English-only pages have no Hebrew URL, so hreflang lists English only. */
+  englishOnly?: boolean;
+  ogType?: "website" | "article";
 };
 
 export function buildMetadata({
@@ -20,8 +23,10 @@ export function buildMetadata({
   ogImage,
   noindex,
   locale,
+  englishOnly,
+  ogType,
 }: PageSEO): Metadata {
-  const url = `${SITE.url}${localizedPath(path, locale)}`;
+  const url = `${SITE.url}${localizedPath(path, englishOnly ? "en" : locale)}`;
   // The ROOT layout owns the suffix (`template: "%s · Coflow"`), so the page
   // title must not carry one: adding it here printed "How Coflow works · Coflow
   // · Coflow" in the tab and in Google's result on every page of the site.
@@ -33,7 +38,9 @@ export function buildMetadata({
     title,
     description,
     metadataBase: new URL(SITE.url),
-    alternates: { canonical: url, languages: { he: `${SITE.url}${localizedPath(path, "he")}`, en: `${SITE.url}${localizedPath(path, "en")}`, "x-default": `${SITE.url}${localizedPath(path, "en")}` } },
+    alternates: englishOnly
+      ? { canonical: url, languages: { en: url, "x-default": url } }
+      : { canonical: url, languages: { he: `${SITE.url}${localizedPath(path, "he")}`, en: `${SITE.url}${localizedPath(path, "en")}`, "x-default": `${SITE.url}${localizedPath(path, "en")}` } },
     robots: noindex || isPreviewDeployment()
       ? { index: false, follow: false }
       : { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
@@ -46,7 +53,7 @@ export function buildMetadata({
       // Hebrew is the site's default; it was marked en_US for every page.
       locale: locale === "en" ? "en_US" : "he_IL",
       alternateLocale: locale === "en" ? ["he_IL"] : ["en_US"],
-      type: "website",
+      type: ogType ?? "website",
     },
     twitter: {
       card: "summary_large_image",
@@ -129,6 +136,30 @@ export function breadcrumbsJsonLd(
 }
 
 // JSON-LD: FAQPage — used where we ship an FAQ block.
+export function blogPostingJsonLd(post: {
+  title: string;
+  description: string;
+  path: string;
+  date: string;
+  author: string;
+}) {
+  const url = `${SITE.url}${localizedPath(post.path, "en")}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": `${url}#article`,
+    headline: post.title,
+    description: post.description,
+    datePublished: post.date,
+    dateModified: post.date,
+    inLanguage: "en",
+    url,
+    mainEntityOfPage: { "@type": "WebPage", "@id": url },
+    author: { "@type": "Person", name: post.author, jobTitle: "Founder of Coflow" },
+    publisher: { "@id": `${SITE.url}/#organization` },
+  };
+}
+
 export function faqJsonLd(faqs: { q: string; a: string }[]) {
   return {
     "@context": "https://schema.org",

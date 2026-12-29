@@ -1,7 +1,8 @@
 import Image from "next/image";
+import Link from "next/link";
 
 import { SITE } from "@/lib/site";
-import { localizedPath, type Locale } from "@/lib/locale-path";
+import { languageSwitchPath, localizedPath, type Locale } from "@/lib/locale-path";
 import type { Home3Copy } from "@/lib/home3-copy";
 import { freeSignupUrl } from "@/lib/plans";
 import { LocaleSwitcher } from "@/components/locale-switcher";
@@ -19,6 +20,7 @@ export function TopBar({ t, locale, current }: { t: Home3Copy; locale: Locale; c
   const menu = [
     { href: howHref(locale), label: t.nav.how },
     { href: localizedPath("/about", locale), label: t.nav.about },
+    ...(locale === "en" ? [{ href: "/en/blog", label: "Blog" }] : []),
   ];
   return (
     <header className="co3-sbar">
@@ -36,6 +38,7 @@ export function TopBar({ t, locale, current }: { t: Home3Copy; locale: Locale; c
           <a href={localizedPath("/about", locale)} aria-current={current === "about" ? "page" : undefined} className="co3-sbhow">
             {t.nav.about}
           </a>
+          {locale === "en" && <Link href="/en/blog">Blog</Link>}
           <a href={`${SITE.studioAppUrl}/login?lang=${locale}`} className="co3-sblogin">
             <span className="co3-sbwide">{t.nav.login}</span>
             <span className="co3-sbshort">{t.nav.loginShort}</span>
@@ -90,7 +93,8 @@ export function Footer({ t, locale, path = "/" }: { t: Home3Copy; locale: Locale
               {l.label}
             </a>
           ))}
-          <a href={localizedPath(path, other)} lang={other} hrefLang={other}>
+          {locale === "en" && <Link href="/en/blog">Blog</Link>}
+          <a href={languageSwitchPath(path, other)} lang={other} hrefLang={other}>
             {t.otherLang.label}
           </a>
         </nav>
