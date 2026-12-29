@@ -1,7 +1,8 @@
 import Image from "next/image";
+import { Fragment } from "react";
 
 import { localizedPath, type Locale } from "@/lib/locale-path";
-import type { AboutCopy } from "@/lib/about-copy";
+import { PROOF, type AboutCopy } from "@/lib/about-copy";
 import type { Home3Copy } from "@/lib/home3-copy";
 import { freeSignupUrl } from "@/lib/plans";
 import { SUPPORT_EMAIL } from "@/lib/site";
@@ -33,10 +34,21 @@ export function AboutSections({ a, locale }: { a: AboutCopy; locale: Locale }) {
         </h1>
       </section>
       <section className="co3-wrap co3-abst">
-        {a.story.map((p) => (
-          <p key={p}>
-            <Rich text={p} locale={locale} />
-          </p>
+        {a.story.map((p, i) => (
+          <Fragment key={p}>
+            <p>
+              <Rich text={p} locale={locale} />
+            </p>
+            {i === 0 && (
+              <ul className="co3-abproof">
+                {PROOF.map((src, n) => (
+                  <li key={src}>
+                    <Image src={src} alt={a.proof[n]} width={src.includes("club") ? 461 : 792} height={450} sizes="220px" />
+                  </li>
+                ))}
+              </ul>
+            )}
+          </Fragment>
         ))}
       </section>
       <section className="co3-ct co3-abct">
