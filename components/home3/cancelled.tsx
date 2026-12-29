@@ -7,7 +7,7 @@ import { RECEIPTS, type AboutCopy } from "@/lib/about-copy";
 import type { Locale } from "@/lib/locale-path";
 import { PageWindow } from "./page-window";
 
-/** The systems she cancelled, each with its receipt; a click opens the receipt.
+/** The systems she cancelled, each with the sum on its receipt; a click opens the whole receipt.
  *  The home page lists them without the receipts, to stay short. */
 export function Cancelled({ m, locale, receipts = true }: { m: AboutCopy["money"]; locale: Locale; receipts?: boolean }) {
   const [at, setAt] = useState<string | null>(null);
@@ -21,7 +21,7 @@ export function Cancelled({ m, locale, receipts = true }: { m: AboutCopy["money"
             <li key={s.name}>
               {r && (
                 <button type="button" aria-label={`${m.receipt} ${s.name}`} onClick={() => setAt(s.name)}>
-                  <Image src={r[0]} alt="" width={r[1]} height={r[2]} sizes="(max-width:900px) 45vw, 230px" />
+                  <Image src={r[0].replace(".webp", "-sum.webp")} alt="" width={720} height={480} sizes="(max-width:900px) 45vw, 230px" />
                 </button>
               )}
               <s lang="en" className="en">
