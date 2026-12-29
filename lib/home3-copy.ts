@@ -26,7 +26,7 @@ export const HOME3 = {
       "label": "English"
     },
     "hero": {
-      "h1": "כל העסק שלך במקום אחד,<br><b>וקופלו יודע מה לבנות עכשיו.</b>",
+      "h1": "כל מה שהעסק שלך צריך, <b>בסטודיו אחד.</b>",
       "signup": "הרשמה בחינם",
       "feats": [
         { "title": "דיוור ודפי נחיתה", "sub": "דף שאוסף נרשמים, ומיילים שיוצאים אליהם" },
@@ -178,8 +178,9 @@ export const HOME3 = {
       }
     ],
     "howPage": {
+      "featuresH": "כל מה שהעסק שלך צריך, <b>בסטודיו אחד.</b>",
       "eye": "איך זה עובד",
-      "h1": "כל מה שהעסק שלך צריך, <b>בסטודיו אחד.</b>",
+      "h1": "כל העסק שלך במקום אחד,<br><b>וקופלו יודע מה לבנות עכשיו.</b>",
       "sub": "מוצרים ותשלומים, קורסים, דפי נחיתה, לקוחות, רשימות תפוצה, סדרות מיילים ותוכן לרשתות. הכל מחובר, וקופלו בונה את מה שחסר ישר בתוכו.",
       "toc": "חלקי הדף",
       "sections": [
@@ -328,7 +329,7 @@ export const HOME3 = {
       "label": "עברית"
     },
     "hero": {
-      "h1": "Your whole business in one place, <b>and Coflow knows what to build next.</b>",
+      "h1": "Everything your business needs, <b>in one studio.</b>",
       "signup": "Sign up for free",
       "feats": [
         { "title": "Email and landing pages", "sub": "A page that collects sign-ups, and the emails that follow" },
@@ -476,8 +477,9 @@ export const HOME3 = {
       }
     ],
     "howPage": {
+      "featuresH": "Everything your business needs, <b>in one studio.</b>",
       "eye": "How it works",
-      "h1": "Everything your business needs, <b>in one studio.</b>",
+      "h1": "Your whole business in one place, <b>and Coflow knows what to build next.</b>",
       "sub": "Products and payments, courses, landing pages, clients, mailing lists, email sequences and social content. All connected, and Coflow builds what is missing right inside it.",
       "toc": "On this page",
       "sections": [

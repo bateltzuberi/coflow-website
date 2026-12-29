@@ -53,7 +53,7 @@ export function Features({ t, locale }: { t: Home3Copy; locale: Locale }) {
       <div className="co3-wrap co3-rv">
         <div className="co3-feath">
           <h2 className="co3-h2">
-            <Rich text={t.howPage.h1} locale={locale} />
+            <Rich text={t.howPage.featuresH} locale={locale} />
           </h2>
           <div className="co3-feata">
             <button type="button" aria-label={t.features.prev} onClick={() => go(-1)}>
@@ -64,7 +64,7 @@ export function Features({ t, locale }: { t: Home3Copy; locale: Locale }) {
             </button>
           </div>
         </div>
-        <ul ref={row} tabIndex={0} aria-label={t.howPage.h1.replace(/<[^>]+>/g, "")}>
+        <ul ref={row} tabIndex={0} aria-label={t.howPage.featuresH.replace(/<[^>]+>/g, "")}>
           {cards.map((c) => (
             <li key={c.id} className="co3-hcard">
               {c.pic}
