@@ -56,14 +56,34 @@ export const VOICES: { id: string; width: number; height: number; he: string; en
     he: "מדובר באישה שהיא גאון ונכס לאנושות. אני כבר שם ומחכה למפגש ברביעי!",
     en: "This woman is <b>a genius and a gift to humanity.</b> I'm already in.",
   },
+  {
+    id: "level", width: 1531, height: 478,
+    he: "חופרת קצת במערכת ואני נהנית ברמות. זה מדהים ובא לי בול בזמן.",
+    en: "Digging around in the system and <b>enjoying it so much.</b> It's amazing, and it came at exactly the right time.",
+  },
+  {
+    id: "wow", width: 1103, height: 214,
+    he: "תרימי לעצמך דחוף יא משוגעת, זה חולני. זה מטורלל, זה וואו!",
+    en: "Give yourself a pat on the back, right now. <b>This is insane. This is wow!</b>",
+  },
+  {
+    id: "live", width: 1286, height: 213,
+    he: "את המלכה. מחכה לראות את זה בלייב, אין כמו להשאיר כסף בכיס. וואו אין, זה הגן התימני.",
+    en: "Can't wait to see it live. <b>Nothing beats keeping money in your pocket.</b>",
+  },
+  {
+    id: "buy", width: 1289, height: 215,
+    he: "ברור שנרכוש! את מטורפת.",
+    en: "<b>Of course we're buying!</b> You're incredible.",
+  },
 ];
 
 // Three columns of about the same height, before and after "more" is pressed.
 // VOICES itself is in order of strength: the order of the row on a phone.
 export const VOICE_COLUMNS = [
-  { show: ["dream", "ten"], more: ["genius"] },
-  { show: ["dreamcome", "focus", "every"], more: ["dreams"] },
-  { show: ["snob", "days"], more: ["enjoy"] },
+  { show: ["dream", "ten"], more: ["genius", "level"] },
+  { show: ["dreamcome", "focus", "every"], more: ["dreams", "wow"] },
+  { show: ["snob", "days"], more: ["enjoy", "live", "buy"] },
 ];
 
 const COPY = {
