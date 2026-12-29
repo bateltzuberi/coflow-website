@@ -1,10 +1,11 @@
 // The words of the home page and /how-it-works, as Batel approved them on
-// 2026-12-21 (artifact "coflow.social · new homepage mockup", 1797861132-c1f9).
-// Generated from the approved mockup's copy, then kept by hand. Strings may hold
+// 2026-12-21, and the new sections as she approved them on 2026-12-29 (the three
+// cards, the tour, the pages that open, the plans). Generated from the approved
+// mockup's copy, then kept by hand. Strings may hold
 // <b>, <br> and <em>, drawn by components/home3/rich.tsx; nothing else.
 //
 // Approved word for word, never change without Batel:
-//   hero.h1, hero.cta, how.h and how.steps, howPage section titles.
+//   hero.h1, how.h and how.steps, howPage section titles.
 
 export const HOME3 = {
   "he": {
@@ -14,7 +15,6 @@ export const HOME3 = {
     "toTop": "לחזרה לראש הדף",
     "nav": {
       "how": "איך זה עובד",
-      "plan2027": "תכנון 2027",
       "plans": "מסלולים",
       "login": "כבר יש לי חשבון",
       "loginShort": "כניסה"
@@ -24,8 +24,31 @@ export const HOME3 = {
     },
     "hero": {
       "h1": "כל העסק שלך במקום אחד,<br><b>וקופלו יודע מה לבנות עכשיו.</b>",
-      "cta": "נסו את קופלו עכשיו. מה נבנה לכם קודם?",
-      "orPlan": "או פשוט לבחור מסלול ולהירשם"
+      "signup": "הרשמה בחינם",
+      "feats": [
+        { "title": "דיוור ודפי נחיתה", "sub": "דף שאוסף נרשמים, ומיילים שיוצאים אליהם" },
+        { "title": "קורסים ומועדונים", "sub": "קורס או מנוי, והגישה נפתחת אחרי התשלום" },
+        { "title": "סטודיו תוכן", "sub": "פוסטים, קרוסלות ורילס, בקול ובמיתוג שלך" }
+      ],
+      // The words inside the three small pictures.
+      "pics": {
+        "mailNo": "מייל 1 מתוך 3",
+        "mail": "המדריך שלך כאן",
+        "course": "הקורס שלי",
+        "lessons": ["שיעור 1", "שיעור 2", "שיעור 3"]
+      }
+    },
+    // Real screens and posts, per language.
+    "shots": {
+      "cal": "/home/hero/st-cal.jpg",
+      "posts": ["/home/hero/p1.jpg", "/home/hero/p2.jpg", "/home/hero/p3.jpg"]
+    },
+    "demo": {
+      "h": "ככה זה נראה <b>בפנים</b>",
+      "video": "סיור בקופלו",
+      "post": "קופלו בונה פוסט בסטודיו תוכן: גוררים רפרנס ליום בלוח, בוחרים נושא, והפוסט נבנה",
+      "play": "הפעלת הסרטון",
+      "stop": "עצירת הסרטון"
     },
     "picks": [
       {
@@ -47,10 +70,10 @@ export const HOME3 = {
         "sub": "מה עובד, ומה לבנות עכשיו"
       }
     ],
-    "trial": [
-      "14 ימים חינם",
-      "ביטול מתי שרוצים",
-      "0% עמלה על המכירות שלך"
+    // Under the closing section of the inner pages.
+    "terms": [
+      "מתחילים בחינם",
+      "לא צריך להשאיר אשראי"
     ],
     "how": {
       "eye": "ככה זה עובד",
@@ -58,7 +81,7 @@ export const HOME3 = {
       "steps": [
         "כל העסק שלך יושב בקופלו",
         "קופלו מזהה מה עוצר את המכירות",
-        "ובונה את מה שחסר. את רק מאשרת"
+        "ובונה דפים, מיילים ותוכן. את רק מאשרת"
       ],
       "stage": "הסטודיו שלך",
       "tiles": [
@@ -73,6 +96,10 @@ export const HOME3 = {
         {
           "label": "רשימת תפוצה",
           "value": "1,240 נרשמו"
+        },
+        {
+          "label": "סטודיו תוכן",
+          "value": "6 פוסטים החודש"
         }
       ],
       "missing": {
@@ -84,7 +111,9 @@ export const HOME3 = {
         "sub": "עם טופס הרשמה לרשימת התפוצה",
         "tag": "מוכן"
       },
-      "bubbleAsk": "לקורס אין דף נחיתה. לבנות לך?",
+      "missingPosts": "פוסטים לשבוע הבא",
+      "builtPosts": "3 פוסטים לשבוע הבא",
+      "bubbleAsk": "אין דף נחיתה לקורס, ואין פוסטים לשבוע הבא. לבנות לך?",
       "bubbleDone": "בניתי. תעברי ותאשרי"
     },
     "leads": {
@@ -123,55 +152,50 @@ export const HOME3 = {
         }
       ]
     },
-    "plan2027": {
-      "badge": "חדש · חינם עד 31 בינואר",
-      "h": "היעד שלך ל־2027, <b>מפורק לחודשים.</b>",
-      "one": "עונים על 10 שאלות על השנה, וקופלו מכין לך:",
-      "rows": [
-        "סיכום של 2026, במספרים",
-        "תוכנית ל־2027 עם תחזית לכל חודש",
-        "מוצר חינמי שקופלו בונה לך"
-      ],
-      "button": "לתכנן את 2027 ←",
-      "fine": "בערך 6 דקות. בלי חשבון ובלי כרטיס. התוכנית מגיעה למייל.",
-      "cover": {
-        "top": "התוכנית שלך ל־2027",
-        "year": "2027",
-        "title": "העסק שלך"
-      }
-    },
     "examples": {
       "eye": "דוגמאות",
       "h": "דפים <b>שנבנו בקופלו</b>",
+      "open": "לצפייה בדף:",
+      "fullAlt": "הדף המלא:",
+      "close": "סגירה",
       "items": [
         {
           "src": "/home/examples/club.jpg",
+          "full": ["/home/full/club.jpg", 1280, 800],
           "alt": "מועדון מנויים"
         },
         {
-          "src": "/home/examples/einav-salon.jpg",
-          "alt": "דף נחיתה"
+          "src": "/home/examples/agency.jpg",
+          "full": ["/home/full/ag.jpg", 1280, 12955],
+          "alt": "אתר לסוכנות"
         },
         {
           "src": "/home/examples/kim-quiz.jpg",
+          "full": ["/home/full/kim.jpg", 1280, 800],
           "alt": "שאלון"
         },
         {
           "src": "/home/examples/lior-podcast.jpg",
+          "full": ["/home/full/lior.jpg", 1280, 15172],
           "alt": "אתר לפודקאסט"
         },
         {
           "src": "/home/examples/linoy-magazine.jpg",
+          "full": ["/home/examples/linoy-magazine.jpg", 552, 840],
           "alt": "מגזין"
         },
         {
           "src": "/home/examples/safari-quiz.jpg",
+          "full": ["/home/full/safari.jpg", 1280, 880],
           "alt": "שאלון התאמה"
         }
       ]
     },
     "plans": {
       "h": "המסלולים",
+      "sub": "דפי נחיתה, לקוחות, דיוור ומכירות במקום אחד. מתחילים בחינם ומשדרגים כשהעסק גדל.",
+      "cycle": "תשלום חודשי או שנתי",
+      "compare": "השוואה בין כל המסלולים",
       // Hebrew never mentions VAT (owner, 2026-12-22).
       "vat": ""
     },
@@ -334,11 +358,6 @@ export const HOME3 = {
       "contacts": "אנשי קשר",
       "guide": "המדריך שלך כאן",
       "sent": "נשלח ל־1,240",
-      "days": [
-        "א׳",
-        "ג׳",
-        "ה׳"
-      ],
       "month": "מה עבד החודש"
     }
   },
@@ -349,7 +368,6 @@ export const HOME3 = {
     "toTop": "Back to top",
     "nav": {
       "how": "How it works",
-      "plan2027": "Plan 2027",
       "plans": "Plans",
       "login": "I have an account",
       "loginShort": "Log in"
@@ -359,8 +377,29 @@ export const HOME3 = {
     },
     "hero": {
       "h1": "Your whole business in one place, <b>and Coflow knows what to build next.</b>",
-      "cta": "Try Coflow now. What should we build for you first?",
-      "orPlan": "Or just pick a plan and sign up"
+      "signup": "Sign up for free",
+      "feats": [
+        { "title": "Email and landing pages", "sub": "A page that collects sign-ups, and the emails that follow" },
+        { "title": "Courses and clubs", "sub": "A course or a membership that opens once they’ve paid" },
+        { "title": "Content studio", "sub": "Posts, carousels and reels in your voice and branding" }
+      ],
+      "pics": {
+        "mailNo": "Email 1 of 3",
+        "mail": "Your guide is here",
+        "course": "My course",
+        "lessons": ["Lesson 1", "Lesson 2", "Lesson 3"]
+      }
+    },
+    "shots": {
+      "cal": "/home/hero/en/cal.jpg",
+      "posts": ["/home/hero/en/p1.jpg", "/home/hero/en/p2.jpg", "/home/hero/en/p3.jpg"]
+    },
+    "demo": {
+      "h": "See it <b>from the inside</b>",
+      "video": "A tour of Coflow",
+      "post": "Coflow builds a post in the content studio: a reference is dragged onto a day, a topic is picked, and the post is built",
+      "play": "Play the video",
+      "stop": "Pause the video"
     },
     "picks": [
       {
@@ -382,10 +421,9 @@ export const HOME3 = {
         "sub": "What works, and what to build next"
       }
     ],
-    "trial": [
-      "14 days free",
-      "Cancel anytime",
-      "0% commission on your sales"
+    "terms": [
+      "Start for free",
+      "No card needed"
     ],
     "how": {
       "eye": "How it works",
@@ -393,7 +431,7 @@ export const HOME3 = {
       "steps": [
         "Your whole business lives in Coflow",
         "Coflow spots what’s holding sales back",
-        "And builds what’s missing. You just approve."
+        "And builds pages, emails, posts. You approve."
       ],
       "stage": "Your studio",
       "tiles": [
@@ -408,6 +446,10 @@ export const HOME3 = {
         {
           "label": "Mailing list",
           "value": "1,240 subscribers"
+        },
+        {
+          "label": "Content studio",
+          "value": "6 posts this month"
         }
       ],
       "missing": {
@@ -419,7 +461,9 @@ export const HOME3 = {
         "sub": "With a sign-up form for your mailing list",
         "tag": "Ready"
       },
-      "bubbleAsk": "The course has no landing page. Build it?",
+      "missingPosts": "Posts for next week",
+      "builtPosts": "3 posts for next week",
+      "bubbleAsk": "No course page, and no posts for next week. Build them?",
       "bubbleDone": "Built. Take a look and approve"
     },
     "leads": {
@@ -458,55 +502,50 @@ export const HOME3 = {
         }
       ]
     },
-    "plan2027": {
-      "badge": "New · free until January 31",
-      "h": "Your 2027 goal, <b>broken down by month.</b>",
-      "one": "Answer 10 questions about your year, and Coflow prepares:",
-      "rows": [
-        "Your 2026 recap, in numbers",
-        "A 2027 plan with a forecast for every month",
-        "A free product Coflow builds for you"
-      ],
-      "button": "Plan my 2027 →",
-      "fine": "About 6 minutes. No account, no card. The plan arrives by email.",
-      "cover": {
-        "top": "Your plan for 2027",
-        "year": "2027",
-        "title": "Your business"
-      }
-    },
     "examples": {
       "eye": "Examples",
       "h": "Pages <b>built in Coflow</b>",
+      "open": "View the page:",
+      "fullAlt": "The full page:",
+      "close": "Close",
       "items": [
         {
           "src": "/home/examples/club.jpg",
+          "full": ["/home/full/club.jpg", 1280, 800],
           "alt": "Members club"
         },
         {
-          "src": "/home/examples/einav-salon.jpg",
-          "alt": "Landing page"
+          "src": "/home/examples/agency.jpg",
+          "full": ["/home/full/ag.jpg", 1280, 12955],
+          "alt": "Agency website"
         },
         {
           "src": "/home/examples/kim-quiz.jpg",
+          "full": ["/home/full/kim.jpg", 1280, 800],
           "alt": "Quiz"
         },
         {
           "src": "/home/examples/lior-podcast.jpg",
+          "full": ["/home/full/lior.jpg", 1280, 15172],
           "alt": "Podcast site"
         },
         {
           "src": "/home/examples/linoy-magazine.jpg",
+          "full": ["/home/examples/linoy-magazine.jpg", 552, 840],
           "alt": "Magazine"
         },
         {
           "src": "/home/examples/safari-quiz.jpg",
+          "full": ["/home/full/safari.jpg", 1280, 880],
           "alt": "Match quiz"
         }
       ]
     },
     "plans": {
       "h": "Plans",
+      "sub": "Landing pages, clients, email and sales in one place. Start for free and upgrade as the business grows.",
+      "cycle": "Monthly or yearly billing",
+      "compare": "Compare all the plans",
       "vat": "Prices are in euros and exclude VAT. VAT may apply depending on your location."
     },
     "close": {
@@ -668,11 +707,6 @@ export const HOME3 = {
       "contacts": "Contacts",
       "guide": "Your guide is here",
       "sent": "Sent to 1,240",
-      "days": [
-        "Mon",
-        "Wed",
-        "Fri"
-      ],
       "month": "What worked this month"
     }
   }

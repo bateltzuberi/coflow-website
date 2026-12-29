@@ -8,7 +8,7 @@ import { getCompareGuide } from "./guide-compare-content";
 // same page, the same FAQ markup and the same sitemap as the other guides
 // (lib/guide-content.ts → components/discovery-page.tsx); nothing new is built
 // for them. Facts come from lib/discovery-content.ts and the public plans:
-// Freelancer €36, Online Business €59, Pro €99 a month, 14 days free, cancel
+// Starter free, Freelancer €36, Online Business €59, Pro €99 a month, cancel
 // any time, 0% Coflow fee on sales. No other platform is named here.
 
 export const NEED_GUIDE_SLUGS = [
@@ -31,8 +31,8 @@ export function getNeedGuide(slug: string, locale: Locale): GuidePage | null {
   const plansFaq = {
     q: he ? "כמה עולה קופלו?" : "How much does Coflow cost?",
     a: he
-      ? "יש שלושה מסלולים: Freelancer ב-36 יורו לחודש, Online Business ב-59 יורו ו-Pro ב-99 יורו. כל מסלול מתחיל ב-14 ימי ניסיון בחינם, אפשר לבטל בכל זמן, וקופלו לא גובה עמלה על המכירות שלך (0%)."
-      : "There are three plans: Freelancer at €36 a month, Online Business at €59 and Pro at €99. Every plan starts with a 14-day free trial, you can cancel any time, and Coflow takes no fee on your sales (0%).",
+      ? "יש ארבעה מסלולים: Starter בחינם, Freelancer ב-36 יורו לחודש, Online Business ב-59 יורו ו-Pro ב-99 יורו. בתשלום לשנה מקבלים חודשיים מתנה. אפשר לבטל בכל זמן, וקופלו לא גובה עמלה על המכירות שלך (0%)."
+      : "There are four plans: Starter is free, Freelancer is €36 a month, Online Business €59 and Pro €99. Paying yearly gives you 2 months free. You can cancel any time, and Coflow takes no fee on your sales (0%).",
   };
 
   if (slug === "digital-course-building-system") return {

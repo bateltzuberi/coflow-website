@@ -4,11 +4,12 @@ import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 
 // The page root of the home page and /how-it-works, with the approved mockup's
 // scroll motion (Batel, 2026-12-21). Nothing here holds the scroll:
-//   - sections rise in once (.co3-rv / .co3-rvs get .co3-in);
+//   - sections rise in once (.co3-rv / .co3-rvs get .co3-in), except on a page
+//     with a deck, where they are already in place when the panel arrives;
 //   - "three steps" runs on its own clock while on screen: 1, 2, 3, again;
-//   - the contacts list and the 2027 booklet react to how far they are in view;
-//   - on /how-it-works (desktop, motion on), each section is a sticky panel the
-//     next one slides over, and it shrinks a little as it is covered;
+//   - the examples strip moves with the scroll;
+//   - on the home page (.co3-deck) and /how-it-works (.co3-stack), on a laptop
+//     with motion on, each section is a sticky panel the next one slides over;
 //   - the back-to-top arrow shows past the hero (on a phone, only while
 //     scrolling up) and in-page links scroll smoothly.
 // Reduced motion: none of it; the CSS shows every section plainly.
@@ -44,10 +45,9 @@ export function MotionRoot({ className, style, lang, dir, children }: { classNam
     const how = q(".co3-how");
     const stage = q(".co3-stage");
     const list = q(".co3-ct .co3-list");
-    const cov = q(".co3-cov");
     const gal = q(".co3-gal");
     const reveal = qa(".co3-rv,.co3-rvs");
-    const deck = qa(".co3-stack > .co3-hs");
+    const deck = qa(".co3-deck > section, .co3-stack > .co3-hs");
     const top = q(".co3-totop");
     const hero = q(".co3-hero") || q(".co3-hh");
     const view = () => ({ top: 0, bottom: window.innerHeight, h: window.innerHeight });
@@ -96,16 +96,12 @@ export function MotionRoot({ className, style, lang, dir, children }: { classNam
         }
       }
       if (deck.length && root.classList.contains("co3-pin")) {
-        // each panel shrinks a little and darkens as the next one slides up over it
+        // each panel darkens a little as the next one slides up over it
         deck.forEach((sec, i) => {
           const nx = deck[i + 1];
-          const p = nx ? clamp((v.bottom - nx.getBoundingClientRect().top) / vh) : 0;
+          const p = nx ? clamp(1 - nx.getBoundingClientRect().top / (vh * 0.5)) : 0;
           sec.style.setProperty("--cv", p.toFixed(4));
         });
-      }
-      if (cov) {
-        const r = cov.getBoundingClientRect();
-        cov.style.setProperty("--tp", clamp((v.bottom - r.top) / (vh + r.height)).toFixed(4));
       }
       if (gal) {
         const r = gal.getBoundingClientRect();
@@ -119,13 +115,17 @@ export function MotionRoot({ className, style, lang, dir, children }: { classNam
     const setup = () => {
       on = !rm.matches;
       root.classList.toggle("co3-jsm", on);
+      if (on && deck.length) {
+        root.classList.add("co3-still");
+        reveal.concat(list ? [list] : []).forEach((el) => el.classList.add("co3-in"));
+      }
       const vh = window.innerHeight;
       root.style.setProperty("--vh", `${Math.round(vh)}px`);
       const pin = on && root.clientWidth > 900 && vh > 480;
       root.classList.toggle("co3-pin", pin);
-      // a panel taller than the screen sticks only once its bottom is reached, so nothing in it is ever hidden
+      // a panel sticks once its bottom reaches the middle of the screen, so all of it has been seen by then
       deck.forEach((sec) => {
-        sec.style.top = pin ? `${Math.min(0, Math.round(vh - sec.offsetHeight))}px` : "";
+        sec.style.top = pin ? `${Math.round(vh * 0.5 - sec.offsetHeight)}px` : "";
         if (!pin) sec.style.removeProperty("--cv");
       });
       if (!on) {

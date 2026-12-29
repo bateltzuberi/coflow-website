@@ -24,7 +24,7 @@ export async function InnerPage({ closing = false, children }: { closing?: boole
     <MotionRoot className="co3 co3-cq co3-ip" lang={locale} dir={t.dir}>
       <span id="top" />
       <div className="co3-glow" aria-hidden="true" />
-      <TopBar t={t} locale={locale} onHome={false} />
+      <TopBar t={t} locale={locale} />
       <main>
         {children}
         {closing && <Closing t={t} locale={locale} />}

@@ -72,7 +72,7 @@ export function softwareApplicationJsonLd(locale: Locale) {
       : "AI brand management connecting offers, content, funnels, contacts and deals in one workspace.",
     url: `${SITE.url}${localizedPath("/about", locale)}`,
     publisher: { "@id": `${SITE.url}/#organization` },
-    offers: { "@type": "Offer", price: "36", priceCurrency: "EUR", description: locale === "he" ? "מנוי חודשי" : "Monthly subscription", url: `${SITE.url}${localizedPath("/", locale)}#price` },
+    offers: { "@type": "AggregateOffer", lowPrice: "0", highPrice: "99", offerCount: 4, priceCurrency: "EUR", url: `${SITE.url}${localizedPath("/pricing", locale)}` },
   };
 }
 

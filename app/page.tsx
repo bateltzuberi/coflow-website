@@ -1,22 +1,21 @@
 import type { Metadata } from "next";
 
 import "./home3.css";
-import { Examples, Hero, HowSteps, Leads, Plan2027 } from "@/components/home3/home-sections";
+import { Examples } from "@/components/home3/examples";
+import { Demo, Hero, HowSteps, Leads } from "@/components/home3/home-sections";
 import { MotionRoot } from "@/components/home3/motion-root";
 import { Plans } from "@/components/home3/plans";
-import { Closing, Footer, ToTop, TopBar } from "@/components/home3/shell";
+import { Footer, ToTop, TopBar } from "@/components/home3/shell";
 import { JsonLd, softwareApplicationJsonLd, buildMetadata } from "@/lib/seo";
 import { getLocale } from "@/lib/locale";
 import { getHomeCopy } from "@/lib/home-copy";
 import { getHome3Copy } from "@/lib/home3-copy";
 
-// The home page, as Batel approved it on 2026-12-21 (artifact "coflow.social ·
-// new homepage mockup", 1797861132-c1f9). Order: hero with the three starts,
-// three steps, leads and clients, the 2027 plan, examples, the plans, and a
-// closing section that asks again (she moved it after the plans on purpose).
-//
-// The three start cards go to Studio's /build with her pick; the plan buttons
-// go to Studio's /join with that plan. Words: lib/home3-copy.ts. Look: app/home3.css.
+// The home page, as Batel approved it on 2026-12-29: one thing to do here, sign
+// up for free. Order: hero, the tour, three steps, leads and clients, examples,
+// the plans. On a laptop each section is a panel the next one slides over
+// (co3-deck, motion-root). Every button goes to Studio's /join.
+// Words: lib/home3-copy.ts. Look: app/home3.css. Video: lib/tour.ts.
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
@@ -44,15 +43,14 @@ export default async function Home() {
       <span id="top" />
       <JsonLd data={softwareApplicationJsonLd(locale)} />
       <div className="co3-glow" aria-hidden="true" />
-      <TopBar t={t} locale={locale} onHome />
-      <main>
+      <TopBar t={t} locale={locale} />
+      <main className="co3-deck">
         <Hero t={t} locale={locale} />
+        <Demo t={t} locale={locale} />
         <HowSteps t={t} locale={locale} />
         <Leads t={t} locale={locale} />
-        <Plan2027 t={t} locale={locale} />
         <Examples t={t} locale={locale} />
         <Plans t={t} locale={locale} />
-        <Closing t={t} locale={locale} />
       </main>
       <Footer t={t} locale={locale} />
       <ToTop t={t} />

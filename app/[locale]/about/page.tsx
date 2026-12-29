@@ -28,7 +28,7 @@ export default async function AboutPage() {
       <JsonLd data={webPageJsonLd(a.title, a.description, "/about", locale, "AboutPage")} />
       <JsonLd data={softwareApplicationJsonLd(locale)} />
       <div className="co3-glow" aria-hidden="true" />
-      <TopBar t={t} locale={locale} onHome={false} />
+      <TopBar t={t} locale={locale} />
       <main>
         <AboutSections a={a} locale={locale} />
         <Closing t={t} locale={locale} />

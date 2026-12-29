@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import "@/app/home.css";
+import "@/app/home3.css";
 import {
   BioPhone,
   ClientsSection,
@@ -16,8 +17,9 @@ import {
 import type { IconName } from "@/components/home/icon";
 import { inHebrew } from "@/components/home/in-hebrew";
 import { TypedLine } from "@/components/home/typed-line";
-import { PlansSection } from "@/components/home/plans-section";
+import { Plans } from "@/components/home3/plans";
 import { getHomeCopy, withWaitlist } from "@/lib/home-copy";
+import { getHome3Copy } from "@/lib/home3-copy";
 import { getLandingCopy, isLandingSource, type LandingSource } from "@/lib/landing-source-copy";
 import { getLocale } from "@/lib/locale";
 import { buildMetadata } from "@/lib/seo";
@@ -54,8 +56,9 @@ export default async function LandingFromBadge({ params }: Props) {
   const { source } = await params;
   if (!isLandingSource(source)) notFound();
   const locale = await getLocale();
-  // The three plans at the end (PlansSection), as on the home page.
+  // Every Join leads to the plans at the end, the home page's own section.
   const t = withWaitlist(getHomeCopy(locale));
+  const home3 = getHome3Copy(locale);
   const page = getLandingCopy(source, locale);
 
   return (
@@ -121,8 +124,9 @@ export default async function LandingFromBadge({ params }: Props) {
           </div>
         </section>
 
-        {/* The three plans, as on the home page: the hero's Join leads here. */}
-        <PlansSection locale={locale} title={t.plans.h2} sub={t.plans.sub} />
+        <div className="co3 co3-cq" lang={locale} dir={home3.dir}>
+          <Plans t={home3} locale={locale} />
+        </div>
       </main>
 
       <HomeFooter t={t} locale={locale} />
