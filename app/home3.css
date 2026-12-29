@@ -357,12 +357,14 @@
 .co3 .co3-pic .co3-mini-orb{width:24px;height:24px;border-radius:50%;background:var(--co3-blue);box-shadow:0 5px 14px rgba(64,84,247,.4);flex:none}
 .co3 .co3-hs{position:relative;background:var(--co3-paper)}
 .co3 .co3-anc{display:block;height:0}
-/* The deck (laptop, motion on): each panel stays while the next one slides over it.
+/* The deck (motion on): each panel stays while the next one slides over it.
+   On a phone (.co3-pinm) a panel keeps its own height, so a short one leaves no empty screen.
    Its top is set in motion-root; --cv darkens it a little as it is covered. */
-.co3.co3-pin .co3-deck>section,.co3.co3-pin .co3-stack>.co3-hs{position:sticky;min-height:var(--vh,100vh);box-sizing:border-box;display:flex;flex-direction:column;justify-content:center}
+.co3.co3-pin .co3-deck>section,.co3.co3-pin .co3-stack>.co3-hs{position:sticky;box-sizing:border-box}
+.co3.co3-pin:not(.co3-pinm) .co3-deck>section,.co3.co3-pin:not(.co3-pinm) .co3-stack>.co3-hs{min-height:var(--vh,100vh);display:flex;flex-direction:column;justify-content:center}
 .co3.co3-pin .co3-deck>section:not(.co3-hero),.co3.co3-pin .co3-stack>.co3-hs:not(:first-child),.co3.co3-pin .co3-stack+.co3-plans{box-shadow:0 -18px 40px rgba(58,46,40,.09)}
 .co3.co3-pin .co3-deck>section:not(.co3-hero)::after,.co3.co3-pin .co3-stack>.co3-hs::after{content:"";position:absolute;inset:0;background:var(--co3-cocoa);opacity:calc(.1*var(--cv,0));pointer-events:none}
-.co3.co3-pin .co3-deck>.co3-hero{min-height:calc(var(--vh,100vh) - 64px)}
+.co3.co3-pin:not(.co3-pinm) .co3-deck>.co3-hero{min-height:calc(var(--vh,100vh) - 64px)}
 .co3.co3-pin .co3-deck>section>.co3-wrap,.co3.co3-pin .co3-stack>.co3-hs>.co3-wrap{width:100%}
 .co3.co3-jsm.co3-still .co3-rv,.co3.co3-jsm.co3-still .co3-rvs{transition:none}
 @container (max-width:1000px){.co3 .co3-hcards{--n:2 !important}}
@@ -602,12 +604,21 @@
 .co3 .co3-chs small{font-size:13px;color:var(--co3-cocoa-soft)}
 .co3 .co3-chs [aria-current=true]{color:var(--co3-cocoa)}
 .co3 .co3-chs [aria-current=true] b{font-weight:600}
-.co3 .co3-chs button:hover i{background:var(--co3-butter-hover)}
+@media (hover:hover){.co3 .co3-chs button:hover i{background:var(--co3-butter-hover)}}
 .co3 .co3-chs button:focus-visible,.co3 .co3-vp:focus-visible{outline:3px solid var(--co3-pink);outline-offset:3px}
+/* phone: the video runs edge to edge, and the chapters are chips; the one playing fills up */
 @container (max-width:560px){.co3 .co3-clip{width:100%;min-width:0}
-.co3 .co3-screen{border-radius:14px}
-.co3 .co3-chs{grid-template-columns:minmax(0,1fr);gap:4px}
-.co3 .co3-chs button{padding:4px 0}}
+.co3 .co3-screen{margin-inline:-20px;border-radius:0;border-inline:0;box-shadow:none}
+.co3 .co3-vp{width:36px;height:36px;inset-inline-start:10px;bottom:10px;background:rgba(255,255,255,.82)}
+.co3 .co3-vp::after{content:"";position:absolute;inset:-6px}
+.co3 .co3-vp svg{width:15px;height:15px}
+.co3 .co3-chs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px}
+.co3 .co3-chs button{position:relative;display:flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--co3-line);border-radius:22px;overflow:hidden;background:var(--co3-white)}
+.co3 .co3-chs i{position:absolute;inset:0;height:auto;border-radius:0;background:none}
+.co3 .co3-chs u{border-radius:0;background:var(--co3-butter)}
+.co3 .co3-chs b{position:relative;font-size:15px}
+.co3 .co3-chs small{display:none}
+.co3 .co3-chs [aria-current=true]{border-color:var(--co3-butter)}}
 
 /* three steps: four tiles, and two things Coflow fills in */
 .co3 .co3-stage{aspect-ratio:1.32}
@@ -628,8 +639,26 @@
 .co3 .co3-stage{aspect-ratio:auto}
 .co3 .co3-pair .co3-miss{min-height:190px}}
 @container (max-width:560px){.co3 .co3-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
-.co3 .co3-pair{grid-template-columns:minmax(0,1fr)}
-.co3 .co3-pair .co3-miss{min-height:170px}
+/* the whole step fits one phone screen: the two boxes stay side by side */
+.co3 .co3-how{padding-block:40px 56px}
+.co3 .co3-howin{gap:24px}
+.co3 .co3-steps{margin-top:16px;gap:2px}
+.co3 .co3-stage{padding:42px 12px 16px;gap:10px;border-radius:22px;--up:-92px}
+.co3 .co3-stage .co3-hd{top:14px}
+.co3 .co3-tile{padding:8px 10px;border-radius:12px}
+.co3 .co3-tile b{margin-top:2px}
+.co3 .co3-pair{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.co3 .co3-pair .co3-miss{min-height:148px}
+.co3 .co3-pair .co3-miss .co3-e{flex-direction:column;flex-wrap:nowrap;justify-content:center;gap:8px;font-size:15px;line-height:1.3;padding:12px}
+.co3 .co3-pair .co3-miss .co3-f,.co3 .co3-pair .co3-miss .co3-f.co3-posts{flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:22px 8px 14px;text-align:center}
+.co3 .co3-pair .co3-miss .co3-f .co3-mini{width:52px;height:48px;padding:6px;gap:4px;border-radius:8px}
+.co3 .co3-pair .co3-miss .co3-f .co3-mini i{height:4px}
+.co3 .co3-pair .co3-miss .co3-f .co3-mini s{height:7px}
+.co3 .co3-pair .co3-miss .co3-f .co3-mini u{height:8px}
+.co3 .co3-pair .co3-miss .co3-f b{font-size:14px}
+.co3 .co3-pair .co3-miss .co3-f small{display:none}
+.co3 .co3-pair .co3-miss .co3-f em{margin-top:4px}
+.co3 .co3-pair .co3-miss .co3-ptx{flex-direction:column;justify-content:center;gap:4px}
 .co3 .co3-pair>.co3-sb{white-space:normal;width:max-content;max-width:260px;text-align:center}}
 @media (prefers-reduced-motion:reduce){.co3 .co3-pair>.co3-orb{top:-22px}
 .co3 .co3-pair>.co3-sb2{opacity:1}}

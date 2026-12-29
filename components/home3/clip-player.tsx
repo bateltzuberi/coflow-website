@@ -38,16 +38,27 @@ export function ClipPlayer({ clip, label, words, chapters }: { clip: Clip; label
     const v = video.current;
     if (!v) return;
     held.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // The section can be on screen and still hidden, under the panel that slid over it (motion-root).
+    const panel = v.closest<HTMLElement>("section");
+    let seen = false;
+    const run = () => {
+      if (!seen || panel?.dataset.covered === "1") v.pause();
+      else if (!held.current) v.play().catch(() => {});
+    };
     const io = new IntersectionObserver(
       ([e]) => {
-        if (!e.isIntersecting) v.pause();
-        else if (!held.current) v.play().catch(() => {});
+        seen = e.isIntersecting;
+        run();
       },
       { threshold: 0.4 },
     );
     io.observe(v);
+    panel?.addEventListener("co3-cover", run);
     draw();
-    return () => io.disconnect();
+    return () => {
+      io.disconnect();
+      panel?.removeEventListener("co3-cover", run);
+    };
   }, [draw]);
 
   useEffect(() => {
