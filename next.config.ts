@@ -14,6 +14,9 @@ const nextConfig: NextConfig = {
       { source: "/en/2027", destination: `${studio}?lang=en`, permanent: false },
     ];
   },
+  async rewrites() {
+    return [{ source: "/en/llms.txt", destination: "/llms.txt" }];
+  },
   async headers() {
     return [
       {

@@ -58,15 +58,17 @@ data source. Live site-level data is `lib/site.ts`; help-centre content is `lib/
 
 Bilingual he/en: public URLs are `/he` and `/en`, with the same prefix on every page
 (e.g. `/he/academy/forms` and `/en/academy/forms`). `proxy.ts` sets the request language
-from the URL; cookies, geography and Accept-Language cannot change a page's language.
+from the URL. Cookies and geography cannot change a page's language. `/` is the
+exception: Hebrew browsers go to `/he`, everyone else (including crawlers with no
+Accept-Language) goes to `/en`. Explicit `/he` and `/en` URLs are never redirected.
 The localized route files share the existing page implementations. Internal links and
 the language switcher preserve the selected language and destination page.
 
-Unprefixed legacy page URLs permanently redirect (308) to Hebrew, preserving query strings.
+Unprefixed legacy page URLs other than `/` permanently redirect (308) to Hebrew, preserving query strings.
 Old aliases (`/home`, `/index`, `/join`, `/diagnosis`, `/pricing`, `/studio`, `/how-it-works`)
-redirect to the home page in the selected language. Static assets, APIs, robots.txt and
-sitemap.xml remain unprefixed. Each page has a self-canonical and reciprocal he/en
-hreflang links; x-default is Hebrew. The sitemap lists both language versions.
+redirect to the home page in the selected language. Static assets, APIs, robots.txt,
+sitemap.xml and llms.txt remain unprefixed. Each page has a self-canonical and reciprocal he/en
+hreflang links; x-default is English. The sitemap lists both language versions.
 
 Routing regression checks: `node --test lib/locale-path.test.mjs` (Node 22.18+).
 
@@ -87,6 +89,7 @@ Heebo (Hebrew), Geist (English), JetBrains Mono (technical labels).
 
 Helpers in [`lib/seo.tsx`](lib/seo.tsx): `buildMetadata()`, `organizationJsonLd()`,
 `softwareApplicationJsonLd()`, `breadcrumbsJsonLd()`, `faqJsonLd()`.
+`/llms.txt` (also at `/en/llms.txt`) is the English summary for AI assistants.
 
 ## Deploy
 

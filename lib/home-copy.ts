@@ -348,10 +348,10 @@ export type HomeCopy = typeof he;
 
 const en: HomeCopy = {
   meta: {
-    title: "Coflow | Run your whole business in one system, with AI",
+    title: "Coflow | All-in-one platform for coaches and course creators",
     description:
-      "Your course, mailing list, emails, landing pages and clients in one system, with your own card processor. Claude or ChatGPT does the technical work, and your Rav Messer lists move over by themselves.",
-    ogTitle: "Coflow | Run your whole business in one system, with AI",
+      "Courses, bookings, payments, email, CRM and your website in one place, with AI built in. Free plan and 0% fees on sales.",
+    ogTitle: "Coflow | All-in-one platform for coaches and course creators",
   },
   signIn: "Log in",
   dock: {

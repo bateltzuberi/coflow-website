@@ -14,7 +14,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     alternates: { languages: {
       he: `${SITE.url}${localizedPath(path, "he")}`,
       en: `${SITE.url}${localizedPath(path, "en")}`,
-      "x-default": `${SITE.url}${localizedPath(path, "he")}`,
+      "x-default": `${SITE.url}${localizedPath(path, "en")}`,
     } },
   })));
 }
