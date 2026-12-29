@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useRef, useState } from "react";
 
 import type { Locale } from "@/lib/locale-path";
-import type { Home3Copy } from "@/lib/home3-copy";
+import { freeSignupUrl } from "@/lib/plans";
 import { VOICES, VOICE_COLUMNS, getVoicesCopy } from "@/lib/voices-copy";
 import { Rich } from "./rich";
 
@@ -12,7 +12,7 @@ import { Rich } from "./rich";
  *  quotes in English. Three columns, each with its extra ones at the end; a
  *  button opens those. On a phone all of them are one row, strongest first,
  *  swiped sideways, so there is no button. */
-export function Voices({ plans, locale }: { plans: Home3Copy["plans"]["go"]; locale: Locale }) {
+export function Voices({ signup, locale }: { signup: string; locale: Locale }) {
   const t = getVoicesCopy(locale);
   const [open, setOpen] = useState(false);
   const row = useRef<HTMLDivElement>(null);
@@ -49,8 +49,8 @@ export function Voices({ plans, locale }: { plans: Home3Copy["plans"]["go"]; loc
           ))}
         </div>
         <div className="co3-togo">
-          <a className="co3-signup" href="#plans">
-            {plans}
+          <a className="co3-signup" href={freeSignupUrl(locale)}>
+            {signup}
           </a>
           {!open && (
             <button

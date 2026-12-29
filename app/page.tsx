@@ -52,7 +52,7 @@ export default async function Home() {
       <main className="co3-deck">
         <Hero t={t} locale={locale} />
         <Demo t={t} locale={locale} />
-        <Voices plans={t.plans.go} locale={locale} />
+        <Voices signup={t.hero.signup} locale={locale} />
         <HowSteps t={t} locale={locale} />
         <Examples t={t} locale={locale} />
         <Features t={t} locale={locale} />
