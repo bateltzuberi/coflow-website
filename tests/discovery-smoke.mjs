@@ -52,7 +52,7 @@ try {
   }
   const sitemap = await (await fetch(origin + "/sitemap.xml")).text();
   for (const path of paths) for (const locale of ["he", "en"]) assert.ok(sitemap.includes(`<loc>https://coflow.social/${locale}${path === "/" ? "" : path}</loc>`));
-  for (const path of ["/en/blog", "/en/blog/how-to-price-an-online-course-in-2027", "/en/compare/kajabi", "/en/alternatives/kajabi", "/en/alternatives/stan-store"]) assert.ok(sitemap.includes(`<loc>https://coflow.social${path}</loc>`), path);
+  for (const path of ["/en/blog", "/he/blog", "/en/blog/how-to-price-an-online-course-in-2027", "/he/blog/how-to-price-a-digital-course-2027", "/en/compare/kajabi", "/en/alternatives/kajabi", "/en/alternatives/stan-store"]) assert.ok(sitemap.includes(`<loc>https://coflow.social${path}</loc>`), path);
   for (const path of paths) assert.ok(sitemap.includes(`hreflang="x-default" href="https://coflow.social/en${path === "/" ? "" : path}"`), `sitemap x-default ${path}`);
   const newsletter = await (await fetch(origin + "/en/academy/newsletter")).text();
   assert.doesNotMatch(newsletter.match(/<meta name="description" content="[^"]*"/)?.[0] ?? "", /Rav Messer/);
@@ -73,7 +73,7 @@ try {
   assert.ok(home.includes('"@type":"Organization"') && home.includes('"name":"Coflow"') && home.includes('"url":"https://coflow.social/en"'));
   assert.ok(home.includes('"@type":"SoftwareApplication"') && home.includes('"applicationCategory":"BusinessApplication"') && home.includes('"operatingSystem":"Web"'));
   assert.ok(home.includes("<title>Coflow | All-in-one platform for coaches and course creators"));
-  for (const path of ["/en/blog", "/en/blog/how-to-price-an-online-course-in-2027", "/en/blog/all-in-one-vs-separate-tools-course-creators", "/en/compare/kajabi", "/en/alternatives/kajabi", "/en/alternatives/stan-store"]) {
+  for (const path of ["/en/blog", "/he/blog", "/en/blog/how-to-price-an-online-course-in-2027", "/en/blog/all-in-one-vs-separate-tools-course-creators", "/he/blog/how-to-price-a-digital-course-2027", "/he/blog/one-system-or-separate-tools", "/en/compare/kajabi", "/en/alternatives/kajabi", "/en/alternatives/stan-store"]) {
     const response = await fetch(origin + path);
     assert.equal(response.status, 200, path);
     const html = await response.text();
@@ -81,13 +81,16 @@ try {
     assert.equal((html.match(/<h1(?:\s|>)/g) ?? []).length, 1, `${path}: one h1`);
     const json = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map(m => JSON.parse(m[1]));
     assert.ok(json.some(s => s["@type"] === "BreadcrumbList"), `${path}: breadcrumbs`);
-    if (path.startsWith("/en/blog/")) assert.ok(json.some(s => s["@type"] === "BlogPosting" && s.author?.name?.includes("Batel Tzuberi")), path);
+    if (path.startsWith("/en/blog/")) assert.ok(json.some(s => s["@type"] === "BlogPosting" && s.inLanguage === "en" && s.author?.name?.includes("Batel Tzuberi")), path);
+    if (path.startsWith("/he/blog/")) assert.ok(json.some(s => s["@type"] === "BlogPosting" && s.inLanguage === "he"), path);
     if (path.includes("/compare/") || path.includes("/alternatives/")) assert.ok(json.some(s => s["@type"] === "FAQPage"), path);
   }
-  assert.equal((await fetch(origin + "/he/blog")).status, 404);
+  assert.equal((await fetch(origin + "/he/blog")).status, 200);
+  assert.ok((await (await fetch(origin + "/he")).text()).includes('href="/he/blog"'));
   const llms = await (await fetch(origin + "/llms.txt")).text();
   assert.ok(llms.includes("/en/blog/how-to-price-an-online-course-in-2027"));
   assert.ok(llms.includes("/en/compare/kajabi"));
+  assert.ok(llms.includes("/he/blog/how-to-price-a-digital-course-2027"));
   const llmsEn = await (await fetch(origin + "/en/llms.txt")).text();
   assert.equal(llms, llmsEn);
   assert.match(llms, /all-in-one platform for coaches, course creators and service providers/);

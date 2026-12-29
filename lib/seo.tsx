@@ -13,6 +13,10 @@ type PageSEO = {
   locale: "he" | "en";
   /** English-only pages have no Hebrew URL, so hreflang lists English only. */
   englishOnly?: boolean;
+  /** A page that exists in one language only. No hreflang pair unless `pair` is set. */
+  singleLanguage?: boolean;
+  /** Optional hreflang pair, used when a blog article names a real translation. */
+  pair?: { he: string; en: string };
   ogType?: "website" | "article";
 };
 
@@ -24,6 +28,8 @@ export function buildMetadata({
   noindex,
   locale,
   englishOnly,
+  singleLanguage,
+  pair,
   ogType,
 }: PageSEO): Metadata {
   const url = `${SITE.url}${localizedPath(path, englishOnly ? "en" : locale)}`;
@@ -38,9 +44,11 @@ export function buildMetadata({
     title,
     description,
     metadataBase: new URL(SITE.url),
-    alternates: englishOnly
-      ? { canonical: url, languages: { en: url, "x-default": url } }
-      : { canonical: url, languages: { he: `${SITE.url}${localizedPath(path, "he")}`, en: `${SITE.url}${localizedPath(path, "en")}`, "x-default": `${SITE.url}${localizedPath(path, "en")}` } },
+    alternates: pair
+      ? { canonical: url, languages: { he: `${SITE.url}${pair.he}`, en: `${SITE.url}${pair.en}`, "x-default": `${SITE.url}${pair.en}` } }
+      : englishOnly || singleLanguage
+        ? { canonical: url, languages: { [locale]: url, "x-default": url } }
+        : { canonical: url, languages: { he: `${SITE.url}${localizedPath(path, "he")}`, en: `${SITE.url}${localizedPath(path, "en")}`, "x-default": `${SITE.url}${localizedPath(path, "en")}` } },
     robots: noindex || isPreviewDeployment()
       ? { index: false, follow: false }
       : { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
@@ -52,7 +60,7 @@ export function buildMetadata({
       images: [{ url: image, width: 1200, height: 630, alt: SITE.name }],
       // Hebrew is the site's default; it was marked en_US for every page.
       locale: locale === "en" ? "en_US" : "he_IL",
-      alternateLocale: locale === "en" ? ["he_IL"] : ["en_US"],
+      alternateLocale: englishOnly || singleLanguage ? undefined : locale === "en" ? ["he_IL"] : ["en_US"],
       type: ogType ?? "website",
     },
     twitter: {
@@ -142,8 +150,9 @@ export function blogPostingJsonLd(post: {
   path: string;
   date: string;
   author: string;
+  locale: Locale;
 }) {
-  const url = `${SITE.url}${localizedPath(post.path, "en")}`;
+  const url = `${SITE.url}${localizedPath(post.path, post.locale)}`;
   return {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -152,10 +161,10 @@ export function blogPostingJsonLd(post: {
     description: post.description,
     datePublished: post.date,
     dateModified: post.date,
-    inLanguage: "en",
+    inLanguage: post.locale,
     url,
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
-    author: { "@type": "Person", name: post.author, jobTitle: "Founder of Coflow" },
+    author: { "@type": "Person", name: post.author, jobTitle: post.locale === "he" ? "מייסדת קופלו" : "Founder of Coflow" },
     publisher: { "@id": `${SITE.url}/#organization` },
   };
 }
