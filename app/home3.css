@@ -798,9 +798,9 @@
 .co3 .co3-vshots{columns:3;column-gap:16px}
 .co3 .co3-vshots li{break-inside:avoid;margin:0 0 16px;border:1px solid var(--co3-line);border-radius:18px;overflow:hidden}
 .co3 .co3-vshots img{display:block;width:100%;height:auto}
-.co3 .co3-vquotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 32px}
+.co3 .co3-vquotes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 24px}
 .co3 .co3-vquotes li{padding-top:20px;border-top:1px solid var(--co3-tone-d8c9b1)}
-.co3 .co3-vquotes blockquote{margin:0;font-size:20px;line-height:1.5;color:var(--co3-cocoa-2)}
+.co3 .co3-vquotes blockquote{margin:0;font-size:18px;line-height:1.5;color:var(--co3-cocoa-2)}
 .co3 .co3-vquotes b{font-weight:500;color:var(--co3-cocoa)}
 @container (max-width:900px){.co3 .co3-voices ul{columns:auto;display:flex;gap:12px;align-items:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;margin:24px -20px 0;padding:0 20px 8px;scroll-padding-inline:20px;scrollbar-width:none}
 .co3 .co3-voices li{flex:0 0 min(300px,82%);margin:0;scroll-snap-align:start}

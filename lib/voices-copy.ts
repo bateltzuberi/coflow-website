@@ -7,7 +7,7 @@ import type { Locale } from "@/lib/locale-path";
 // The words are theirs: never improve them, never add one nobody wrote.
 export const VOICES: { id: string; width: number; height: number; he: string; en: string }[] = [
   {
-    id: "dream", width: 1290, height: 1231,
+    id: "dream", width: 1069, height: 645,
     he: "היה מהמם ואני ממש מתרגשת להתחיל לבנות הכל בקופלו. אני לא חושבת שאת בעצמך מבינה מה עשית כאן. הפלטפורמה הזו זה החלום הרטוב שלי. מעבר לזה שנמאס לי לשלם על 700 כלים ואתרים שגם ככה לא מתממשקים אחד עם השני, יותר מזה זה הסדר שהכל במקום אחד זה ליטרלי החלום שלי.",
     en: "I'm sick of paying for 700 tools and sites that don't even talk to each other. <b>Having everything in one place is literally my dream.</b>",
   },
@@ -25,6 +25,16 @@ export const VOICES: { id: string; width: number; height: number; he: string; en
     id: "focus", width: 1031, height: 795,
     he: "אבל תדעי שזה ממש עושה לי סדר ומפקס אותי. אני אשת מקצוע מטורפת, אבל עסק וכל המשמעויות שלו הן מאמץ בשבילי. ובמוח סופר יצירתי, של מלא יצירה ורעיונות. הפלטפורמה הזאת שאליה הכל מתרכז, ויש עוד החזקה לכל הפלטפורמות השונות. ומרכז רעיונות וכיוון שמכוון להצעות. ממש עוזר לי.",
     en: "<b>It really keeps me organized and focused.</b> I'm brilliant at what I do, but running a business and everything that comes with it is hard work for me.",
+  },
+  {
+    id: "snob", width: 1289, height: 336,
+    he: "אמרתי את זה כבר ואני גם אומרת את זה עכשיו: בתור סנובית מערכות טכנולוגית ששום דבר לא מספיק בשבילה ושום מערכת לא טובה דיה, סופסוף בנית את מערכת חלומותי. מי שעוד לא הצטרפה פראיירית.",
+    en: "I'm a tech snob, and no system is ever good enough for me. <b>You finally built the system of my dreams.</b>",
+  },
+  {
+    id: "every", width: 1289, height: 288,
+    he: "בא לי לצרוח שכל בעלת עסק צריכה את זה דחוף. איפה צועקים?",
+    en: "I want to scream that <b>every business owner needs this, urgently.</b> Where do I shout it?",
   },
   {
     id: "days", width: 1290, height: 980,

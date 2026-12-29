@@ -67,7 +67,7 @@ const ABOUT = {
     company: "קופלו מופעל על ידי",
     // The strip on the home page that leads here: sentences from the story above.
     home: {
-      h: "נבנה על ידי פרסונל ברנד,<br><b>לפרסונל ברנד.</b>",
+      h: "נבנה על ידי בעלת עסק,<br><b>לבעלות עסקים.</b>",
       text: "לא הבנתי למה אף אחד לא בנה מקום אחד שיש בו הכול. רציתי לשים לזה סוף, אז בניתי את קופלו.",
       link: "לסיפור שלי",
     },
@@ -119,7 +119,7 @@ const ABOUT = {
     sign: { name: "Batel Tzuberi", role: "Founder of Coflow" },
     company: "Coflow is operated by",
     home: {
-      h: "Built by a personal brand,<br><b>for personal brands.</b>",
+      h: "Built by a business owner,<br><b>for business owners.</b>",
       text: "I couldn't understand why nobody had built one place with everything in it. I wanted to put an end to it, so I built Coflow.",
       link: "Read my story",
     },
