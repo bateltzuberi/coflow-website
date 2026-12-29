@@ -12,7 +12,7 @@ import { Rich } from "./rich";
 export const howHref = (locale: Locale) => localizedPath("/how-it-works", locale);
 
 /** `current` marks the page she is on, when it is in the menu. */
-export function TopBar({ t, locale, current }: { t: Home3Copy; locale: Locale; current?: "how" | "plans" }) {
+export function TopBar({ t, locale, current }: { t: Home3Copy; locale: Locale; current?: "how" | "plans" | "about" }) {
   const home = localizedPath("/", locale);
   return (
     <header className="co3-sbar">
@@ -26,6 +26,9 @@ export function TopBar({ t, locale, current }: { t: Home3Copy; locale: Locale; c
           </a>
           <a href={localizedPath("/pricing", locale)} aria-current={current === "plans" ? "page" : undefined}>
             {t.nav.plans}
+          </a>
+          <a href={localizedPath("/about", locale)} aria-current={current === "about" ? "page" : undefined} className="co3-sbhow">
+            {t.nav.about}
           </a>
           <a href={`${SITE.studioAppUrl}/login?lang=${locale}`} className="co3-sblogin">
             <span className="co3-sbwide">{t.nav.login}</span>

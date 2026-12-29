@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
 
 import "@/app/home3.css";
-import { AboutSections } from "@/components/home3/about-sections";
+import { AboutClosing, AboutSections } from "@/components/home3/about-sections";
 import { MotionRoot } from "@/components/home3/motion-root";
-import { Closing, Footer, ToTop, TopBar } from "@/components/home3/shell";
+import { Footer, ToTop, TopBar } from "@/components/home3/shell";
 import { JsonLd, buildMetadata, softwareApplicationJsonLd, webPageJsonLd } from "@/lib/seo";
 import { getAboutCopy } from "@/lib/about-copy";
 import { getHome3Copy } from "@/lib/home3-copy";
 import { getLocale } from "@/lib/locale";
 
-// About, in the home page's design (Batel, 2026-12-22): same top bar, closing and
-// footer. Words: lib/about-copy.ts. Look: app/home3.css (co3-ab…).
+// About, in the home page's design (Batel, 2026-12-22; her full story 2026-12-29):
+// same top bar and footer, closing with her photo and name. Words: lib/about-copy.ts. Look: app/home3.css (co3-ab…).
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
@@ -28,10 +28,10 @@ export default async function AboutPage() {
       <JsonLd data={webPageJsonLd(a.title, a.description, "/about", locale, "AboutPage")} />
       <JsonLd data={softwareApplicationJsonLd(locale)} />
       <div className="co3-glow" aria-hidden="true" />
-      <TopBar t={t} locale={locale} />
+      <TopBar t={t} locale={locale} current="about" />
       <main>
         <AboutSections a={a} locale={locale} />
-        <Closing t={t} locale={locale} />
+        <AboutClosing a={a} t={t} locale={locale} />
       </main>
       <Footer t={t} locale={locale} path="/about" />
       <ToTop t={t} />

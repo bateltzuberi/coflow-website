@@ -16,6 +16,7 @@ export const HOME3 = {
     "nav": {
       "how": "איך זה עובד",
       "plans": "מסלולים",
+      "about": "אודות",
       "login": "כבר יש לי חשבון",
       "loginShort": "כניסה"
     },
@@ -346,6 +347,7 @@ export const HOME3 = {
     "nav": {
       "how": "How it works",
       "plans": "Plans",
+      "about": "About",
       "login": "Log in",
       "loginShort": "Log in"
     },

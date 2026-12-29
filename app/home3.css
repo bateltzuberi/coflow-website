@@ -451,7 +451,32 @@
 .co3 .co3-abcards article p{margin:12px 0 0;font-size:17px;line-height:1.6;color:var(--co3-cocoa-2)}
 .co3 .co3-abco{grid-column:1/-1;margin:12px 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;font-size:15px;color:var(--co3-cocoa-soft)}
 .co3 .co3-abco a{color:inherit;text-decoration:underline;text-underline-offset:4px}
-@container (max-width:900px){.co3 .co3-abcards{grid-template-columns:minmax(0,1fr);gap:12px;padding-top:56px}
+.co3 .co3-abmoney{padding-block:clamp(72px,11vh,112px);text-align:center}
+.co3 .co3-abmoney .co3-h2{margin-top:0}
+.co3 .co3-abmoney ul{list-style:none;margin:32px auto 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:12px;max-width:760px}
+.co3 .co3-abmoney li{background:var(--co3-white);border:1px solid var(--co3-line);border-radius:14px;padding:12px 20px;font-size:17px;color:var(--co3-cocoa-soft)}
+.co3 .co3-abmoney>p{margin:32px 0 0;font-size:clamp(20px,2vw,26px);line-height:1.5;color:var(--co3-cocoa-2)}
+.co3 .co3-abmoney>p b{font-weight:500;color:var(--co3-cocoa)}
+.co3 .co3-abduo{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(40px,6vw,80px);align-items:center;max-width:1040px;text-align:start}
+.co3 .co3-abpic{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 20%;border-radius:26px}
+.co3 .co3-abduo .co3-h2{margin:0;text-align:start;font-size:clamp(25px,3vw,42px)}
+.co3 .co3-ablast{margin:0;font-size:clamp(19px,1.9vw,25px);line-height:1.55;color:var(--co3-cocoa-2)}
+.co3 .co3-ablast b{font-weight:500;color:var(--co3-cocoa)}
+.co3 .co3-h2+.co3-ablast{margin-top:20px}
+.co3 .co3-absign{margin:24px 0;display:flex;flex-direction:column;gap:4px;font-size:15px;color:var(--co3-cocoa-soft)}
+.co3 .co3-absign b{font-weight:500;font-size:19px;color:var(--co3-cocoa)}
+.co3 .co3-abend .co3-trial{justify-content:flex-start}
+.co3 .co3-abend .co3-abco{position:relative;margin-top:64px}
+.co3 .co3-founder{background:var(--co3-white);padding:clamp(72px,11vh,112px) 0}
+.co3 .co3-abmore{color:var(--co3-cocoa);font-weight:500;font-size:17px;text-decoration:underline;text-underline-offset:6px}
+@container (max-width:900px){.co3 .co3-abduo{grid-template-columns:minmax(0,1fr);gap:28px}
+.co3 .co3-abpic{width:200px}
+.co3 .co3-founder{padding-block:64px}
+.co3 .co3-abmoney{padding-block:64px}
+.co3 .co3-abmoney ul{gap:8px;margin-top:24px}
+.co3 .co3-abmoney li{padding:10px 14px;font-size:15px}
+.co3 .co3-abmoney>p{margin-top:24px}
+.co3 .co3-abcards{grid-template-columns:minmax(0,1fr);gap:12px;padding-top:56px}
 .co3 .co3-abst{padding-bottom:64px}}
 
 /* ---------- inner pages (components/home3/inner-page.tsx) ----------
