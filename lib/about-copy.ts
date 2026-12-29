@@ -16,6 +16,8 @@ export const RECEIPTS: Record<string, readonly [string, number, number]> = {
   Asana: ["/receipts/asana.webp", 1290, 950],
   Hopp: ["/receipts/hopp.webp", 1150, 840],
   Zapier: ["/receipts/zapier.webp", 1290, 255],
+  // No receipt: Typeform's own price page (2026-12-29), and the window says so.
+  Typeform: ["/receipts/typeform.webp", 1360, 760],
 };
 
 const ABOUT = {
@@ -48,6 +50,7 @@ const ABOUT = {
     ],
     money: {
       receipt: "הקבלה של",
+      pricePage: "עמוד המחירים של",
       close: "סגירה",
       h: "אלה המערכות <b>שביטלתי.</b>",
       systems: [
@@ -101,6 +104,7 @@ const ABOUT = {
     ],
     money: {
       receipt: "Receipt:",
+      pricePage: "Price page:",
       close: "Close",
       h: "These are the systems <b>I cancelled.</b>",
       systems: [
