@@ -5,6 +5,19 @@ import type { Locale } from "@/lib/locale-path";
 // monthly sum are from her own list of the same day, with what she did in each. In Hebrew the product is
 // "קופלו", masculine, as everywhere else. Strings may hold <b> and <br>, drawn by
 // components/home3/rich.tsx.
+
+// Her receipts (Drive, 2026-12-29), address, card and account numbers already blurred
+// by her. One is missing: Typeform.
+export const RECEIPTS: Record<string, readonly [string, number, number]> = {
+  ActiveCampaign: ["/receipts/activecampaign.webp", 1012, 1060],
+  Wix: ["/receipts/wix.webp", 1150, 840],
+  Calendly: ["/receipts/calendly.webp", 1290, 293],
+  Podbean: ["/receipts/podbean.webp", 1290, 907],
+  Asana: ["/receipts/asana.webp", 1290, 950],
+  Hopp: ["/receipts/hopp.webp", 1150, 840],
+  Zapier: ["/receipts/zapier.webp", 1290, 255],
+};
+
 const ABOUT = {
   he: {
     title: "אודות קופלו",
@@ -34,16 +47,18 @@ const ABOUT = {
       },
     ],
     money: {
+      receipt: "הקבלה של",
+      close: "סגירה",
       h: "אלה המערכות <b>שביטלתי.</b>",
       systems: [
         { name: "ActiveCampaign", use: "דיוור ומכירות", price: 196 },
         { name: "Wix", use: "קורסים דיגיטליים", price: 36 },
         { name: "Calendly", use: "קביעת שיחות ייעוץ", price: 17 },
-        { name: "Typeform", use: "טפסים ושאלונים", price: 25 },
         { name: "Podbean", use: "הפודקאסט", price: 34 },
         { name: "Asana", use: "משימות של הצוות", price: 83 },
         { name: "Hopp", use: "עמוד קישורים לביו", price: 8 },
         { name: "Zapier", use: "חיבור בין כולן", price: 26 },
+        { name: "Typeform", use: "טפסים ושאלונים", price: 25 },
       ],
       text: "עלו לי <b>425 אירו</b> כל חודש. היום הכול במקום אחד.",
     },
@@ -85,16 +100,18 @@ const ABOUT = {
       },
     ],
     money: {
+      receipt: "Receipt:",
+      close: "Close",
       h: "These are the systems <b>I cancelled.</b>",
       systems: [
         { name: "ActiveCampaign", use: "Email and sales", price: 196 },
         { name: "Wix", use: "Online courses", price: 36 },
         { name: "Calendly", use: "Booking consulting calls", price: 17 },
-        { name: "Typeform", use: "Forms and questionnaires", price: 25 },
         { name: "Podbean", use: "The podcast", price: 34 },
         { name: "Asana", use: "Team tasks", price: 83 },
         { name: "Hopp", use: "Link in bio page", price: 8 },
         { name: "Zapier", use: "Connecting them all", price: 26 },
+        { name: "Typeform", use: "Forms and questionnaires", price: 25 },
       ],
       text: "They cost me <b>€425</b> every month. Today it's all in one place.",
     },

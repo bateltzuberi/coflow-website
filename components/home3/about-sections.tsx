@@ -5,6 +5,7 @@ import type { AboutCopy } from "@/lib/about-copy";
 import type { Home3Copy } from "@/lib/home3-copy";
 import { freeSignupUrl } from "@/lib/plans";
 import { SUPPORT_EMAIL } from "@/lib/site";
+import { Cancelled } from "./cancelled";
 import { Orb } from "./icons";
 import { Rich } from "./rich";
 import { Terms } from "./shell";
@@ -64,17 +65,7 @@ export function AboutSections({ a, locale }: { a: AboutCopy; locale: Locale }) {
         <h2 className="co3-h2">
           <Rich text={a.money.h} locale={locale} />
         </h2>
-        <ul>
-          {a.money.systems.map((s) => (
-            <li key={s.name}>
-              <s lang="en" className="en">
-                {s.name}
-              </s>
-              <span>{s.use}</span>
-              <b>{locale === "he" ? `€${s.price} לחודש` : `€${s.price} a month`}</b>
-            </li>
-          ))}
-        </ul>
+        <Cancelled m={a.money} locale={locale} />
         <p>
           <Rich text={a.money.text} locale={locale} />
         </p>
