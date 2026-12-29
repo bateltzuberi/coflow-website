@@ -6,10 +6,15 @@ import type { Home3Copy } from "@/lib/home3-copy";
 import { freeSignupUrl } from "@/lib/plans";
 import { LocaleSwitcher } from "@/components/locale-switcher";
 import { ArrowUp } from "./icons";
+import { PhoneMenu } from "./phone-menu";
 import { Rich } from "./rich";
 
 /** Where "how it works" goes: its own page, in the page's language. */
 export const howHref = (locale: Locale) => localizedPath("/how-it-works", locale);
+
+/** The site's pages, for the footer and the phone's menu. */
+const siteLinks = (t: Home3Copy, locale: Locale) =>
+  t.footer.map((l) => ({ label: l.label, href: l.href === "#how" ? howHref(locale) : localizedPath(l.href, locale) }));
 
 /** `current` marks the page she is on, when it is in the menu. */
 export function TopBar({ t, locale, current }: { t: Home3Copy; locale: Locale; current?: "how" | "plans" | "about" }) {
@@ -35,6 +40,7 @@ export function TopBar({ t, locale, current }: { t: Home3Copy; locale: Locale; c
             <span className="co3-sbshort">{t.nav.loginShort}</span>
           </a>
           <LocaleSwitcher locale={locale} className="co3-sblang" />
+          <PhoneMenu links={siteLinks(t, locale)} open={t.nav.menu} close={t.nav.close} />
         </nav>
       </div>
     </header>
@@ -78,8 +84,8 @@ export function Footer({ t, locale, path = "/" }: { t: Home3Copy; locale: Locale
       <div className="co3-wrap co3-footin">
         <Image src="/brand/coflow-wordmark-blue.png" alt="coflow" width={79} height={18} />
         <nav>
-          {t.footer.map((l) => (
-            <a key={l.href} href={l.href === "#how" ? howHref(locale) : localizedPath(l.href, locale)}>
+          {siteLinks(t, locale).map((l) => (
+            <a key={l.href} href={l.href}>
               {l.label}
             </a>
           ))}

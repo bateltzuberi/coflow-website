@@ -2,11 +2,9 @@ import type { Locale } from "@/lib/locale-path";
 
 // The words of /about, from Batel's email "קופי עמוד אודות" of 2026-12-29. Hers
 // word for word (her edits of the same evening included); never reword without her. The cancelled systems and their
-// monthly sum are from her own list of the same day. In Hebrew the product is
+// monthly sum are from her own list of the same day, with what she did in each. In Hebrew the product is
 // "קופלו", masculine, as everywhere else. Strings may hold <b> and <br>, drawn by
 // components/home3/rich.tsx.
-const CANCELLED = ["ActiveCampaign", "Asana", "Typeform", "Calendly", "Podbean", "Zapier", "Hopp", "Wix"];
-
 const ABOUT = {
   he: {
     title: "אודות קופלו",
@@ -37,7 +35,16 @@ const ABOUT = {
     ],
     money: {
       h: "אלה המערכות <b>שביטלתי.</b>",
-      systems: CANCELLED,
+      systems: [
+        { name: "ActiveCampaign", use: "דיוור ומכירות" },
+        { name: "Wix", use: "קורסים דיגיטליים" },
+        { name: "Calendly", use: "קביעת שיחות ייעוץ" },
+        { name: "Typeform", use: "טפסים ושאלונים" },
+        { name: "Podbean", use: "הפודקאסט" },
+        { name: "Asana", use: "משימות של הצוות" },
+        { name: "Hopp", use: "עמוד קישורים לביו" },
+        { name: "Zapier", use: "חיבור בין כולן" },
+      ],
       text: "עלו לי <b>446 אירו</b> כל חודש. היום הכול במקום אחד.",
     },
     closing: "אם גם את רוצה לגדול, ולהפסיק להרגיש שאת כל הזמן בונה תשתית, בואי תראי איך זה נראה כשהכול במקום אחד. <b>ההרשמה בחינם.</b>",
@@ -79,7 +86,16 @@ const ABOUT = {
     ],
     money: {
       h: "These are the systems <b>I cancelled.</b>",
-      systems: CANCELLED,
+      systems: [
+        { name: "ActiveCampaign", use: "Email and sales" },
+        { name: "Wix", use: "Online courses" },
+        { name: "Calendly", use: "Booking consulting calls" },
+        { name: "Typeform", use: "Forms and questionnaires" },
+        { name: "Podbean", use: "The podcast" },
+        { name: "Asana", use: "Team tasks" },
+        { name: "Hopp", use: "Link in bio page" },
+        { name: "Zapier", use: "Connecting them all" },
+      ],
       text: "They cost me <b>€446</b> every month. Today it's all in one place.",
     },
     closing: "If you want to grow, and stop feeling like you're always building infrastructure, come see what it looks like when everything is in one place. <b>Start free.</b>",

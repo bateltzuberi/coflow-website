@@ -412,10 +412,18 @@
 .co3 .co3-sbnav a[aria-current="page"]{color:var(--co3-cocoa);font-weight:500}
 /* the language link joins the menu: the logo never squeezes to make room for it on a narrow phone */
 .co3 .co3-sblogo{flex:none}
-/* logging in is always in the menu: a phone shows the short word, and "how it works" (also in the footer) gives it the room */
+/* logging in is always in the menu: a phone shows the short word, and the other pages move into the menu button */
 .co3 .co3-sbshort{display:none}
+.co3 .co3-menu{display:none}
+.co3 .co3-menu button{display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin-inline-end:-10px;padding:0;border:0;background:none;color:var(--co3-cocoa);cursor:pointer}
+.co3 .co3-menu ul{position:absolute;inset-inline:0;top:100%;margin:0;padding:8px 20px 16px;list-style:none;background:var(--co3-white);border-bottom:1px solid var(--co3-line);box-shadow:0 18px 40px rgba(58,46,40,.12)}
+.co3 .co3-menu ul[hidden]{display:none}
+.co3 .co3-menu li+li{border-top:1px solid var(--co3-line)}
+.co3 .co3-sbnav .co3-menu li a{display:block;padding:16px 0;font-size:17px;color:var(--co3-cocoa)}
+.co3 .co3-sbar:has(.co3-menu [aria-expanded="true"]){z-index:30}
 @container (max-width:560px){.co3 .co3-sbwide,.co3 .co3-sbnav a.co3-sbhow{display:none}
-.co3 .co3-sbshort{display:inline}}
+.co3 .co3-sbshort{display:inline}
+.co3 .co3-menu{display:block}}
 @container (max-width:900px){.co3 .co3-sbin{gap:12px}}
 @container (max-width:374px){.co3 .co3-sblogo img{height:20px}}
 @container (max-width:350px){.co3 .co3-sbin{gap:8px}
@@ -454,8 +462,10 @@
 .co3 .co3-abco a{color:inherit;text-decoration:underline;text-underline-offset:4px}
 .co3 .co3-abmoney{padding-block:clamp(72px,11vh,112px);text-align:center}
 .co3 .co3-abmoney .co3-h2{margin-top:0}
-.co3 .co3-abmoney ul{list-style:none;margin:32px auto 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:12px;max-width:760px}
-.co3 .co3-abmoney li{background:var(--co3-white);border:1px solid var(--co3-line);border-radius:14px;padding:12px 20px;font-size:17px;color:var(--co3-cocoa-soft)}
+.co3 .co3-abmoney ul{list-style:none;margin:32px auto 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:960px}
+.co3 .co3-abmoney li{background:var(--co3-white);border:1px solid var(--co3-line);border-radius:18px;padding:20px 12px;display:flex;flex-direction:column;gap:8px;font-size:17px;line-height:1.35;color:var(--co3-cocoa)}
+.co3 .co3-abmoney li s{font-size:15px;color:var(--co3-cocoa-soft)}
+.co3 .co3-abmoney li span{font-weight:500;text-wrap:balance}
 .co3 .co3-abmoney>p{margin:32px 0 0;font-size:clamp(20px,2vw,26px);line-height:1.5;color:var(--co3-cocoa-2)}
 .co3 .co3-abmoney>p b{font-weight:500;color:var(--co3-cocoa)}
 .co3 .co3-abduo{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(40px,6vw,80px);align-items:center;max-width:1040px;text-align:start}
@@ -474,8 +484,8 @@
 .co3 .co3-abpic{width:200px}
 .co3 .co3-founder{padding-block:64px}
 .co3 .co3-abmoney{padding-block:64px}
-.co3 .co3-abmoney ul{gap:8px;margin-top:24px}
-.co3 .co3-abmoney li{padding:10px 14px;font-size:15px}
+.co3 .co3-abmoney ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:24px}
+.co3 .co3-abmoney li{padding:16px 8px;font-size:16px}
 .co3 .co3-abmoney>p{margin-top:24px}
 .co3 .co3-abcards{grid-template-columns:minmax(0,1fr);gap:12px;padding-top:56px}
 .co3 .co3-abst{padding-bottom:64px}}

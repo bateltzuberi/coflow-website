@@ -4,6 +4,7 @@ import { localizedPath, type Locale } from "@/lib/locale-path";
 import type { AboutCopy } from "@/lib/about-copy";
 import type { Home3Copy } from "@/lib/home3-copy";
 import { freeSignupUrl } from "@/lib/plans";
+import { SUPPORT_EMAIL } from "@/lib/site";
 import { Orb } from "./icons";
 import { Rich } from "./rich";
 import { Terms } from "./shell";
@@ -63,10 +64,13 @@ export function AboutSections({ a, locale }: { a: AboutCopy; locale: Locale }) {
         <h2 className="co3-h2">
           <Rich text={a.money.h} locale={locale} />
         </h2>
-        <ul lang="en" dir="ltr">
+        <ul>
           {a.money.systems.map((s) => (
-            <li key={s}>
-              <s>{s}</s>
+            <li key={s.name}>
+              <s lang="en" className="en">
+                {s.name}
+              </s>
+              <span>{s.use}</span>
             </li>
           ))}
         </ul>
@@ -100,8 +104,8 @@ export function AboutClosing({ a, t, locale }: { a: AboutCopy; t: Home3Copy; loc
         <span>
           {a.company} <span dir="ltr">SHEBOSSIT LTD</span>
         </span>
-        <a href="mailto:contact@shebossit.com" dir="ltr">
-          contact@shebossit.com
+        <a href={`mailto:${SUPPORT_EMAIL}`} dir="ltr">
+          {SUPPORT_EMAIL}
         </a>
       </p>
     </section>
