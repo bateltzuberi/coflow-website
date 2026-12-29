@@ -96,6 +96,29 @@ Helpers in [`lib/seo.tsx`](lib/seo.tsx): `buildMetadata()`, `organizationJsonLd(
 Netlify builds `main` automatically. `npm run build`, publish `.next`.
 A merge to `main` is a production deploy of `coflow.social`. Batel or Yuval approves the merge.
 
+## Blog
+
+English articles live in `content/blog/en/`. Hebrew articles live in `content/blog/he/`. Adding an article is adding one file. The index (`/en/blog` or `/he/blog`), the article page, the sitemap and `llms.txt` pick it up from that file.
+
+Frontmatter fields:
+
+```
+---
+title: How to Price an Online Course in 2027
+description: One or two sentences for search and the article card.
+date: 2026-12-29
+author: Batel Tzuberi, Founder of Coflow
+slug: how-to-price-an-online-course-in-2027
+translation: optional-slug-in-the-other-language
+---
+```
+
+- `title`, `description`, `date` and `slug` are required. An English slug becomes `/en/blog/<slug>`. A Hebrew slug becomes `/he/blog/<slug>`.
+- `author` is optional. English defaults to `Batel Tzuberi, Founder of Coflow`. Hebrew defaults to `בתאל צוברי, מייסדת קופלו`.
+- `translation` is optional. Set it only when the other language has a real counterpart, using that article's slug. Without it, the two articles are not linked as translations.
+- The body is Markdown: `##` and `###` headings, paragraphs, `-` lists, numbered lists, `**bold**`, and `[links](/en/...)` or `[קישורים](/he/...)`.
+- Unprefixed `/blog` follows the browser language, the same way `/` does: Hebrew goes to `/he/blog`, everyone else to `/en/blog`.
+
 ## Public discovery content
 
 Solution pages are `/he|en/solutions/{digital-courses,sales-funnels,crm,ai-brand-management}`.

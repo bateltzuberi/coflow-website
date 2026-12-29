@@ -105,6 +105,18 @@ More about each area:
 - [Coflow vs. using Claude alone](${u}/en/guides/coflow-vs-claude): an agent builds; Coflow sends email to the list, takes payment, gives students login access, and remembers customers.
 - [Coflow vs. Kajabi](${u}/en/guides/coflow-vs-kajabi): AI-first building and solo-founder pricing versus a larger team platform.
 - [Coflow vs. Stan Store](${u}/en/guides/coflow-vs-stan-store): a whole business studio versus a link-in-bio storefront.
+- [Coflow vs Kajabi](${u}/en/compare/kajabi): published prices and a fair comparison, as of January 2027.
+- [Kajabi alternatives](${u}/en/alternatives/kajabi): Coflow first, then other course platforms, with published prices.
+- [Stan Store alternatives](${u}/en/alternatives/stan-store): options beyond a link-in-bio shop.
+
+## Blog
+
+- [Blog](${u}/en/blog): English articles for coaches and course creators.
+- [How to Price an Online Course in 2027](${u}/en/blog/how-to-price-an-online-course-in-2027)
+- [All-in-One vs Separate Tools: What Course Creators Actually Need](${u}/en/blog/all-in-one-vs-separate-tools-course-creators)
+- [הבלוג בעברית](${u}/he/blog): מאמרים לבעלות קורסים, מאמנות ונותנות שירות.
+- [איך לתמחר קורס דיגיטלי ב-2027](${u}/he/blog/how-to-price-a-digital-course-2027)
+- [מערכת אחת או כמה כלים נפרדים](${u}/he/blog/one-system-or-separate-tools)
 
 ## Help centre
 
