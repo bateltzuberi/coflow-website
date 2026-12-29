@@ -74,7 +74,7 @@ export function Features({ t, locale }: { t: Home3Copy; locale: Locale }) {
                 </h3>
                 {c.instead && (
                   <span className="co3-inst">
-                    {t.features.instead} <span lang="en">{c.instead}</span>
+                    ({t.features.instead} <span lang="en">{c.instead}</span>)
                   </span>
                 )}
                 <p>
