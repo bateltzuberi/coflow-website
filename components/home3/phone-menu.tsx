@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 
-/** The phone's menu button (Batel, 2026-12-29): every page of the site, the ones
- *  the top bar has no room for. A laptop has them in the bar, so it is hidden there. */
+/** The phone's menu button (Batel, 2026-12-29): the pages the top bar
+ *  has no room for. A laptop has them in the bar, so it is hidden there. */
 export function PhoneMenu({ links, open: openLabel, close }: { links: { href: string; label: string }[]; open: string; close: string }) {
   const [on, setOn] = useState(false);
   const box = useRef<HTMLDivElement>(null);
