@@ -453,10 +453,8 @@
 /* one small row: every picture the same height, as wide as it is */
 .co3 .co3-abst .co3-abproof{list-style:none;margin:28px 0;padding:0;display:flex;gap:12px}
 .co3 .co3-abproof li{flex:1.76 1 0;border:1px solid var(--co3-line);border-radius:12px;overflow:hidden;background:var(--co3-white)}
-.co3 .co3-abproof .co3-abclub{flex-grow:1.2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px}
+.co3 .co3-abproof li:last-child{flex-grow:1.025}
 .co3 .co3-abproof img{display:block;width:100%;height:100%;object-fit:cover}
-.co3 .co3-abproof .co3-abclub img{height:auto;max-width:116px}
-.co3 .co3-abproof .co3-abclub b{font-size:17px;line-height:1.2;white-space:nowrap}
 .co3 .co3-abct{text-align:center}
 .co3 .co3-abct .co3-h2{margin-top:0}
 .co3 .co3-abct p.co3-l{max-width:720px;margin-inline:auto;font-size:clamp(18px,1.7vw,22px);line-height:1.6}
@@ -491,13 +489,11 @@
 @container (max-width:900px){.co3 .co3-abduo{grid-template-columns:minmax(0,1fr);gap:28px}
 .co3 .co3-abpic{width:200px}
 .co3 .co3-founder{padding-block:64px}
-/* phone: two by two, laid a little over one another; the overlap stays off the names and counts */
-.co3 .co3-abst .co3-abproof{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin:28px 0 32px}
-.co3 .co3-abproof li{position:relative;aspect-ratio:1.76;margin-inline:-4px;box-shadow:0 6px 18px rgba(58,46,40,.1);transform:rotate(1.5deg)}
-.co3 .co3-abproof li:nth-child(2){transform:rotate(-2deg);margin-top:6px;margin-bottom:-6px}
-.co3 .co3-abproof li:nth-child(3){transform:rotate(-1.5deg);margin-top:-7px}
-.co3 .co3-abproof li:last-child{transform:rotate(2deg);margin-top:-2px}
-.co3 .co3-abproof .co3-abclub img{max-width:104px}
+/* phone: the same pictures as on a computer, whole, two in a row */
+.co3 .co3-abst .co3-abproof{flex-wrap:wrap;gap:8px;margin:24px 0}
+.co3 .co3-abproof li{flex:none;width:calc((100% - 8px)*.5);aspect-ratio:1.76}
+.co3 .co3-abproof li:nth-child(3){width:calc((100% - 8px)*.631)}
+.co3 .co3-abproof li:last-child{width:calc((100% - 8px)*.368);aspect-ratio:auto}
 .co3 .co3-abmoney{padding-block:64px}
 .co3 .co3-abmoney ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:24px}
 .co3 .co3-abmoney li{padding:16px 8px;font-size:16px}

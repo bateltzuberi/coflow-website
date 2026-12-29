@@ -20,9 +20,8 @@ export const RECEIPTS: Record<string, readonly [string, number, number]> = {
   Typeform: ["/receipts/typeform.webp", 1360, 760],
 };
 
-// Her own profiles, real screenshots (2026-12-29), shown under the first paragraph, then the
-// club: its logo and its member count, from her studio the same day.
-export const PROOF = ["/proof/instagram.webp", "/proof/tiktok.webp", "/proof/youtube.webp"] as const;
+// Her own profiles and club, real screenshots (2026-12-29), shown under the first paragraph.
+export const PROOF = ["/proof/instagram.webp", "/proof/tiktok.webp", "/proof/youtube.webp", "/proof/club.webp"] as const;
 
 const ABOUT = {
   he: {
@@ -39,8 +38,7 @@ const ABOUT = {
       "ואז הגיע ה־AI, וכולם אמרו שהסוכן יחליף הכול. הוא לא החליף. קלוד כתב דפי מכירה מהממים, והלקוחות שלי עדיין שאלו את אותה שאלה: שלחי לי לינק כדי שאקנה. מישהו צריך לשלוח את המייל, לגבות את התשלום, לתת לתלמידה להיכנס, ולזכור מי שילמה.",
     ],
     // What the screenshots under the first paragraph show (PROOF, same order).
-    proof: ["האינסטגרם של בתאל: 57.9 אלף עוקבים", "הטיקטוק של בתאל: 15 אלף עוקבים", "היוטיוב של בתאל: 1,390 עוקבים"],
-    club: { name: "מועדון הבוסיות", count: "503 מנויות" },
+    proof: ["האינסטגרם של בתאל: 57.9 אלף עוקבים", "הטיקטוק של בתאל: 15 אלף עוקבים", "היוטיוב של בתאל: 1,390 עוקבים", "מועדון הבוסיות: 503 לקוחות"],
     place: {
       h: "קופלו הוא <b>המקום הזה.</b>",
       text: "קלוד ו־ChatGPT מתחברים אליו ובונים בתוכו, איפה שהלקוחות שלך כבר נמצאים.",
@@ -96,8 +94,7 @@ const ABOUT = {
       "Then AI arrived, and everyone said the agent would replace everything. It didn't. Claude wrote beautiful sales pages, and my customers still asked the same question: send me a link so I can buy. Someone has to send the email, take the payment, let the student in, and remember who paid.",
     ],
     // What the screenshots under the first paragraph show (PROOF, same order).
-    proof: ["Batel's Instagram: 57.9K followers", "Batel's TikTok: 15K followers", "Batel's YouTube: 1.39K subscribers"],
-    club: { name: "Bosses Club", count: "503 members" },
+    proof: ["Batel's Instagram: 57.9K followers", "Batel's TikTok: 15K followers", "Batel's YouTube: 1.39K subscribers", "The Bosses Club: 503 members"],
     place: {
       h: "Coflow is <b>that place.</b>",
       text: "Claude and ChatGPT connect to it and build inside it, where your customers already are.",
