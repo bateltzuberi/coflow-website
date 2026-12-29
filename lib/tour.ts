@@ -3,10 +3,9 @@ import type { Locale } from "./locale-path";
 // The product videos, in one place: parts of them are filmed again now and then,
 // and only this file changes when that happens.
 //
-// The files are NOT in the repo (11 MB each). VIDEO_BASE is where they are
-// served from: set it to the hosting address before publishing. "/video" is the
-// local, git-ignored public/video folder.
-export const VIDEO_BASE = "/video";
+// The files are NOT in the repo (up to 12 MB each): they are in our Cloudflare R2
+// bucket, cached for a year. A new version goes in a new dated folder.
+export const VIDEO_BASE = "https://pub-575d64e5bf9e4e1fbfea3821a8ae0351.r2.dev/site/tour/2026-12-29";
 
 export type Clip = {
   src: string;
@@ -38,7 +37,7 @@ export const TOUR: Record<Locale, Clip & { chapters: { name: string; at: number 
       { name: "Building a post", at: 0 },
       { name: "Pages and websites", at: 66.87 },
       { name: "Online courses", at: 109.67 },
-      { name: "Membership club", at: 127.03 },
+      { name: "Memberships", at: 127.03 },
       { name: "Clients", at: 140.23 },
     ],
   },

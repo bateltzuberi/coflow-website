@@ -346,7 +346,7 @@ export const HOME3 = {
     "nav": {
       "how": "How it works",
       "plans": "Plans",
-      "login": "I have an account",
+      "login": "Log in",
       "loginShort": "Log in"
     },
     "otherLang": {
@@ -357,7 +357,7 @@ export const HOME3 = {
       "signup": "Sign up for free",
       "feats": [
         { "title": "Email and landing pages", "sub": "A page that collects sign-ups, and the emails that follow" },
-        { "title": "Courses and clubs", "sub": "A course or a membership that opens once they’ve paid" },
+        { "title": "Courses and memberships", "sub": "A course or membership that opens as soon as they pay" },
         { "title": "Content studio", "sub": "Posts, carousels and reels in your voice and branding" }
       ],
       "pics": {
@@ -372,7 +372,7 @@ export const HOME3 = {
       "posts": ["/home/hero/en/p1.jpg", "/home/hero/en/p2.jpg", "/home/hero/en/p3.jpg"]
     },
     "demo": {
-      "h": "See it <b>from the inside</b>",
+      "h": "See Coflow <b>in action</b>",
       "video": "A tour of Coflow",
       "post": "Coflow builds a post in the content studio: a reference is dragged onto a day, a topic is picked, and the post is built",
       "play": "Play the video",
@@ -425,8 +425,8 @@ export const HOME3 = {
     },
     "leads": {
       "eye": "Leads and clients",
-      "h": "Everyone who signs up lands in your leads. <b>And Coflow keeps going.</b>",
-      "sub": "It follows up, reminds you who’s waiting, and sends the next step itself.",
+      "h": "Every sign-up becomes a lead. <b>And Coflow follows up.</b>",
+      "sub": "It tracks every lead, reminds you who’s waiting, and sends the next email for you.",
       "head": "Contacts",
       "rows": [
         {
@@ -469,7 +469,7 @@ export const HOME3 = {
         {
           "src": "/home/examples/club.jpg",
           "full": ["/home/full/club.jpg", 1280, 800],
-          "alt": "Members club"
+          "alt": "Membership"
         },
         {
           "src": "/home/examples/agency.jpg",
@@ -500,7 +500,7 @@ export const HOME3 = {
     },
     "plans": {
       "h": "Plans",
-      "sub": "Landing pages, clients, email and sales in one place. Start for free and upgrade as the business grows.",
+      "sub": "Landing pages, clients, email and sales in one place. Start for free and upgrade as your business grows.",
       "cycle": "Monthly or yearly billing",
       "compare": "Compare all the plans",
       "vat": "Prices are in euros and exclude VAT. VAT may apply depending on your location."
@@ -625,7 +625,7 @@ export const HOME3 = {
             },
             {
               "pic": "ins",
-              "title": "Numbers",
+              "title": "Analytics",
               "text": "What worked on Instagram, and what brought in customers."
             }
           ]
