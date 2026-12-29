@@ -33,7 +33,7 @@ export function buildMetadata({
     title,
     description,
     metadataBase: new URL(SITE.url),
-    alternates: { canonical: url, languages: { he: `${SITE.url}${localizedPath(path, "he")}`, en: `${SITE.url}${localizedPath(path, "en")}`, "x-default": `${SITE.url}${localizedPath(path, "he")}` } },
+    alternates: { canonical: url, languages: { he: `${SITE.url}${localizedPath(path, "he")}`, en: `${SITE.url}${localizedPath(path, "en")}`, "x-default": `${SITE.url}${localizedPath(path, "en")}` } },
     robots: noindex || isPreviewDeployment()
       ? { index: false, follow: false }
       : { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
@@ -69,8 +69,8 @@ export function softwareApplicationJsonLd(locale: Locale) {
     inLanguage: ["he", "en"],
     description: locale === "he"
       ? "מערכת לניהול מותג עם AI: מוצרים, תוכן, משפכים, אנשי קשר ועסקאות באותה סביבת עבודה."
-      : "AI brand management connecting offers, content, funnels, contacts and deals in one workspace.",
-    url: `${SITE.url}${localizedPath("/about", locale)}`,
+      : "All-in-one platform for coaches and course creators: courses, bookings, payments, email, CRM and a website, with AI built in.",
+    url: `${SITE.url}${localizedPath("/", locale)}`,
     publisher: { "@id": `${SITE.url}/#organization` },
     offers: { "@type": "AggregateOffer", lowPrice: "0", highPrice: "99", offerCount: 4, priceCurrency: "EUR", url: `${SITE.url}${localizedPath("/pricing", locale)}` },
   };
@@ -105,7 +105,7 @@ export function organizationJsonLd() {
     legalName: "SHEBOSSIT LTD",
     alternateName: "קופלו",
     name: SITE.name,
-    url: SITE.url,
+    url: `${SITE.url}/en`,
     // /logo.png never existed (404); this is the real mark.
     logo: `${SITE.url}/brand/coflow-mark-blue.png`,
   };

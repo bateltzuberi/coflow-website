@@ -28,6 +28,12 @@ try {
       assert.match(html, new RegExp(`<html[^>]*lang="${locale}"[^>]*dir="${locale === "he" ? "rtl" : "ltr"}"`), url);
       assert.ok(html.includes(`<link rel="canonical" href="https://coflow.social${url}"`), url);
       for (const lang of ["he", "en", "x-default"]) assert.ok(html.includes(`hrefLang="${lang}"`), `${url}: ${lang}`);
+      const enUrl = `https://coflow.social/en${path === "/" ? "" : path}`;
+      assert.ok(html.includes(`hrefLang="x-default" href="${enUrl}"`), `${url}: x-default`);
+      if (locale === "en") {
+        const meta = [...html.matchAll(/<(?:title|meta)[^>]*(?:name|property)="(?:description|og:title|og:description|twitter:title|twitter:description)"[^>]*>|<title>[^<]*/gi)].map(m => m[0]).join(" ");
+        assert.doesNotMatch(meta, /Rav Messer|Cardcom|Israeli card/i, `${url}: English meta stays global`);
+      }
       assert.equal((html.match(/<h1(?:\s|>)/g) ?? []).length, 1, `${url}: one h1`);
       const visibleText = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "").replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#x27;/g, "'").replace(/\s+/g, " ");
       const json = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map(m => JSON.parse(m[1]));
@@ -46,9 +52,30 @@ try {
   }
   const sitemap = await (await fetch(origin + "/sitemap.xml")).text();
   for (const path of paths) for (const locale of ["he", "en"]) assert.ok(sitemap.includes(`<loc>https://coflow.social/${locale}${path === "/" ? "" : path}</loc>`));
+  for (const path of paths) assert.ok(sitemap.includes(`hreflang="x-default" href="https://coflow.social/en${path === "/" ? "" : path}"`), `sitemap x-default ${path}`);
+  const newsletter = await (await fetch(origin + "/en/academy/newsletter")).text();
+  assert.doesNotMatch(newsletter.match(/<meta name="description" content="[^"]*"/)?.[0] ?? "", /Rav Messer/);
   const robots = await (await fetch(origin + "/robots.txt")).text();
-  for (const agent of ["OAI-SearchBot", "PerplexityBot"]) assert.ok(robots.includes(`User-Agent: ${agent}`));
+  for (const agent of ["Googlebot", "Bingbot", "GPTBot", "ClaudeBot", "PerplexityBot", "Google-Extended", "OAI-SearchBot"]) assert.ok(robots.includes(`User-Agent: ${agent}`), agent);
+  assert.ok(robots.includes("Sitemap: https://coflow.social/sitemap.xml"));
   assert.ok(!robots.includes("Disallow: /"));
+  for (const [header, target] of [[undefined, "/en"], ["en-US", "/en"], ["he-IL", "/he"]]) {
+    const r = await fetch(origin + "/", { redirect: "manual", headers: header ? { "Accept-Language": header } : {} });
+    assert.equal(r.status, 302, `root ${header ?? "no language"}`);
+    assert.ok(r.headers.get("location").endsWith(target), `root ${header ?? "no language"} -> ${target}`);
+  }
+  for (const path of ["/en", "/he"]) {
+    const r = await fetch(origin + path, { redirect: "manual", headers: { "Accept-Language": path === "/en" ? "he-IL" : "en-US" } });
+    assert.equal(r.status, 200, path);
+  }
+  const home = await (await fetch(origin + "/en")).text();
+  assert.ok(home.includes('"@type":"Organization"') && home.includes('"name":"Coflow"') && home.includes('"url":"https://coflow.social/en"'));
+  assert.ok(home.includes('"@type":"SoftwareApplication"') && home.includes('"applicationCategory":"BusinessApplication"') && home.includes('"operatingSystem":"Web"'));
+  assert.ok(home.includes("<title>Coflow | All-in-one platform for coaches and course creators"));
+  const llms = await (await fetch(origin + "/llms.txt")).text();
+  const llmsEn = await (await fetch(origin + "/en/llms.txt")).text();
+  assert.equal(llms, llmsEn);
+  assert.match(llms, /all-in-one platform for coaches, course creators and service providers/);
   for (const [old, target, status] of [["/solutions/crm?ref=email", "/he/solutions/crm?ref=email", 308], ["/en/join?ref=email", "/en?ref=email", 308], ["/en/waitlist", "/en#price", 307]]) {
     const r = await fetch(origin + old, { redirect: "manual" });
     assert.equal(r.status, status, old); assert.ok(r.headers.get("location").endsWith(target));

@@ -40,7 +40,7 @@ export async function GET() {
 
   const body = `# Coflow
 
-> Coflow (קופלו in Hebrew) is an email marketing platform and business system in one, for one-person businesses: creators, coaches, consultants and course owners. Newsletters, mailing lists and automated email series sit in the same workspace as landing pages, a CRM, digital courses, a membership club, booking, a podcast, a content studio for social media and automations, so one subscription covers what usually takes several tools. The Starter plan is free, with no card needed: ${num(FREE_EMAILS)} emails a month, automated email series, unlimited landing pages and forms, and an unlimited CRM. Every paid plan includes ${num(EMAILS.included)} emails a month, from €${data?.plans[0]?.monthlyEur ?? 36} a month, and can be cancelled any time. The product works in Hebrew and English.
+> Coflow (קופלו in Hebrew) is an all-in-one platform for coaches, course creators and service providers: courses, bookings, payments, email, CRM, landing pages and a website, with AI through Claude and ChatGPT. Newsletters, mailing lists and automated email series sit in the same workspace as a membership club, a podcast, a content studio for social media and automations, so one subscription covers what usually takes several tools. The Starter plan is free, with no card needed: ${num(FREE_EMAILS)} emails a month, automated email series, unlimited landing pages and forms, and an unlimited CRM. Every paid plan includes ${num(EMAILS.included)} emails a month, from €${data?.plans[0]?.monthlyEur ?? 36} a month, and can be cancelled any time. The product works in Hebrew and English.
 
 Connect Claude or ChatGPT and describe what to build in plain words; Coflow is where the customer pays, logs in and receives email. It works with the owner's own card processor, with 0% Coflow fee on sales.
 
@@ -55,7 +55,7 @@ In Hebrew: קופלו היא מערכת דיוור וניהול עסק במקו�
 
 ## Who it is for
 
-Coaches, course creators, consultants and personal-brand owners selling digital products and services online, especially solo founders without a team.
+Coaches, course creators, consultants, service providers and personal-brand owners selling digital products and services online, especially solo founders without a team.
 
 ## Plans
 
@@ -115,7 +115,9 @@ More about each area:
 - [About](${u}/en/about)
 - [Terms](${u}/en/terms)
 - [Privacy](${u}/en/privacy)
+- English home: ${u}/en
 - Hebrew site: ${u}/he
+- This summary: ${u}/llms.txt and ${u}/en/llms.txt
 `;
 
   return new Response(body, {

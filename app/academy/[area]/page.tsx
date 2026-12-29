@@ -39,9 +39,14 @@ export async function generateMetadata({
   const locale = await getLocale();
   if (!area) return buildMetadata({ title: locale === "he" ? "האקדמיה של קופלו" : "Coflow Academy", description: "", path: "/academy", noindex: true, locale });
   const side = academySide(area, locale);
+  // English meta stays global; the Hebrew blurb is unchanged. The visible
+  // academy card still uses the product's own wording.
+  const description = locale === "en" && area.id === "newsletter"
+    ? "Lists, importing an existing audience, sender address and sending."
+    : side.blurb;
   return buildMetadata({
     title: `${side.title} · ${locale === "he" ? "האקדמיה של קופלו" : "Coflow Academy"}`,
-    description: side.blurb,
+    description,
     path: `/academy/${area.id}`,
     locale,
   });

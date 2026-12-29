@@ -17,7 +17,7 @@ export const SITE = {
   // has one definition if it's ever needed again.
   wizardUrl: "https://studio.coflow.social/start",
   description:
-    "Coflow is an AI brand-management system connecting offers, marketing, sales and clients in one workspace.",
+    "Courses, bookings, payments, email, CRM and your website in one place, with AI built in. Free plan and 0% fees on sales.",
   // The share card, in the home page's design (public/og/home-{he,en}.png).
   // /og/default.png never existed, so every shared link went out with no image.
   ogImage: "/og/home-he.png",
