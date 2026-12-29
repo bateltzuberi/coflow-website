@@ -46,11 +46,29 @@ export const VOICES: { id: string; width: number; height: number; he: string; en
     he: "היוש, רק רציתי להחמיא לך על coflow. אני ממש נהנית מזה, את אלופה.",
     en: "Just wanted to compliment you on Coflow. <b>I'm really enjoying it.</b>",
   },
+  {
+    id: "dreams", width: 862, height: 234,
+    he: "יואו אני ביום מחשב מטורלל שעושה לי פרפרים ונדפק. לי. המוח. בכנות אין לי מושג אם המערכת הזו פתוחה כרגע לכל מי שרוצה אבל אני כל כך שונאת מערכות CRM ואישה אחת משוגעת פשוט יוצאת בימים אלו את כל החלומות שלי במערכת אחת. אני מעריצה.",
+    en: "I hate CRM systems so much, and one crazy woman is <b>building everything I ever dreamed of in one system.</b>",
+  },
+  {
+    id: "genius", width: 1290, height: 265,
+    he: "מדובר באישה שהיא גאון ונכס לאנושות. אני כבר שם ומחכה למפגש ברביעי!",
+    en: "This woman is <b>a genius and a gift to humanity.</b> I'm already in.",
+  },
+];
+
+// Three columns of about the same height, before and after "more" is pressed.
+// VOICES itself is in order of strength: the order of the row on a phone.
+export const VOICE_COLUMNS = [
+  { show: ["dream", "ten"], more: ["genius"] },
+  { show: ["dreamcome", "focus", "every"], more: ["dreams"] },
+  { show: ["snob", "days"], more: ["enjoy"] },
 ];
 
 const COPY = {
-  he: { h: "מה בעלות עסקים כמוך <b>אומרות על קופלו.</b>", note: "" },
-  en: { h: "What business owners like you <b>say about Coflow.</b>", note: "Real messages from customers, translated from Hebrew." },
+  he: { h: "מה בעלות עסקים כמוך <b>אומרות על קופלו.</b>", note: "", more: "עוד עדויות" },
+  en: { h: "What business owners like you <b>say about Coflow.</b>", note: "Real messages from customers, translated from Hebrew.", more: "Read more" },
 } as const;
 
 export const getVoicesCopy = (locale: Locale) => COPY[locale];

@@ -123,6 +123,15 @@ export function Founder({ a, locale }: { a: AboutCopy; locale: Locale }) {
           </a>
         </div>
       </div>
+      <div className="co3-wrap co3-abmoney co3-abhome co3-rv">
+        <h3>
+          <Rich text={a.money.h} locale={locale} />
+        </h3>
+        <Cancelled m={a.money} locale={locale} receipts={false} />
+        <p>
+          <Rich text={a.money.text} locale={locale} />
+        </p>
+      </div>
     </section>
   );
 }

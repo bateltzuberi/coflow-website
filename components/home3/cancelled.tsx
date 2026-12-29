@@ -7,15 +7,16 @@ import { RECEIPTS, type AboutCopy } from "@/lib/about-copy";
 import type { Locale } from "@/lib/locale-path";
 import { PageWindow } from "./page-window";
 
-/** The systems she cancelled, each with its receipt; a click opens the receipt. */
-export function Cancelled({ m, locale }: { m: AboutCopy["money"]; locale: Locale }) {
+/** The systems she cancelled, each with its receipt; a click opens the receipt.
+ *  The home page lists them without the receipts, to stay short. */
+export function Cancelled({ m, locale, receipts = true }: { m: AboutCopy["money"]; locale: Locale; receipts?: boolean }) {
   const [at, setAt] = useState<string | null>(null);
   const full = at ? RECEIPTS[at] : undefined;
   return (
     <>
       <ul>
         {m.systems.map((s) => {
-          const r = RECEIPTS[s.name];
+          const r = receipts ? RECEIPTS[s.name] : undefined;
           return (
             <li key={s.name}>
               {r && (

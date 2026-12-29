@@ -794,20 +794,34 @@
 .co3 .co3-voices{background:var(--co3-oat);padding-block:clamp(56px,8vh,88px)}
 .co3 .co3-voices .co3-h2{margin:0;text-align:center}
 .co3 .co3-vnote{margin:16px 0 0;text-align:center;font-size:18px;font-weight:500;color:var(--co3-cocoa)}
-.co3 .co3-voices ul{list-style:none;margin:32px auto 0;padding:0;max-width:1120px}
-.co3 .co3-vshots{columns:3;column-gap:16px}
-.co3 .co3-vshots li{break-inside:avoid;margin:0 0 16px;border:1px solid var(--co3-line);border-radius:18px;overflow:hidden}
+.co3 .co3-vrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start;margin:32px auto 0;max-width:1120px}
+.co3 .co3-vrow ul{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.co3 .co3-vrow li{outline:none}
+.co3 .co3-vshots li{border:1px solid var(--co3-line);border-radius:18px;overflow:hidden}
 .co3 .co3-vshots img{display:block;width:100%;height:auto}
-.co3 .co3-vquotes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 24px}
+.co3 .co3-vquotes,.co3 .co3-vquotes ul{gap:32px}
 .co3 .co3-vquotes li{padding-top:20px;border-top:1px solid var(--co3-tone-d8c9b1)}
-.co3 .co3-vquotes blockquote{margin:0;font-size:18px;line-height:1.5;color:var(--co3-cocoa-2)}
+.co3 .co3-vquotes blockquote{margin:0;font-size:20px;line-height:1.5;color:var(--co3-cocoa-2)}
 .co3 .co3-vquotes b{font-weight:500;color:var(--co3-cocoa)}
-@container (max-width:900px){.co3 .co3-voices ul{columns:auto;display:flex;gap:12px;align-items:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;margin:24px -20px 0;padding:0 20px 8px;scroll-padding-inline:20px;scrollbar-width:none}
-.co3 .co3-voices li{flex:0 0 min(300px,82%);margin:0;scroll-snap-align:start}
-.co3 .co3-vquotes{gap:24px}}
+.co3 .co3-vbtn{display:block;margin:24px auto 0;padding:12px 28px;border:1px solid var(--co3-cocoa);border-radius:999px;background:none;color:var(--co3-cocoa);font:inherit;font-size:17px;font-weight:500;cursor:pointer}
+.co3 .co3-vbtn:hover{background:var(--co3-white)}
+.co3 .co3-vbtn:focus-visible,.co3 .co3-vrow:focus-visible{outline:3px solid var(--co3-pink);outline-offset:2px}
+@container (min-width:901px){.co3 .co3-vrow:not(.co3-vopen) .co3-vextra{display:none}}
+@container (max-width:900px){.co3 .co3-vrow{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:24px -20px 0;padding:0 20px 8px;scroll-padding-inline:20px;scrollbar-width:none}
+.co3 .co3-vrow ul{display:contents}
+.co3 .co3-vrow li{flex:0 0 min(300px,82%);scroll-snap-align:start}
+.co3 .co3-vbtn{display:none}}
 /* A receipt on each cancelled system (about); a click opens it whole. */
 .co3 .co3-abmoney li button{display:block;width:100%;aspect-ratio:4/3;margin:0 0 6px;padding:0;border:1px solid var(--co3-line);border-radius:10px;background:var(--co3-white);overflow:hidden;cursor:zoom-in}
 .co3 .co3-abmoney li button img{display:block;width:100%;height:100%;object-fit:contain}
 .co3 .co3-abmoney li button:hover{border-color:var(--co3-cocoa-faint)}
 .co3 .co3-abmoney li:not(:has(button)){justify-content:center}
 .co3 .co3-abmoney li:not(:has(button)) b{margin-top:0}
+/* The same list on the home page, under who built it. */
+.co3 .co3-abhome{padding-block:clamp(48px,7vh,72px) 0}
+.co3 .co3-abhome h3{margin:0;font-size:clamp(22px,2.2vw,30px);font-weight:300;line-height:1.2}
+.co3 .co3-abhome h3 b{font-weight:500}
+.co3 .co3-abhome ul{margin-top:24px}
+.co3 .co3-abhome li{background:var(--co3-paper)}
+.co3 .co3-abhome>p{margin-top:24px}
+@container (max-width:900px){.co3 .co3-abhome{padding-block:40px 0}}
