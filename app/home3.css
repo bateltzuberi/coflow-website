@@ -843,3 +843,9 @@
 .co3 .co3-feat li{flex-basis:84%}}
 .co3 .co3-feat li img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--co3-line)}
 .co3 .co3-inst{display:block;margin-top:4px;padding:0 8px;font-size:15px;color:var(--co3-cocoa-label)}
+/* The way to the plans, under what customers wrote and under the features. */
+.co3 .co3-togo{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:28px}
+.co3 .co3-togo>*{margin:0}
+.co3 .co3-togo .co3-vbtn{height:52px;padding-block:0}
+.co3 .co3-feat .co3-signup{background:var(--co3-white)}
+.co3 .co3-feat .co3-signup:hover{background:var(--co3-paper)}

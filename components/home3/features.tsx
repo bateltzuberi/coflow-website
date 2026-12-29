@@ -84,6 +84,11 @@ export function Features({ t, locale }: { t: Home3Copy; locale: Locale }) {
             </li>
           ))}
         </ul>
+        <div className="co3-togo">
+          <a className="co3-signup" href="#plans">
+            {t.plans.go}
+          </a>
+        </div>
       </div>
     </section>
   );

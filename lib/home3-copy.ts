@@ -143,6 +143,7 @@ export const HOME3 = {
       ]
     },
     "plans": {
+      "go": "למסלולים",
       "h": "המסלולים",
       "sub": "דפי נחיתה, לקוחות, דיוור ומכירות במקום אחד. מתחילים בחינם ומשדרגים כשהעסק גדל.",
       "cycle": "תשלום חודשי או שנתי",
@@ -441,6 +442,7 @@ export const HOME3 = {
       ]
     },
     "plans": {
+      "go": "See the plans",
       "h": "Plans",
       "sub": "Landing pages, clients, email and sales in one place. Start for free and upgrade as your business grows.",
       "cycle": "Monthly or yearly billing",

@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useRef, useState } from "react";
 
 import type { Locale } from "@/lib/locale-path";
+import type { Home3Copy } from "@/lib/home3-copy";
 import { VOICES, VOICE_COLUMNS, getVoicesCopy } from "@/lib/voices-copy";
 import { Rich } from "./rich";
 
@@ -11,7 +12,7 @@ import { Rich } from "./rich";
  *  quotes in English. Three columns, each with its extra ones at the end; a
  *  button opens those. On a phone all of them are one row, strongest first,
  *  swiped sideways, so there is no button. */
-export function Voices({ locale }: { locale: Locale }) {
+export function Voices({ plans, locale }: { plans: Home3Copy["plans"]["go"]; locale: Locale }) {
   const t = getVoicesCopy(locale);
   const [open, setOpen] = useState(false);
   const row = useRef<HTMLDivElement>(null);
@@ -47,18 +48,23 @@ export function Voices({ locale }: { locale: Locale }) {
             </ul>
           ))}
         </div>
-        {!open && (
-          <button
-            type="button"
-            className="co3-vbtn"
-            onClick={() => {
-              setOpen(true);
-              requestAnimationFrame(() => row.current?.querySelector<HTMLElement>(".co3-vextra")?.focus({ preventScroll: true }));
-            }}
-          >
-            {t.more}
-          </button>
-        )}
+        <div className="co3-togo">
+          <a className="co3-signup" href="#plans">
+            {plans}
+          </a>
+          {!open && (
+            <button
+              type="button"
+              className="co3-vbtn"
+              onClick={() => {
+                setOpen(true);
+                requestAnimationFrame(() => row.current?.querySelector<HTMLElement>(".co3-vextra")?.focus({ preventScroll: true }));
+              }}
+            >
+              {t.more}
+            </button>
+          )}
+        </div>
       </div>
     </section>
   );
