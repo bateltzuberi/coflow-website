@@ -29,7 +29,7 @@ export const LEGAL: Record<"terms" | "privacy", Record<"he" | "en", LegalDoc>> =
  "terms": {
   "he": {
    "title": "תנאי שימוש —Coflow",
-   "updated": "תאריך עדכון אחרון: 28/12/2026",
+   "updated": "תאריך עדכון אחרון: 29/12/2026",
    "blocks": [
     {
      "t": "h2",
@@ -193,10 +193,6 @@ export const LEGAL: Record<"terms" | "privacy", Record<"he" | "en", LegalDoc>> =
     },
     {
      "t": "p",
-     "x": "9.3א תקופת ניסיון: כל מסלול מתחיל בתקופת ניסיון בחינם של 14 יום. פרטי כרטיס האשראי נשמרים בהרשמה, והחיוב הראשון מתבצע רק בתום תקופת הניסיון. ביטול לפני תום תקופת הניסיון, דרך החשבון או בפנייה לתמיכה, מסיים את המנוי ללא חיוב. לאחר החיוב הראשון חל האמור בסעיף 9.3."
-    },
-    {
-     "t": "p",
      "x": "9.4 מחיר ההצטרפות: מחיר המנוי הבסיסי שבו הצטרפת יישאר המחיר שלך כל עוד המנוי פעיל ברציפות, גם אם המחיר לנרשמים חדשים יעלה. מחיר זה חל על החבילה הבסיסית בלבד. תוספות (Add-ons), כגון הגדלת מכסת אנשי הקשר ברשימות הדיוור מעבר למכסה הכלולה בחבילה, מתומחרות בנפרד, ומחיריהן ומכסותיהן עשויים להשתנות. ביטול המנוי והצטרפות מחודשת יהיו במחיר התקף במועד ההצטרפות המחודשת."
     },
     {
@@ -346,7 +342,7 @@ export const LEGAL: Record<"terms" | "privacy", Record<"he" | "en", LegalDoc>> =
   },
   "en": {
    "title": "Terms of Use — Coflow",
-   "updated": "Last updated: 28/12/2026",
+   "updated": "Last updated: 29/12/2026",
    "blocks": [
     {
      "t": "h2",
@@ -507,10 +503,6 @@ export const LEGAL: Record<"terms" | "privacy", Record<"he" | "en", LegalDoc>> =
     {
      "t": "p",
      "x": "9.3 Cancellation: you may cancel the subscription at any time via the account or by contacting support. Cancellation takes effect at the end of the paid billing cycle; no pro-rata refund will be given for a period already paid, and access is retained until the end of that cycle."
-    },
-    {
-     "t": "p",
-     "x": "9.3A Free trial: every plan starts with a free trial of 14 days. Your card details are saved at sign-up and the first charge is made only when the trial ends. If you cancel before the trial ends, via the account or by contacting support, the subscription ends and you are not charged. After the first charge, section 9.3 applies."
     },
     {
      "t": "p",
