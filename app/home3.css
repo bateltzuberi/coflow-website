@@ -489,10 +489,10 @@
 @container (max-width:900px){.co3 .co3-abduo{grid-template-columns:minmax(0,1fr);gap:28px}
 .co3 .co3-abpic{width:200px}
 .co3 .co3-founder{padding-block:64px}
-.co3 .co3-abst .co3-abproof{gap:8px;margin:24px 0;overflow-x:auto;scrollbar-width:none}
-.co3 .co3-abproof::-webkit-scrollbar{display:none}
-.co3 .co3-abproof li,.co3 .co3-abproof li:last-child{flex:none;height:112px}
-.co3 .co3-abproof img{width:auto}
+/* phone: two by two, all the same size; the club shows its logo */
+.co3 .co3-abst .co3-abproof{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:24px 0}
+.co3 .co3-abproof li{aspect-ratio:1.76}
+.co3 .co3-abproof li:last-child img{object-position:top}
 .co3 .co3-abmoney{padding-block:64px}
 .co3 .co3-abmoney ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:24px}
 .co3 .co3-abmoney li{padding:16px 8px;font-size:16px}
