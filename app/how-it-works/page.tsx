@@ -4,16 +4,19 @@ import type { CSSProperties } from "react";
 import "../home3.css";
 import { ArrowDown, Orb } from "@/components/home3/icons";
 import { HowPic } from "@/components/home3/how-pics";
+import { ClipPlayer } from "@/components/home3/clip-player";
 import { MotionRoot } from "@/components/home3/motion-root";
+import { Plans } from "@/components/home3/plans";
 import { Rich } from "@/components/home3/rich";
-import { Closing, Footer, ToTop, TopBar } from "@/components/home3/shell";
+import { Footer, ToTop, TopBar } from "@/components/home3/shell";
 import { JsonLd, buildMetadata, webPageJsonLd } from "@/lib/seo";
 import { getLocale } from "@/lib/locale";
 import { getHome3Copy } from "@/lib/home3-copy";
+import { POST_CLIP } from "@/lib/tour";
 
 // How it works (Batel, 2026-12-21): what is in the studio, in four parts, each
 // a few practical cards. On a laptop each part is a panel the next one slides
-// over (motion-root). Ends with the same closing as the home page.
+// over (motion-root). Ends with the plans (Batel, 2026-12-29).
 // Words: lib/home3-copy.ts (howPage). Look: app/home3.css.
 
 const TITLE = { he: "איך קופלו עובד", en: "How Coflow works" } as const;
@@ -33,7 +36,7 @@ export default async function HowItWorksPage() {
       <span id="top" />
       <JsonLd data={webPageJsonLd(TITLE[locale], h.sub, "/how-it-works", locale)} />
       <div className="co3-glow" aria-hidden="true" />
-      <TopBar t={t} locale={locale} onHome={false} current="how" />
+      <TopBar t={t} locale={locale} current="how" />
       <main>
         <section className="co3-wrap co3-hh">
           <Orb className="co3-horb" />
@@ -69,10 +72,11 @@ export default async function HowItWorksPage() {
                     <Rich text={s.intro} locale={locale} />
                   </p>
                 </div>
+                {s.id === "content" && <ClipPlayer clip={POST_CLIP[locale]} label={t.demo.post} words={t.demo} />}
                 <div className="co3-hcards" style={{ "--n": s.cards.length } as CSSProperties}>
                   {s.cards.map((c) => (
                     <article key={c.title} className="co3-hcard">
-                      <HowPic kind={c.pic} p={t.pic} />
+                      <HowPic kind={c.pic} p={t.pic} shots={t.shots} />
                       <div>
                         <h3>
                           <Rich text={c.title} locale={locale} />
@@ -88,7 +92,7 @@ export default async function HowItWorksPage() {
             </section>,
           ])}
         </div>
-        <Closing t={t} locale={locale} />
+        <Plans t={t} locale={locale} glow />
       </main>
       <Footer t={t} locale={locale} path="/how-it-works" />
       <ToTop t={t} />

@@ -2,8 +2,8 @@
 
 > **New home page (Batel approved it on 2026-12-21).** The home page and `/how-it-works` are now
 > built from `app/home3.css` (`co3-` classes, colour tokens on `.co3`), `components/home3/` and
-> `lib/home3-copy.ts`. Its order is in §2. The three start cards go to Studio's `/build`; the plan
-> buttons go to Studio's `/join` with the plan. `app/home.css`, `lib/home-copy.ts` and
+> `lib/home3-copy.ts`. Its order is in §2 (changed 2026-12-29: one free sign-up button, a video tour, no 2027
+> plan and no closing section). Buttons go to Studio's `/join` with the plan. `app/home.css`, `lib/home-copy.ts` and
 > `components/home/` belong to the previous home page (the home page still takes its title and
 > description from `lib/home-copy.ts`).
 > Never add a code field or a waitlist back without Batel asking.
@@ -21,8 +21,9 @@ Product claims: `PRODUCT.md`. How to talk to Batel: `WORKING-WITH-BATEL.md`.
 
 | Page | Job | File |
 |---|---|---|
-| `/` (home) | One story: start building, or pick a plan. Nothing else. | `app/page.tsx`, `app/home3.css`, `components/home3/`, `lib/home3-copy.ts` |
+| `/` (home) | One story: see it, sign up for free, or pick a plan. Nothing else. | `app/page.tsx`, `app/home3.css`, `components/home3/`, `lib/home3-copy.ts` |
 | `/how-it-works` | What is in the studio, in four parts | `app/how-it-works/page.tsx`, same files as home |
+| `/pricing` | The four plans side by side | `app/pricing/page.tsx`, `components/home3/plans-table.tsx`, `lib/plans-table.ts` |
 | `/guides` | What you can build + the guides. All explanatory and SEO content goes here. | `app/[locale]/guides/page.tsx` |
 | `/guides/[slug]`, `/solutions/[slug]` | One article or one solution each | `components/discovery-page.tsx`, `lib/guide-content.ts`, `lib/discovery-content.ts` |
 | `/academy` | Help centre | `app/academy/page.tsx` |
@@ -32,11 +33,12 @@ Product claims: `PRODUCT.md`. How to talk to Batel: `WORKING-WITH-BATEL.md`.
 
 ## 2. Home page contract (do not break)
 
-Order is fixed: **top bar → hero (headline, typed "Built for …" line, orb, three start cards) → three steps → leads and
-clients → the 2027 plan → examples → plans → closing (asks again, the same three cards) → footer.**
+Order is fixed: **top bar → hero (orb, headline, typed "Built for …" line, three picture cards, one free sign-up button) →
+video tour → three steps → leads and clients → examples → plans → footer.**
 
-- **After the plans comes only the closing section, then the footer.** Batel put the closing
-  section after the plans on purpose (2026-12-21). Nothing else goes after the plans.
+- **After the plans comes only the footer** (2026-12-29). No links to Studio's `/build` or `/2027`
+  anywhere on the site.
+- The videos and their chapter times are in `lib/tour.ts`. The files are not in the repo.
 - Do not add blocks, link lists, SEO text, FAQs or "what you can build" to the home page.
   They go on `/guides` (or a new page), and the home page links there from the footer only.
 - Do not add a section by copying a class from another page. The home page is built only from
@@ -51,7 +53,7 @@ Every inner page is in the home page's design (Batel, 2026-12-23). Build it with
 `components/home3/inner-page.tsx`, never with a menu or footer of its own:
 
 ```
-<InnerPage closing>            top bar, glow, footer; `closing` adds the three start cards
+<InnerPage closing>            top bar, glow, footer; `closing` adds the free sign-up button
   <InnerHero h1 sub />         index pages: orb, centred h1 (<b> marks the heavier words), one sentence
   <section co3-wrap co3-ipsec> h2 + co3-ipcards > co3-ipcard
   <article co3-wrap co3-doc>   reading pages: h1, co3-lede, then a co3-prose body
@@ -61,7 +63,7 @@ Every inner page is in the home page's design (Batel, 2026-12-23). Build it with
 Reference implementations: `app/academy/page.tsx` (index), `components/discovery-page.tsx` (article),
 `components/legal-page.tsx` (terms, privacy, accessibility). Styles: end of `app/home3.css`.
 
-- `/how-it-works` and `/about` mount the same `TopBar`, `Closing` and `Footer` directly.
+- `/how-it-works` ends with the plans; `/about` ends with `Closing`. Both use the same `TopBar` and `Footer`.
 - `/for/[source]` (campaign landing pages) still uses the previous home design (`app/home.css`).
 - `closing` is for pages that sell (guides, solutions). Not on legal pages, the help centre or the 404.
 - Article pages are built by `DiscoveryPage`. Do not hand-build an article page.
@@ -122,7 +124,7 @@ Reference implementations: `app/academy/page.tsx` (index), `components/discovery
 1. `npm run build` passes.
 2. Open the page in a browser, on a phone width and a laptop width, in Hebrew and in English.
    Look at the bottom of the page and at the seam between each pair of sections.
-3. On the home page, only the closing section and the footer come after the plans.
+3. On the home page, only the footer comes after the plans.
 4. One `<h1>`. All text in both languages. No new hex values. No new fonts.
 5. `node --experimental-strip-types tests/discovery-smoke.mjs` passes (after a build).
 6. Say what you changed in three lines. Do not merge on your own: Batel or Yuval approves the merge, because a merge
@@ -138,7 +140,7 @@ Hebrew first, RTL). Before any change, read docs/landing-page-design-guide.md in
 follow it exactly.
 
 Hard rules:
-1. On the home page, only the closing section comes after the plans. Never add another block
+1. On the home page, only the footer comes after the plans. Never add another block
    after the plans. Explanatory, SEO and "what you can build" content goes on /guides.
 2. Build new pages from the existing skeleton (cream band + white cards, see
    app/[locale]/guides/page.tsx). Never invent a new style, font, colour or layout.

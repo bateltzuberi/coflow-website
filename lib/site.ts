@@ -20,44 +20,10 @@ export const SITE = {
   twitter: "@coflow",
 } as const;
 
-// Sign-up is the three plans with a free trial (2026-11-25). Every "Join" on the
-// site scrolls to the plan cards; a card's button goes to the Studio's /join.
-// (/join and /waitlist here still resolve because their URLs were shared.)
-export const JOIN_PATH = "/";
-
-// The Studio signup screen, carrying the language she was reading the site in.
-// `code` is only for old links that still carry one; the Studio ignores it
-// while sign-up is open.
 // Every Join button on the site leads to the plan cards on the home page
-// (#price); only a card's own button goes to the Studio.
+// (#price); a card's own button goes to the Studio's sign-up (lib/plans.ts).
 export function planCardHref(locale: "he" | "en"): string {
-  // Every Join goes to the price section first (Batel, 2026-11-25): she picks
-  // the plan there, and its button signs her up.
   return `/${locale}#price`;
-}
-
-// Sign-up is open again with the three plans (Batel, 2026-11-25): every Join
-// goes to the Studio's plans page (/join → /join/plans), where she picks a plan
-// and pays with its free trial period. The Studio is the one plans page.
-export function plansSignupUrl(locale: "he" | "en"): string {
-  return `${SITE.studioAppUrl}/join?lang=${locale}`;
-}
-
-// Join = pay first: the Studio's /join opens Stripe Checkout and the account
-// is opened from the payment (shebossit-cms src/lib/billing/join.ts). An invite
-// code still goes to the sign-up form, since a code may be free.
-export function signupUrlFor(locale: "he" | "en", code: string): string {
-  const url = new URL(`${SITE.studioAppUrl}/${code ? "signup" : "join"}`);
-  url.searchParams.set("lang", locale);
-  if (code) url.searchParams.set("code", code);
-  return url.toString();
-}
-
-// Registration entry carrying the visitor's language across to the app. Every
-// CTA on the site funnels here — the home page (the code field) is the door,
-// and this is where "sign up" goes from the deeper pages.
-export function signupEntryFor(locale: "he" | "en"): string {
-  return `${SITE.studioAppUrl}/signup?lang=${locale}`;
 }
 
 // The waitlist form is a real CRM form in the Studio (studio.coflow.social/f/…),
@@ -73,17 +39,4 @@ export function formEmbedUrl(formId: string, locale: "he" | "en"): string {
   // ?lang tells the form which language to draw its own words in: inside our
   // iframe it can't read the studio's locale cookie.
   return `${SITE.studioAppUrl}/f/${formId}?lang=${locale}`;
-}
-
-// Where the plan card's buttons go once the beta has closed.
-export function waitlistHref(locale: "he" | "en"): string {
-  // The waitlist is over (2026-11-25): what used to lead there leads to the
-  // price section, where she picks a plan.
-  return `/${locale}#price`;
-}
-
-// The Studio's code form: an empty ?code= keeps it there after the close
-// instead of being sent back to the waitlist.
-export function codeSignupUrl(locale: "he" | "en"): string {
-  return `${SITE.studioAppUrl}/signup?lang=${locale}&code=`;
 }

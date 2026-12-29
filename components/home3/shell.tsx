@@ -3,26 +3,17 @@ import Image from "next/image";
 import { SITE } from "@/lib/site";
 import { localizedPath, type Locale } from "@/lib/locale-path";
 import type { Home3Copy } from "@/lib/home3-copy";
+import { freeSignupUrl } from "@/lib/plans";
 import { LocaleSwitcher } from "@/components/locale-switcher";
-import { ArrowUp, PickIcon } from "./icons";
+import { ArrowUp } from "./icons";
 import { Rich } from "./rich";
 
 /** Where "how it works" goes: its own page, in the page's language. */
 export const howHref = (locale: Locale) => localizedPath("/how-it-works", locale);
 
-/**
- * A start card's address: Studio's onboarding that builds the first thing
- * (studio.coflow.social/build), with what she picked. Sign-up without a build
- * stays on /join (Batel, 2026-12-21).
- */
-export function buildHref(locale: Locale, choice: string) {
-  return `${SITE.studioAppUrl}/build?choice=${encodeURIComponent(choice)}&lang=${locale}`;
-}
-
-/** `current` marks "how it works" as the page she is on; other inner pages leave it out. */
-export function TopBar({ t, locale, onHome, current }: { t: Home3Copy; locale: Locale; onHome: boolean; current?: "how" }) {
+/** `current` marks the page she is on, when it is in the menu. */
+export function TopBar({ t, locale, current }: { t: Home3Copy; locale: Locale; current?: "how" | "plans" }) {
   const home = localizedPath("/", locale);
-  const onPage = (hash: string) => (onHome ? hash : `${home}${hash}`);
   return (
     <header className="co3-sbar">
       <div className="co3-sbin">
@@ -33,8 +24,9 @@ export function TopBar({ t, locale, onHome, current }: { t: Home3Copy; locale: L
           <a href={howHref(locale)} aria-current={current === "how" ? "page" : undefined} className="co3-sbhow">
             {t.nav.how}
           </a>
-          <a href={onPage("#plan2027")}>{t.nav.plan2027}</a>
-          <a href={onPage("#plans")}>{t.nav.plans}</a>
+          <a href={localizedPath("/pricing", locale)} aria-current={current === "plans" ? "page" : undefined}>
+            {t.nav.plans}
+          </a>
           <a href={`${SITE.studioAppUrl}/login?lang=${locale}`} className="co3-sblogin">
             <span className="co3-sbwide">{t.nav.login}</span>
             <span className="co3-sbshort">{t.nav.loginShort}</span>
@@ -46,48 +38,30 @@ export function TopBar({ t, locale, onHome, current }: { t: Home3Copy; locale: L
   );
 }
 
-export function Picks({ t, locale }: { t: Home3Copy; locale: Locale }) {
-  return (
-    <div className="co3-picks">
-      {t.picks.map((p) => (
-        <a key={p.choice} className="co3-go" href={buildHref(locale, p.choice)}>
-          <span className="co3-ic" aria-hidden="true">
-            <PickIcon name={p.icon as "gift" | "mail" | "compass"} />
-          </span>
-          <span>
-            <b>{p.title}</b>
-            <small>{p.sub}</small>
-          </span>
-          <span className="co3-ar" aria-hidden="true">
-            {t.arrow}
-          </span>
-        </a>
-      ))}
-    </div>
-  );
-}
-
-export function Trial({ t }: { t: Home3Copy }) {
+/** What signing up asks of her: under the closing section. */
+export function Terms({ t }: { t: Home3Copy }) {
   return (
     <p className="co3-trial">
-      {t.trial.map((x, i) => (
+      {t.terms.map((x, i) => (
         <span key={x}>{i === 0 ? <b>{x}</b> : x}</span>
       ))}
     </p>
   );
 }
 
-/** The closing section: asks again, then the footer. */
+/** The closing section of the inner pages: the free sign-up again, then the footer. */
 export function Closing({ t, locale }: { t: Home3Copy; locale: Locale }) {
   return (
     <section className="co3-close">
       <div className="co3-glow co3-glow-fill" aria-hidden="true" />
       <div className="co3-wrap co3-rv co3-rel">
         <h2 className="co3-h2">
-          <Rich text={t.close.h} locale={locale} />
+          <Rich text={t.how.h} locale={locale} />
         </h2>
-        <Picks t={t} locale={locale} />
-        <Trial t={t} />
+        <a className="co3-signup" href={freeSignupUrl(locale)}>
+          {t.hero.signup}
+        </a>
+        <Terms t={t} />
       </div>
     </section>
   );

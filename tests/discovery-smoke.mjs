@@ -10,7 +10,7 @@ const server = spawn(process.execPath, ["node_modules/next/dist/bin/next", "star
 let output = "";
 server.stdout.on("data", d => { output += d; });
 server.stderr.on("data", d => { output += d; });
-const paths = ["/", "/about", "/solutions", "/guides", ...SOLUTION_SLUGS.map(s => `/solutions/${s}`), ...GUIDE_SLUGS.map(s => `/guides/${s}`), "/terms", "/privacy", "/academy", "/academy/getting-started"];
+const paths = ["/", "/how-it-works", "/pricing", "/about", "/solutions", "/guides", ...SOLUTION_SLUGS.map(s => `/solutions/${s}`), ...GUIDE_SLUGS.map(s => `/guides/${s}`), "/terms", "/privacy", "/academy", "/academy/getting-started"];
 try {
   let ready = false;
   for (let i = 0; i < 80; i++) {
@@ -39,6 +39,8 @@ try {
         }
       }
       assert.ok(!html.includes("Free forever for your first brand"));
+      if (!["/terms", "/privacy"].includes(path) && !path.startsWith("/academy")) assert.doesNotMatch(html, /free trial|14.day|ימי ניסיון|ניסיון בחינם/i, `${url}: there is no trial`);
+      assert.doesNotMatch(html, /studio\.coflow\.social\/(build|2027)/, `${url}: no link to /build or /2027`);
       if (!["/terms", "/privacy"].includes(path)) assert.ok(!html.includes(locale === "he" ? "בפיתוח" : "in development"), `${url}: courses are live`);
     }
   }

@@ -45,7 +45,7 @@ export function getCompareGuide(slug: string, locale: Locale): GuidePage | null 
       {
         title: he ? "למי זה מתאים" : "Who this is for",
         paragraphs: [
-          he ? "יוצרות, מאמנות, יועצות, בעלות קורסים ועסקים של אישה אחת: קורסים, דפי מכירה, מיילים, ניהול לקוחות ותשלומים בסטודיו אחד. מ-36 יורו לחודש, עם 14 ימי ניסיון בחינם ו-0% עמלה על המכירות שלך." : "Creators, coaches, consultants, course owners and other one-person businesses: courses, sales pages, email, CRM and payments in one studio, starting at €36/month with a 14-day free trial and 0% taken from your sales.",
+          he ? "יוצרות, מאמנות, יועצות, בעלות קורסים ועסקים של אישה אחת: קורסים, דפי מכירה, מיילים, ניהול לקוחות ותשלומים בסטודיו אחד. מתחילים בחינם במסלול Starter, והמסלולים בתשלום מ-36 יורו לחודש, עם 0% עמלה על המכירות שלך." : "Creators, coaches, consultants, course owners and other one-person businesses: courses, sales pages, email, CRM and payments in one studio, with a free Starter plan, paid plans from €36/month and 0% taken from your sales.",
         ],
         links: [price, privacy],
       },
@@ -71,7 +71,7 @@ export function getCompareGuide(slug: string, locale: Locale): GuidePage | null 
       },
       {
         q: he ? "כמה עולה קופלו?" : "How much does Coflow cost?",
-        a: he ? "מ-36 יורו לחודש, עם 14 ימי ניסיון בחינם ו-0% עמלה על המכירות שלך." : "From €36 a month, with a 14-day free trial and 0% taken from your sales.",
+        a: he ? "מתחילים בחינם במסלול Starter, והמסלולים בתשלום מ-36 יורו לחודש, עם 0% עמלה על המכירות שלך." : "Starter is free. Paid plans start at €36 a month, with 0% taken from your sales.",
       },
     ],
     academy: "brand",
@@ -100,7 +100,7 @@ export function getCompareGuide(slug: string, locale: Locale): GuidePage | null 
         paragraphs: [
           he ? "ה-AI בונה איתך. כותבים במילים פשוטות קורס, דף או סדרת מיילים, או מחברים את קלוד או את ChatGPT והסוכן בונה בתוך קופלו. מעבר ממערכות אחרות, קורסים, תלמידות, רשימות תפוצה ודפים, נעשה בעזרת AI." : "AI builds with you. Describe a course, page or email sequence in plain words, or connect Claude/ChatGPT and let the agent build inside Coflow. Migration from other systems — courses, students, mailing lists, pages — is handled with AI assistance.",
           he ? "בנויה לאישה אחת. הממשק, המחירים והתמיכה מניחים בעלת עסק שעובדת לבד, ולא צוות עם מחלקת שיווק." : "Built for one person. The interface, pricing and support assume a solo founder, not a team with a marketing department.",
-          he ? "מחיר. קופלו מתחילה ב-36 יורו לחודש (Online Business ב-59, Pro ב-99), עם 14 ימי ניסיון בחינם ו-0% עמלה על המכירות שלך. המסלולים ש-Kajabi פרסמה (נבדקו ב-22.12.2026): Basic ב-179 דולר לחודש, Growth ב-249 ו-Pro ב-499 בחיוב חודשי, או 143, 199 ו-399 דולר לחודש בחיוב שנתי." : "Price. Coflow starts at €36/month (Online Business €59, Pro €99), with a 14-day free trial and 0% taken from your sales. Kajabi's published plans (checked December 22, 2026) are Basic $179/month, Growth $249/month and Pro $499/month billed monthly, or $143, $199 and $399/month billed annually.",
+          he ? "מחיר. בקופלו מתחילים בחינם במסלול Starter, והמסלולים בתשלום הם Freelancer ב-36 יורו לחודש, Online Business ב-59 ו-Pro ב-99, עם 0% עמלה על המכירות שלך. המסלולים ש-Kajabi פרסמה (נבדקו ב-22.12.2026): Basic ב-179 דולר לחודש, Growth ב-249 ו-Pro ב-499 בחיוב חודשי, או 143, 199 ו-399 דולר לחודש בחיוב שנתי." : "Price. Coflow has a free Starter plan. The paid plans are Freelancer at €36/month, Online Business at €59 and Pro at €99, with 0% taken from your sales. Kajabi's published plans (checked December 22, 2026) are Basic $179/month, Growth $249/month and Pro $499/month billed monthly, or $143, $199 and $399/month billed annually.",
           he ? "שפות. ממשק ותמיכה באנגלית ובעברית." : "Languages. Interface and support in English and Hebrew.",
         ],
         links: [price, privacy],
@@ -127,7 +127,7 @@ export function getCompareGuide(slug: string, locale: Locale): GuidePage | null 
       },
       {
         q: he ? "כמה עולה Kajabi לעומת קופלו?" : "How does Kajabi's price compare with Coflow's?",
-        a: he ? "קופלו מתחילה ב-36 יורו לחודש (Online Business ב-59, Pro ב-99), עם 14 ימי ניסיון בחינם ו-0% עמלה על מכירות. Kajabi פרסמה (נבדק ב-22.12.2026) Basic ב-179 דולר, Growth ב-249 ו-Pro ב-499 לחודש בחיוב חודשי, או 143, 199 ו-399 דולר בחיוב שנתי." : "Coflow starts at €36/month (Online Business €59, Pro €99), with a 14-day free trial and 0% taken from your sales. Kajabi's published plans (checked December 22, 2026) are Basic $179, Growth $249 and Pro $499 a month billed monthly, or $143, $199 and $399 a month billed annually.",
+        a: he ? "בקופלו מתחילים בחינם במסלול Starter, והמסלולים בתשלום הם Freelancer ב-36 יורו לחודש, Online Business ב-59 ו-Pro ב-99, עם 0% עמלה על מכירות. Kajabi פרסמה (נבדק ב-22.12.2026) Basic ב-179 דולר, Growth ב-249 ו-Pro ב-499 לחודש בחיוב חודשי, או 143, 199 ו-399 דולר בחיוב שנתי." : "Coflow has a free Starter plan. The paid plans are Freelancer at €36/month, Online Business at €59 and Pro at €99, with 0% taken from your sales. Kajabi's published plans (checked December 22, 2026) are Basic $179, Growth $249 and Pro $499 a month billed monthly, or $143, $199 and $399 a month billed annually.",
       },
       {
         q: he ? "מתי Kajabi מתאימה יותר?" : "When may Kajabi fit better?",
@@ -165,7 +165,7 @@ export function getCompareGuide(slug: string, locale: Locale): GuidePage | null 
           he ? "מיילים מובנים: ניוזלטרים, סדרות אוטומטיות ורשימה שבבעלותך, במקום לשכור חשיפה מפלטפורמה." : "Email built in: newsletters, automated sequences, and a list you own, instead of renting reach from a platform.",
           he ? "ניהול לקוחות: פניות, לקוחות, עסקאות, שאלונים וקביעת פגישות באותו מקום עם המכירות שלך." : "CRM: leads, customers, deals, questionnaires and booking in the same place as your sales.",
           he ? "בנייה עם AI: כותבים במילים פשוטות דף, קורס או משפך, או מחברים את קלוד או את ChatGPT והסוכן בונה בתוך קופלו." : "AI building: describe a page, course or funnel in plain words, or connect Claude/ChatGPT to build inside Coflow.",
-          he ? "מחיר: קופלו מתחילה ב-36 יורו לחודש, עם 14 ימי ניסיון בחינם ו-0% עמלה על המכירות שלך. המסלולים ש-Stan Store פרסמה (נבדקו ב-22.12.2026): Creator ב-29 דולר לחודש, Creator Pro ב-99 ו-Creator Max ב-299 בחיוב חודשי. המסלול הראשון של Stan זול יותר, אבל שליחת מיילים לרשימה וזרימות אוטומטיות נמצאות ב-Creator Pro. לכן משווים את המסלול שבאמת תצטרכי, לא רק את מחיר ההתחלה." : "Price: Coflow is from €36/month, with a 14-day free trial and 0% taken from your sales. Stan Store's published plans (checked December 22, 2026) are Creator $29/month, Creator Pro $99/month and Creator Max $299/month billed monthly. Stan's entry plan is cheaper; email broadcasts and automated flows sit on Creator Pro, so compare the plan you would actually need, not only the starting price.",
+          he ? "מחיר: בקופלו מתחילים בחינם במסלול Starter, והמסלולים בתשלום מ-36 יורו לחודש, עם 0% עמלה על המכירות שלך. המסלולים ש-Stan Store פרסמה (נבדקו ב-22.12.2026): Creator ב-29 דולר לחודש, Creator Pro ב-99 ו-Creator Max ב-299 בחיוב חודשי. המסלול הראשון של Stan זול יותר, אבל שליחת מיילים לרשימה וזרימות אוטומטיות נמצאות ב-Creator Pro. לכן משווים את המסלול שבאמת תצטרכי, לא רק את מחיר ההתחלה." : "Price: Coflow has a free Starter plan and paid plans from €36/month, with 0% taken from your sales. Stan Store's published plans (checked December 22, 2026) are Creator $29/month, Creator Pro $99/month and Creator Max $299/month billed monthly. Stan's entry plan is cheaper; email broadcasts and automated flows sit on Creator Pro, so compare the plan you would actually need, not only the starting price.",
         ],
         links: [price, privacy],
       },
@@ -183,7 +183,7 @@ export function getCompareGuide(slug: string, locale: Locale): GuidePage | null 
       },
       {
         q: he ? "כמה עולה Stan Store לעומת קופלו?" : "How much does Stan Store cost compared with Coflow?",
-        a: he ? "Stan Store פרסמה (נבדק ב-22.12.2026) Creator ב-29 דולר לחודש, Creator Pro ב-99 ו-Creator Max ב-299 בחיוב חודשי. קופלו מתחילה ב-36 יורו לחודש, עם 14 ימי ניסיון בחינם ו-0% עמלה על מכירות." : "Stan Store's published plans (checked December 22, 2026) are Creator $29/month, Creator Pro $99/month and Creator Max $299/month billed monthly. Coflow starts at €36/month, with a 14-day free trial and 0% taken from your sales.",
+        a: he ? "Stan Store פרסמה (נבדק ב-22.12.2026) Creator ב-29 דולר לחודש, Creator Pro ב-99 ו-Creator Max ב-299 בחיוב חודשי. בקופלו מתחילים בחינם במסלול Starter, והמסלולים בתשלום מ-36 יורו לחודש, עם 0% עמלה על מכירות." : "Stan Store's published plans (checked December 22, 2026) are Creator $29/month, Creator Pro $99/month and Creator Max $299/month billed monthly. Coflow has a free Starter plan and paid plans from €36/month, with 0% taken from your sales.",
       },
       {
         q: he ? "באיזה מסלול של Stan Store יש מיילים?" : "Which Stan Store plan has email?",

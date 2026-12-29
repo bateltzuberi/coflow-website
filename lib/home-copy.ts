@@ -324,17 +324,11 @@ const he = {
       },
     },
   },
-  // The Join words now that sign-up is the three plans with a free trial
+  // The Join words: sign-up opens a free Starter account
   // (withWaitlist puts them on every Join).
   beta: {
-    waitlistCta: "להתחלת תקופת ניסיון בחינם ←",
-    waitlistFine: "שלושה מסלולים, ובכל אחד 14 ימי ניסיון בחינם.",
+    waitlistCta: "הרשמה בחינם ←",
     waitlistShort: "להרשמה",
-  },
-  // The three plans' section (from the Studio, components/home/plans-section.tsx).
-  plans: {
-    h2: "עסק שלם, דאשבורד אחד.",
-    sub: "שלושה מסלולים, ובכל אחד 14 ימי ניסיון בחינם. בלי עמלה של קופלו על המכירות.",
   },
   footer: {
     links: [
@@ -644,13 +638,8 @@ const en: HomeCopy = {
     },
   },
   beta: {
-    waitlistCta: "Start your free trial →",
-    waitlistFine: "Three plans, each with a 14-day free trial.",
+    waitlistCta: "Sign up for free →",
     waitlistShort: "Sign up",
-  },
-  plans: {
-    h2: "A whole business, one dashboard.",
-    sub: "Three plans, each with a 14-day free trial. No Coflow fee on your sales.",
   },
   footer: {
     links: [
@@ -666,9 +655,8 @@ const en: HomeCopy = {
   },
 };
 
-/** The page's words for sign-up with the three plans: every Join starts the
- *  free trial, and nothing on the page names a price (the plan
- *  cards do, from the Studio). */
+/** The page's words for sign-up: every Join leads to the plan cards, and nothing
+ *  else on the page names a price (the cards read it from the Studio). */
 export function withWaitlist(t: HomeCopy): HomeCopy {
   return {
     ...t,

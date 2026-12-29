@@ -37,3 +37,6 @@ yarn-error.log*
 
 # Claude Code tooling
 .claude/
+
+# product videos (served from lib/tour.ts VIDEO_BASE)
+/public/video/

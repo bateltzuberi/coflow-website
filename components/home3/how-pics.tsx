@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { CSSProperties, ReactNode } from "react";
 
 import type { Home3Copy } from "@/lib/home3-copy";
@@ -29,7 +30,7 @@ const Node = ({ children, on }: { children: ReactNode; on?: boolean }) => (
 );
 const tag = (bg: string, extra?: CSSProperties): CSSProperties => ({ background: bg, ...extra });
 
-export function HowPic({ kind, p }: { kind: string; p: Home3Copy["pic"] }) {
+export function HowPic({ kind, p, shots }: { kind: string; p: Home3Copy["pic"]; shots: Home3Copy["shots"] }) {
   switch (kind) {
     case "pay":
       return (
@@ -186,33 +187,17 @@ export function HowPic({ kind, p }: { kind: string; p: Home3Copy["pic"] }) {
       );
     case "content":
       return (
-        <Box>
-          {p.days.map((d, i) => (
-            <div key={d} style={{ display: "flex", gap: 8, alignItems: "center" }}>
-              <span style={{ width: 22, fontSize: 12, color: "var(--co3-cocoa-soft)" }}>{d}</span>
-              <i style={{ flex: 1, display: "block", height: 24, borderRadius: 8, background: ["var(--co3-tone-f3d9d3)", SOFT, "var(--co3-butter)"][i] }} />
-            </div>
-          ))}
-        </Box>
+        <div className="co3-pic co3-cal" aria-hidden="true">
+          <Image src={shots.cal} alt="" width={700} height={410} sizes="380px" />
+        </div>
       );
     case "blog":
       return (
-        <Box>
-          <div style={{ display: "flex", gap: 8, justifyContent: "center" }}>
-            {[0, 1, 2].map((k) => (
-              <div key={k} className="co3-card" style={{ width: "28%", height: 104, padding: 10, gap: 6, boxSizing: "border-box", ...(k === 0 ? { borderColor: BLUE } : {}) }}>
-                <Bar w={80} h={8} c={k === 0 ? COCOA : LINE} />
-                <Bar w={60} h={6} />
-                <Bar w={70} h={6} />
-              </div>
-            ))}
-          </div>
-          <div style={{ display: "flex", gap: 5, justifyContent: "center" }}>
-            {[0, 1, 2].map((k) => (
-              <i key={k} style={{ display: "block", width: 6, height: 6, borderRadius: "50%", background: k === 0 ? BLUE : "var(--co3-tone-d8c9b1)" }} />
-            ))}
-          </div>
-        </Box>
+        <div className="co3-pic co3-three" aria-hidden="true">
+          {shots.posts.map((src) => (
+            <Image key={src} src={src} alt="" width={190} height={234} sizes="120px" />
+          ))}
+        </div>
       );
     case "ins":
       return (
