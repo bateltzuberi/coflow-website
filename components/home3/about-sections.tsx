@@ -43,7 +43,7 @@ export function AboutSections({ a, locale }: { a: AboutCopy; locale: Locale }) {
               <ul className="co3-abproof">
                 {PROOF.map((src, n) => (
                   <li key={src}>
-                    <Image src={src} alt={a.proof[n]} width={1200} height={750} sizes="(max-width: 900px) 78vw, 380px" />
+                    <Image src={src} alt={a.proof[n]} width={src.includes("club") ? 461 : 792} height={450} sizes="220px" />
                   </li>
                 ))}
               </ul>
