@@ -20,6 +20,9 @@ export const RECEIPTS: Record<string, readonly [string, number, number]> = {
   Typeform: ["/receipts/typeform.webp", 1360, 760],
 };
 
+// Her own profiles and club, real screenshots (2026-12-29), shown under the first paragraph.
+export const PROOF = ["/proof/instagram.webp", "/proof/tiktok.webp", "/proof/youtube.webp", "/proof/club.webp"] as const;
+
 const ABOUT = {
   he: {
     title: "אודות קופלו",
@@ -34,6 +37,8 @@ const ABOUT = {
       "היום אני מנהלת את כל העסק בקופלו. הקורסים, המועדון, הפודקאסט, תוכנית התוכן, המשימות, ה־CRM, הדיוור. כל הצוות מחובר למערכת אחת. ופתאום הכול מרגיש קל. הצוות שלי התחיל להוציא ניוזלטר לסוכנות ביוזמתו. לכל מפגש מועדון יש מיילים לפני, אוטומטיים, ויותר אנשים מגיעים. פעם תמיד נשארו קצוות פתוחים: הוצאת מוצר, אבל לא כתבת את סדרת המיילים כי כבר היית בדבר הבא. היום קל לסגור את הקצוות האלה.",
       "ואז הגיע ה־AI, וכולם אמרו שהסוכן יחליף הכול. הוא לא החליף. קלוד כתב דפי מכירה מהממים, והלקוחות שלי עדיין שאלו את אותה שאלה: שלחי לי לינק כדי שאקנה. מישהו צריך לשלוח את המייל, לגבות את התשלום, לתת לתלמידה להיכנס, ולזכור מי שילמה.",
     ],
+    // What the screenshots under the first paragraph show (PROOF, same order).
+    proof: ["האינסטגרם של בתאל: 57.9 אלף עוקבים", "הטיקטוק של בתאל: 15 אלף עוקבים", "היוטיוב של בתאל: 1,390 עוקבים", "מועדון הבוסיות: 503 לקוחות"],
     place: {
       h: "קופלו הוא <b>המקום הזה.</b>",
       text: "קלוד ו־ChatGPT מתחברים אליו ובונים בתוכו, איפה שהלקוחות שלך כבר נמצאים.",
@@ -88,6 +93,8 @@ const ABOUT = {
       "Today I run my whole business in Coflow. Courses, club, podcast, content plan, tasks, CRM, email. My whole team is connected to one system. And suddenly everything feels easy. My team started sending a newsletter for the agency on their own initiative. Every club meeting now has automatic emails before it, and more people show up. There used to always be loose ends: you launched a product, but never wrote the email sequence because you were already on to the next thing. Now those loose ends are easy to close.",
       "Then AI arrived, and everyone said the agent would replace everything. It didn't. Claude wrote beautiful sales pages, and my customers still asked the same question: send me a link so I can buy. Someone has to send the email, take the payment, let the student in, and remember who paid.",
     ],
+    // What the screenshots under the first paragraph show (PROOF, same order).
+    proof: ["Batel's Instagram: 57.9K followers", "Batel's TikTok: 15K followers", "Batel's YouTube: 1.39K subscribers", "The Bosses Club: 503 members"],
     place: {
       h: "Coflow is <b>that place.</b>",
       text: "Claude and ChatGPT connect to it and build inside it, where your customers already are.",
