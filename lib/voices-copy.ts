@@ -4,7 +4,7 @@ import type { Locale } from "@/lib/locale-path";
 // Hebrew shows the real screenshots (public/voices): name, picture and phone number
 // blurred, the strongest sentence marked. English shows plain quotes that say they are
 // translated: never chat bubbles, which would pass for a screenshot (owner, 2026-12-29).
-// `by` is the name and work under an English quote, only as Batel gave them (2026-12-29).
+// `by` is the name and work under an English quote, first names only (Batel, 2026-12-29).
 // The words are theirs: never improve them, never add one nobody wrote.
 export const VOICES: { id: string; width: number; height: number; he: string; en: string; by?: string }[] = [
   {
@@ -17,11 +17,13 @@ export const VOICES: { id: string; width: number; height: number; he: string; en
     id: "ten", width: 1289, height: 752,
     he: "זו המערכת הכי מושלמת שיצרו לעצמאיות ויוצרות תוכן, וזה חייב להפוך להיות בינלאומי! אני פחות מ-10 דק בה והתאהבתי. חסר לכן אם אי פעם תורידו אותה. מוכנה להיות שגרירה בכיף.",
     en: "<b>The most perfect system ever made for freelancers and content creators.</b> Less than 10 minutes in and I'm in love.",
+    by: "Yarden, content creator",
   },
   {
     id: "dreamcome", width: 1290, height: 280,
     he: "ואגב זה פשוט מדהים מה שבנית. מטורף, פשוט התגשמות חלום זה שהכל מרוכז במקום אחד.",
     en: "What you built is just amazing. <b>It's a dream come true, having everything in one place.</b>",
+    by: "Doron, yoga teacher",
   },
   {
     id: "focus", width: 1031, height: 795,
@@ -39,47 +41,38 @@ export const VOICES: { id: string; width: number; height: number; he: string; en
     id: "every", width: 1289, height: 288,
     he: "בא לי לצרוח שכל בעלת עסק צריכה את זה דחוף. איפה צועקים?",
     en: "I want to scream that <b>every business owner needs this, urgently.</b> Where do I shout it?",
-    by: "Lior Ben Naftali, social media manager",
+    by: "Lior, social media manager",
   },
   {
     id: "days", width: 1290, height: 980,
     he: "לא תקשיבי את לא נורמלית, מה הקמת. אני כבר יומיים יושבת על זה ורק מגלה עוד ועוד. זה אשכרה מכניס הכל. אני בשוק, תקשיבי. זה מטורף.",
     en: "<b>I've been on it for two days and I keep discovering more and more.</b> I'm in shock.",
+    by: "Tal, social media manager",
   },
   {
     id: "enjoy", width: 1290, height: 532,
     he: "היוש, רק רציתי להחמיא לך על coflow. אני ממש נהנית מזה, את אלופה.",
     en: "Just wanted to compliment you on Coflow. <b>I'm really enjoying it.</b>",
-    by: "Lior, tour guide",
   },
   {
     id: "dreams", width: 862, height: 234,
     he: "יואו אני ביום מחשב מטורלל שעושה לי פרפרים ונדפק. לי. המוח. בכנות אין לי מושג אם המערכת הזו פתוחה כרגע לכל מי שרוצה אבל אני כל כך שונאת מערכות CRM ואישה אחת משוגעת פשוט יוצאת בימים אלו את כל החלומות שלי במערכת אחת. אני מעריצה.",
     en: "I hate CRM systems so much, and one crazy woman is <b>building everything I ever dreamed of in one system.</b>",
-    by: "Lior Ben Naftali, social media manager",
   },
   {
     id: "genius", width: 1290, height: 265,
     he: "מדובר באישה שהיא גאון ונכס לאנושות. אני כבר שם ומחכה למפגש ברביעי!",
     en: "This woman is <b>a genius and a gift to humanity.</b> I'm already in.",
-    by: "Asia, business consultant",
   },
   {
     id: "level", width: 1531, height: 478,
     he: "חופרת קצת במערכת ואני נהנית ברמות. זה מדהים ובא לי בול בזמן.",
     en: "Digging around in the system and <b>enjoying it so much.</b> It's amazing, and it came at exactly the right time.",
-    by: "Lior Ben Naftali, social media manager",
   },
   {
     id: "wow", width: 1103, height: 214,
     he: "תרימי לעצמך דחוף יא משוגעת, זה חולני. זה מטורלל, זה וואו!",
     en: "Give yourself a pat on the back, right now. <b>This is insane. This is wow!</b>",
-    by: "Lior Ben Naftali, social media manager",
-  },
-  {
-    id: "live", width: 1286, height: 213,
-    he: "את המלכה. מחכה לראות את זה בלייב, אין כמו להשאיר כסף בכיס. וואו אין, זה הגן התימני.",
-    en: "Can't wait to see it live. <b>Nothing beats keeping money in your pocket.</b>",
   },
   {
     id: "buy", width: 1289, height: 215,
@@ -89,16 +82,17 @@ export const VOICES: { id: string; width: number; height: number; he: string; en
 ];
 
 // Three columns of about the same height, before and after "more" is pressed.
+// English shows only `show`, with no "more" (owner, 2026-12-29).
 // VOICES itself is in order of strength: the order of the row on a phone.
 export const VOICE_COLUMNS = [
   { show: ["dream", "ten"], more: ["genius", "level"] },
   { show: ["dreamcome", "focus", "every"], more: ["dreams", "wow"] },
-  { show: ["snob", "days"], more: ["enjoy", "live", "buy"] },
+  { show: ["snob", "days"], more: ["enjoy", "buy"] },
 ];
 
 const COPY = {
   he: { h: "מה בעלות עסקים כמוך <b>אומרות על קופלו.</b>", note: "", more: "עוד עדויות" },
-  en: { h: "What business owners like you <b>say about Coflow.</b>", note: "Real messages from customers, translated from Hebrew.", more: "Read more" },
+  en: { h: "What business owners like you <b>say about Coflow.</b>", note: "Real messages from customers, translated from Hebrew.", more: "" },
 } as const;
 
 export const getVoicesCopy = (locale: Locale) => COPY[locale];
