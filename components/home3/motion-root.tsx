@@ -8,8 +8,9 @@ import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 //     with a deck, where they are already in place when the panel arrives;
 //   - "three steps" runs on its own clock while on screen: 1, 2, 3, again;
 //   - the examples strip moves with the scroll;
-//   - on the home page (.co3-deck) and /how-it-works (.co3-stack), on a laptop
-//     with motion on, each section is a sticky panel the next one slides over;
+//   - on the home page (.co3-deck) and /how-it-works (.co3-stack), with motion
+//     on, each section is a sticky panel the next one slides over. On a laptop a
+//     panel fills the screen; on a phone (.co3-pinm) it keeps its own height;
 //   - the back-to-top arrow shows past the hero (on a phone, only while
 //     scrolling up) and in-page links scroll smoothly.
 // Reduced motion: none of it; the CSS shows every section plainly.
@@ -42,6 +43,8 @@ export function MotionRoot({ className, style, lang, dir, children }: { classNam
     let tick = 0;
     let step = 0;
     let lastY = 0;
+    let vh0 = 0;
+    let vw0 = 0;
     const how = q(".co3-how");
     const stage = q(".co3-stage");
     const list = q(".co3-ct .co3-list");
@@ -101,6 +104,12 @@ export function MotionRoot({ className, style, lang, dir, children }: { classNam
           const nx = deck[i + 1];
           const p = nx ? clamp(1 - nx.getBoundingClientRect().top / (vh * 0.5)) : 0;
           sec.style.setProperty("--cv", p.toFixed(4));
+          // a video under the next panel stops playing (clip-player)
+          const covered = p === 1 ? "1" : "0";
+          if (sec.dataset.covered !== covered) {
+            sec.dataset.covered = covered;
+            sec.dispatchEvent(new Event("co3-cover"));
+          }
         });
       }
       if (gal) {
@@ -119,14 +128,23 @@ export function MotionRoot({ className, style, lang, dir, children }: { classNam
         root.classList.add("co3-still");
         reveal.concat(list ? [list] : []).forEach((el) => el.classList.add("co3-in"));
       }
-      const vh = window.innerHeight;
+      // On a phone the address bar comes and goes while scrolling and changes the
+      // height; the panels keep the first one, or they would jump mid-scroll.
+      const phone = root.clientWidth <= 900;
+      if (!phone || root.clientWidth !== vw0) vh0 = window.innerHeight;
+      vw0 = root.clientWidth;
+      const vh = vh0;
       root.style.setProperty("--vh", `${Math.round(vh)}px`);
-      const pin = on && root.clientWidth > 900 && vh > 480;
+      const pin = on && vh > 480;
       root.classList.toggle("co3-pin", pin);
+      root.classList.toggle("co3-pinm", pin && phone);
       // a panel sticks once its bottom reaches the middle of the screen, so all of it has been seen by then
       deck.forEach((sec) => {
         sec.style.top = pin ? `${Math.round(vh * 0.5 - sec.offsetHeight)}px` : "";
-        if (!pin) sec.style.removeProperty("--cv");
+        if (!pin) {
+          sec.style.removeProperty("--cv");
+          delete sec.dataset.covered;
+        }
       });
       if (!on) {
         reveal.concat(list ? [list] : []).forEach((el) => el.classList.remove("co3-in"));
