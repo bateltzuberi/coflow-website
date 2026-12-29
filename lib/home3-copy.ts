@@ -33,14 +33,14 @@ export const HOME3 = {
       // The words inside the three small pictures.
       "pics": {
         "mailNo": "מייל 1 מתוך 3",
-        "mail": "המדריך שלך כאן",
-        "course": "הקורס שלי",
-        "lessons": ["שיעור 1", "שיעור 2", "שיעור 3"]
+        "mail": "המדריך שלך כאן"
       }
     },
     // Real screens and posts, per language.
     "shots": {
       "cal": "/home/hero/st-cal.jpg",
+      "board": "/home/hero/st-cal.jpg",
+      "courses": "/home/hero/courses.jpg",
       "posts": ["/home/hero/p1.jpg", "/home/hero/p2.jpg", "/home/hero/p3.jpg"]
     },
     "demo": {
@@ -362,13 +362,13 @@ export const HOME3 = {
       ],
       "pics": {
         "mailNo": "Email 1 of 3",
-        "mail": "Your guide is here",
-        "course": "My course",
-        "lessons": ["Lesson 1", "Lesson 2", "Lesson 3"]
+        "mail": "Your guide is here"
       }
     },
     "shots": {
       "cal": "/home/hero/en/cal.jpg",
+      "board": "/home/hero/en/board.jpg",
+      "courses": "/home/hero/en/courses.jpg",
       "posts": ["/home/hero/en/p1.jpg", "/home/hero/en/p2.jpg", "/home/hero/en/p3.jpg"]
     },
     "demo": {
