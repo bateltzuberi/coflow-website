@@ -12,8 +12,8 @@
 export type Cell = boolean | number | string;
 export type TableGroup = { key: keyof (typeof TABLE_COPY)["he"]["groups"]; rows: { key: keyof (typeof TABLE_COPY)["he"]["rows"]; cells: Cell[]; lead?: boolean }[] };
 
-/** Emails: every paid plan has the first 2,500; each step more costs the same on all of them. */
-export const EMAILS = { included: 2500, step: 2500, stepEur: 7, max: 20000 } as const;
+/** Emails: every paid plan has the first 6,000; each step more costs the same on all of them. */
+export const EMAILS = { included: 6000, step: 2500, stepEur: 7, max: 21000 } as const;
 /** A year is paid as this many months. */
 export const YEAR_MONTHS = 10;
 
@@ -22,7 +22,7 @@ export const PLANS_TABLE: TableGroup[] = [
   {
     key: "email",
     rows: [
-      { key: "emails", cells: [100, 2500, 2500, 2500], lead: true },
+      { key: "emails", cells: [100, EMAILS.included, EMAILS.included, EMAILS.included], lead: true },
       { key: "automations", cells: [false, false, "unlimited", "unlimited"], lead: true },
       { key: "lists", cells: ["unlimited", "unlimited", "unlimited", "unlimited"] },
       { key: "newsletters", cells: [true, true, true, true] },
@@ -122,7 +122,7 @@ export const TABLE_COPY = {
     choose: "לבחור",
     emailsQ: "כמה מיילים תשלחו בחודש?",
     emails: "מיילים",
-    over: "מעל 20,000",
+    over: "מעל 21,000",
     quote: "הצעה אישית",
     pick: "בחירת מסלול",
     explain: "הסבר",
@@ -209,7 +209,7 @@ export const TABLE_COPY = {
     choose: "Choose",
     emailsQ: "How many emails will you send a month?",
     emails: "emails",
-    over: "Over 20,000",
+    over: "Over 21,000",
     quote: "Personal quote",
     pick: "Choose a plan",
     explain: "More about this",
