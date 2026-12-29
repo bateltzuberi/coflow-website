@@ -566,8 +566,9 @@
 
 /* hero */
 .co3 .co3-hero.co3-hc{display:flex;flex-direction:column;align-items:center;text-align:center;gap:0;max-width:1160px;padding-block:clamp(40px,7vh,88px)}
-.co3 .co3-hc .co3-horb{margin:0 0 clamp(18px,3vh,32px);animation:co3-cf-float 3.2s ease-in-out infinite}
-.co3 .co3-hc .co3-horb .co3-cforb{transform:scale(1.15)}
+.co3 .co3-hc .co3-horb{margin:0 0 clamp(30px,calc(3vh + 12px),44px);animation:co3-cf-float 3.2s ease-in-out infinite}
+/* same size as on how-it-works (.co3-hh) */
+.co3 .co3-hc .co3-horb .co3-cforb{transform:scale(1.7)}
 .co3 .co3-hero.co3-hc h1{max-width:1060px;font-size:clamp(40px,min(4.2vw,7.1vh),72px);line-height:1.08}
 .co3 .co3-hc .hm-typed{margin:clamp(10px,1.6vh,18px) 0 0;font-weight:300;font-size:clamp(19px,2.9vh,26px);line-height:1.35;min-height:1.35em;color:var(--co3-cocoa-soft);white-space:nowrap}
 .co3 .co3-hc .hm-typed .hm-tw{font-weight:500;color:var(--co3-cocoa)}
@@ -598,7 +599,8 @@
 .co3:lang(en) .co3-feats>li:nth-child(2) .co3-v-shot img{object-position:left top}
 .co3 .co3-feats>li:hover :is(.co3-v-mail,.co3-v-shot){transform:translateY(-6px)}
 @container (max-width:900px){.co3 .co3-hero.co3-hc{padding-block:28px 32px}
-.co3 .co3-hc .co3-horb{margin-bottom:18px}
+.co3 .co3-hc .co3-horb{margin-bottom:22px}
+.co3 .co3-hc .co3-horb .co3-cforb{transform:scale(1.3)}
 .co3 .co3-hero.co3-hc h1{font-size:35px}
 .co3 .co3-feats{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:22px}
 .co3 .co3-feats>li{flex-direction:row;align-items:center;gap:4px;padding:7px;border-radius:18px}

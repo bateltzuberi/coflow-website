@@ -27,7 +27,7 @@ const ABOUT = {
     eye: "אודות",
     h1: "בניתי את המערכת שהייתי צריכה. <b>ואז לימדתי אותה לבנות בשבילך.</b>",
     story: [
-      "<b>אני בתאל.</b> בניתי קהל של 58,000 איש, מועדון, קורסים דיגיטליים עם כ־5,000 תלמידות, שיחות ייעוץ, וסוכנות שאני מנהלת היום, עם מאות לקוחות לאורך השנים.",
+      "<b>אני בתאל.</b> בניתי קהילה של \u200e70+\u200e אלף עוקבים ברשתות החברתיות, מועדון, קורסים דיגיטליים עם כ־5,000 תלמידות, שיחות ייעוץ, וסוכנות שאני מנהלת היום, עם מאות לקוחות לאורך השנים.",
       "ובכל יום, העסק שלי עצמו היה מפוזר. קורסים במערכת אחת, מייל באחרת, לקוחות בגיליון, תשלומים במקום אחר. אף פעם לא ידעתי בדיוק מה כל המספרים של העסק שלי. המערכות לא התחברו אחת לשנייה, אז שילמתי על עוד מערכת, זאפייר, רק כדי שתחבר בין כולן. קלנדלי לשיחות הייעוץ. מעקב ריטיינרים וחתימה דיגיטלית לסוכנות. זה פשוט הצטבר והצטבר והצטבר.",
       "הרגע שבו זה התהפך לא היה דרמטי. פשוט הרמתי את הראש וקלטתי: <b>אני כבר שמונה שנים בעסק, ועדיין בונה תשתית.</b> כל מהלך חדש, עוד מערכת. ועם צוות, כל מערכת חדשה היא עוד הכשרה, עוד הרגל חדש, עד שזה נהיה חלק מהשגרה. זה היה מתסכל.",
       "לא הבנתי למה אף אחד לא בנה מקום אחד שיש בו הכול. האמת שאני כן מבינה: המערכות האלה לא נבנו על ידי אנשים שבאמת מריצים את מה שפרסונל ברנד צריך. רציתי לשים לזה סוף, <b>אז בניתי את קופלו.</b>",
@@ -81,7 +81,7 @@ const ABOUT = {
     eye: "About",
     h1: "I built the system I needed. <b>Then I taught it to build for you.</b>",
     story: [
-      "<b>I'm Batel.</b> I built an audience of 58,000 people, a membership club, digital courses with around 5,000 students, consulting calls, and an agency I run today, with hundreds of clients over the years.",
+      "<b>I'm Batel.</b> I built a community of 70,000+ followers on social media, a membership club, digital courses with around 5,000 students, consulting calls, and an agency I run today, with hundreds of clients over the years.",
       "And every day, my own business was scattered. Courses in one system, email in another, clients in a spreadsheet, payments somewhere else. I never knew exactly what my business numbers were. The systems didn't talk to each other, so I paid for another system, Zapier, just to connect them all. Calendly for consulting calls. Retainer tracking and digital signing for the agency. It just kept piling up.",
       "The turning point wasn't dramatic. I just looked up and realized: <b>eight years in business, and I'm still building infrastructure.</b> Every new move, another system. And with a team, every new system means more training, another new habit, until it becomes routine. It was exhausting.",
       "I couldn't understand why nobody had built one place with everything in it. Actually, I do understand: those systems weren't built by people who actually run what a personal brand needs. I wanted to put an end to it, <b>so I built Coflow.</b>",
