@@ -42,9 +42,3 @@ export const TOUR: Record<Locale, Clip & { chapters: { name: string; at: number 
     ],
   },
 };
-
-/** Building a post, on "How it works". It is the first chapter of the tour. */
-export const POST_CLIP: Record<Locale, Clip> = {
-  he: { src: TOUR.he.src, poster: TOUR.he.poster, end: TOUR.he.chapters[1].at },
-  en: { src: TOUR.en.src, poster: TOUR.en.poster, end: TOUR.en.chapters[1].at },
-};

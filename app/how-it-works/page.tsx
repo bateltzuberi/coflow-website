@@ -4,7 +4,7 @@ import type { CSSProperties } from "react";
 import "../home3.css";
 import { ArrowDown, Orb } from "@/components/home3/icons";
 import { HowPic } from "@/components/home3/how-pics";
-import { ClipPlayer } from "@/components/home3/clip-player";
+import { Demo } from "@/components/home3/home-sections";
 import { MotionRoot } from "@/components/home3/motion-root";
 import { Plans } from "@/components/home3/plans";
 import { Rich } from "@/components/home3/rich";
@@ -12,11 +12,11 @@ import { Footer, ToTop, TopBar } from "@/components/home3/shell";
 import { JsonLd, buildMetadata, webPageJsonLd } from "@/lib/seo";
 import { getLocale } from "@/lib/locale";
 import { getHome3Copy } from "@/lib/home3-copy";
-import { POST_CLIP } from "@/lib/tour";
 
 // How it works (Batel, 2026-12-21): what is in the studio, in four parts, each
 // a few practical cards. On a laptop each part is a panel the next one slides
-// over (motion-root). Ends with the plans (Batel, 2026-12-29).
+// over (motion-root). The tour video opens it
+// and the plans end it (Batel, 2026-12-29).
 // Words: lib/home3-copy.ts (howPage). Look: app/home3.css.
 
 const TITLE = { he: "איך קופלו עובד", en: "How Coflow works" } as const;
@@ -60,6 +60,7 @@ export default async function HowItWorksPage() {
             ))}
           </nav>
         </section>
+        <Demo t={t} locale={locale} />
         <div className="co3-stack">
           {h.sections.map((s, n) => [
             <span key={`a${s.id}`} className="co3-anc" id={`a-${s.id}`} />,
@@ -72,7 +73,6 @@ export default async function HowItWorksPage() {
                     <Rich text={s.intro} locale={locale} />
                   </p>
                 </div>
-                {s.id === "content" && <ClipPlayer clip={POST_CLIP[locale]} label={t.demo.post} words={t.demo} />}
                 <div className="co3-hcards" style={{ "--n": s.cards.length } as CSSProperties}>
                   {s.cards.map((c) => (
                     <article key={c.title} className="co3-hcard">

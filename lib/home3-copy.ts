@@ -49,7 +49,6 @@ export const HOME3 = {
     "demo": {
       "h": "ככה זה נראה <b>בפנים</b>",
       "video": "סיור בקופלו",
-      "post": "קופלו בונה פוסט בסטודיו תוכן: גוררים רפרנס ליום בלוח, בוחרים נושא, והפוסט נבנה",
       "play": "הפעלת הסרטון",
       "stop": "עצירת הסרטון"
     },
@@ -99,41 +98,9 @@ export const HOME3 = {
       "bubbleAsk": "אין דף נחיתה לקורס, ואין פוסטים לשבוע הבא. לבנות לך?",
       "bubbleDone": "בניתי. תעברי ותאשרי"
     },
-    "leads": {
-      "eye": "לידים ולקוחות",
-      "h": "כל מי שנרשם נכנס ללידים שלך. <b>וקופלו ממשיך איתו.</b>",
-      "sub": "עוקב, מזכיר לך מי מחכה, ושולח את ההמשך בעצמו.",
-      "head": "אנשי קשר",
-      "rows": [
-        {
-          "initial": "נ",
-          "name": "נועה כהן",
-          "did": "נרשמה מהמתנה",
-          "status": "קיבלה מייל 2",
-          "waiting": false
-        },
-        {
-          "initial": "ש",
-          "name": "שירה אדלר",
-          "did": "קבעה שיחה",
-          "status": "תזכורת נשלחה",
-          "waiting": false
-        },
-        {
-          "initial": "ד",
-          "name": "דנה לוי",
-          "did": "ענתה על השאלון",
-          "status": "מחכה לתשובה",
-          "waiting": true
-        },
-        {
-          "initial": "מ",
-          "name": "מיכל אברהם",
-          "did": "קנתה את הקורס",
-          "status": "מייל תודה נשלח",
-          "waiting": false
-        }
-      ]
+    "features": {
+      "next": "לפיצ'רים הבאים",
+      "prev": "לפיצ'רים הקודמים"
     },
     "examples": {
       "eye": "דוגמאות",
@@ -380,7 +347,6 @@ export const HOME3 = {
     "demo": {
       "h": "See Coflow <b>in action</b>",
       "video": "A tour of Coflow",
-      "post": "Coflow builds a post in the content studio: a reference is dragged onto a day, a topic is picked, and the post is built",
       "play": "Play the video",
       "stop": "Pause the video"
     },
@@ -429,41 +395,9 @@ export const HOME3 = {
       "bubbleAsk": "No course page, and no posts for next week. Build them?",
       "bubbleDone": "Built. Take a look and approve"
     },
-    "leads": {
-      "eye": "Leads and clients",
-      "h": "Every sign-up becomes a lead. <b>And Coflow follows up.</b>",
-      "sub": "It tracks every lead, reminds you who’s waiting, and sends the next email for you.",
-      "head": "Contacts",
-      "rows": [
-        {
-          "initial": "N",
-          "name": "Noa Cohen",
-          "did": "Got the free gift",
-          "status": "Got email 2",
-          "waiting": false
-        },
-        {
-          "initial": "S",
-          "name": "Shira Adler",
-          "did": "Booked a call",
-          "status": "Reminder sent",
-          "waiting": false
-        },
-        {
-          "initial": "D",
-          "name": "Dana Levi",
-          "did": "Took the quiz",
-          "status": "Waiting for a reply",
-          "waiting": true
-        },
-        {
-          "initial": "M",
-          "name": "Michal Avraham",
-          "did": "Bought the course",
-          "status": "Thank-you sent",
-          "waiting": false
-        }
-      ]
+    "features": {
+      "next": "Next features",
+      "prev": "Previous features"
     },
     "examples": {
       "eye": "Examples",

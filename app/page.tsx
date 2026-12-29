@@ -3,7 +3,8 @@ import type { Metadata } from "next";
 import "./home3.css";
 import { Founder } from "@/components/home3/about-sections";
 import { Examples } from "@/components/home3/examples";
-import { Demo, Hero, HowSteps, Leads } from "@/components/home3/home-sections";
+import { Features } from "@/components/home3/features";
+import { Demo, Hero, HowSteps } from "@/components/home3/home-sections";
 import { MotionRoot } from "@/components/home3/motion-root";
 import { Plans } from "@/components/home3/plans";
 import { Footer, ToTop, TopBar } from "@/components/home3/shell";
@@ -16,7 +17,7 @@ import { getHome3Copy } from "@/lib/home3-copy";
 
 // The home page, as Batel approved it on 2026-12-29: one thing to do here, sign
 // up for free. Order (hers, 2026-12-29): hero, the tour, what
-// customers wrote, three steps, examples, leads and clients, who built it, the
+// customers wrote, three steps, examples, every feature, who built it, the
 // plans. On a laptop each section is a panel the next one slides over
 // (co3-deck, motion-root). Every button goes to Studio's /join.
 // Words: lib/home3-copy.ts. Look: app/home3.css. Video: lib/tour.ts.
@@ -54,7 +55,7 @@ export default async function Home() {
         <Voices locale={locale} />
         <HowSteps t={t} locale={locale} />
         <Examples t={t} locale={locale} />
-        <Leads t={t} locale={locale} />
+        <Features t={t} locale={locale} />
         <Founder a={getAboutCopy(locale)} locale={locale} />
         <Plans t={t} locale={locale} />
       </main>

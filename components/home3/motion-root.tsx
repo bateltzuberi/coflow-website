@@ -52,13 +52,13 @@ export function MotionRoot({ className, style, lang, dir, children }: { classNam
     const reveal = qa(".co3-rv,.co3-rvs");
     const deck = qa(".co3-deck > section, .co3-stack > .co3-hs");
     const top = q(".co3-totop");
-    const hero = q(".co3-hero") || q(".co3-hh");
     const view = () => ({ top: 0, bottom: window.innerHeight, h: window.innerHeight });
 
     const topState = () => {
       if (!top) return;
       const y = window.scrollY;
-      const past = y > (hero ? hero.offsetTop + hero.offsetHeight : 600) - 40;
+      // one screen down. Not the bottom of the hero: it is sticky, so that moves along with the scroll.
+      const past = y > window.innerHeight * 0.8;
       // On a narrow screen it shows only while scrolling back up, so it never sits on what she is reading.
       const narrow = root.clientWidth < 700;
       const upward = y < lastY - 2;

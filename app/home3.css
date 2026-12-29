@@ -825,3 +825,19 @@
 .co3 .co3-abhome li{background:var(--co3-paper)}
 .co3 .co3-abhome>p{margin-top:24px}
 @container (max-width:900px){.co3 .co3-abhome{padding-block:40px 0}}
+/* Every feature, a row with two arrows (home). */
+.co3 .co3-feath{display:flex;align-items:end;justify-content:space-between;gap:24px}
+.co3 .co3-feath .co3-h2{margin:0;max-width:640px}
+.co3 .co3-feata{display:flex;gap:8px;flex:none}
+.co3 .co3-feata button{width:48px;height:48px;border:1px solid var(--co3-cocoa);border-radius:50%;background:none;color:var(--co3-cocoa);display:grid;place-items:center;cursor:pointer;transition:background .2s}
+.co3 .co3-feata button:hover{background:var(--co3-white)}
+.co3 .co3-feata button:focus-visible,.co3 .co3-feat ul:focus-visible{outline:3px solid var(--co3-pink);outline-offset:2px}
+.co3[dir=ltr] .co3-feata button:last-child svg,.co3[dir=rtl] .co3-feata button:first-child svg{transform:rotate(-90deg)}
+.co3[dir=ltr] .co3-feata button:first-child svg,.co3[dir=rtl] .co3-feata button:last-child svg{transform:rotate(90deg)}
+.co3 .co3-feat ul{list-style:none;margin:32px 0 0;padding:0;display:flex;column-gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.co3 .co3-feat li{box-sizing:border-box;flex:0 0 calc((100% - 40px)/3);scroll-snap-align:start}
+@container (max-width:900px){.co3 .co3-feat li{flex-basis:calc((100% - 20px)/2)}}
+@container (max-width:620px){.co3 .co3-feath{align-items:center;gap:12px}
+.co3 .co3-feata button{width:44px;height:44px}
+.co3 .co3-feat ul{margin:24px -20px 0;padding:0 20px;scroll-padding-inline:20px;column-gap:12px}
+.co3 .co3-feat li{flex-basis:84%}}
