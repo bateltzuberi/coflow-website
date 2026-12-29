@@ -4,8 +4,6 @@ import "./home3.css";
 import { Founder } from "@/components/home3/about-sections";
 import { Examples } from "@/components/home3/examples";
 import { Features } from "@/components/home3/features";
-import { Tools } from "@/components/home3/tools";
-import { TOOLS } from "@/lib/tools-copy";
 import { Demo, Hero, HowSteps } from "@/components/home3/home-sections";
 import { MotionRoot } from "@/components/home3/motion-root";
 import { Plans } from "@/components/home3/plans";
@@ -57,7 +55,7 @@ export default async function Home() {
         <Voices locale={locale} />
         <HowSteps t={t} locale={locale} />
         <Examples t={t} locale={locale} />
-        {TOOLS[locale].length ? <Tools t={t} locale={locale} /> : <Features t={t} locale={locale} />}
+        <Features t={t} locale={locale} />
         <Founder a={getAboutCopy(locale)} locale={locale} />
         <Plans t={t} locale={locale} />
       </main>

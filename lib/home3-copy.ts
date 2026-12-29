@@ -101,8 +101,7 @@ export const HOME3 = {
     "features": {
       "next": "לפיצ'רים הבאים",
       "prev": "לפיצ'רים הקודמים",
-      "instead": "במקום",
-      "inside": "בקופלו"
+      "instead": "במקום"
     },
     "examples": {
       "eye": "דוגמאות",
@@ -400,8 +399,7 @@ export const HOME3 = {
     "features": {
       "next": "Next features",
       "prev": "Previous features",
-      "instead": "Instead of",
-      "inside": "in Coflow"
+      "instead": "Instead of"
     },
     "examples": {
       "eye": "Examples",
