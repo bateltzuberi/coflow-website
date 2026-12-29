@@ -1,0 +1,74 @@
+import type { Locale } from "@/lib/locale-path";
+
+// What customers wrote to Batel about Coflow (she sent the screenshots, 2026-12-29).
+// Hebrew shows the real screenshots (public/voices): name, picture and phone number
+// blurred, the strongest sentence marked. English shows plain quotes that say they are
+// translated: never chat bubbles, which would pass for a screenshot (owner, 2026-12-29).
+// The words are theirs: never improve them, never add one nobody wrote.
+export const VOICES: { id: string; width: number; height: number; he: string; en: string }[] = [
+  {
+    id: "dream", width: 1069, height: 645,
+    he: "היה מהמם ואני ממש מתרגשת להתחיל לבנות הכל בקופלו. אני לא חושבת שאת בעצמך מבינה מה עשית כאן. הפלטפורמה הזו זה החלום הרטוב שלי. מעבר לזה שנמאס לי לשלם על 700 כלים ואתרים שגם ככה לא מתממשקים אחד עם השני, יותר מזה זה הסדר שהכל במקום אחד זה ליטרלי החלום שלי.",
+    en: "I'm sick of paying for 700 tools and sites that don't even talk to each other. <b>Having everything in one place is literally my dream.</b>",
+  },
+  {
+    id: "ten", width: 1289, height: 752,
+    he: "זו המערכת הכי מושלמת שיצרו לעצמאיות ויוצרות תוכן, וזה חייב להפוך להיות בינלאומי! אני פחות מ-10 דק בה והתאהבתי. חסר לכן אם אי פעם תורידו אותה. מוכנה להיות שגרירה בכיף.",
+    en: "<b>The most perfect system ever made for freelancers and content creators.</b> Less than 10 minutes in and I'm in love.",
+  },
+  {
+    id: "dreamcome", width: 1290, height: 280,
+    he: "ואגב זה פשוט מדהים מה שבנית. מטורף, פשוט התגשמות חלום זה שהכל מרוכז במקום אחד.",
+    en: "What you built is just amazing. <b>It's a dream come true, having everything in one place.</b>",
+  },
+  {
+    id: "focus", width: 1031, height: 795,
+    he: "אבל תדעי שזה ממש עושה לי סדר ומפקס אותי. אני אשת מקצוע מטורפת, אבל עסק וכל המשמעויות שלו הן מאמץ בשבילי. ובמוח סופר יצירתי, של מלא יצירה ורעיונות. הפלטפורמה הזאת שאליה הכל מתרכז, ויש עוד החזקה לכל הפלטפורמות השונות. ומרכז רעיונות וכיוון שמכוון להצעות. ממש עוזר לי.",
+    en: "<b>It really keeps me organized and focused.</b> I'm brilliant at what I do, but running a business and everything that comes with it is hard work for me.",
+  },
+  {
+    id: "snob", width: 1289, height: 336,
+    he: "אמרתי את זה כבר ואני גם אומרת את זה עכשיו: בתור סנובית מערכות טכנולוגית ששום דבר לא מספיק בשבילה ושום מערכת לא טובה דיה, סופסוף בנית את מערכת חלומותי. מי שעוד לא הצטרפה פראיירית.",
+    en: "I'm a tech snob, and no system is ever good enough for me. <b>You finally built the system of my dreams.</b>",
+  },
+  {
+    id: "every", width: 1289, height: 288,
+    he: "בא לי לצרוח שכל בעלת עסק צריכה את זה דחוף. איפה צועקים?",
+    en: "I want to scream that <b>every business owner needs this, urgently.</b> Where do I shout it?",
+  },
+  {
+    id: "days", width: 1290, height: 980,
+    he: "לא תקשיבי את לא נורמלית, מה הקמת. אני כבר יומיים יושבת על זה ורק מגלה עוד ועוד. זה אשכרה מכניס הכל. אני בשוק, תקשיבי. זה מטורף.",
+    en: "<b>I've been on it for two days and I keep discovering more and more.</b> I'm in shock.",
+  },
+  {
+    id: "enjoy", width: 1290, height: 532,
+    he: "היוש, רק רציתי להחמיא לך על coflow. אני ממש נהנית מזה, את אלופה.",
+    en: "Just wanted to compliment you on Coflow. <b>I'm really enjoying it.</b>",
+  },
+  {
+    id: "dreams", width: 862, height: 234,
+    he: "יואו אני ביום מחשב מטורלל שעושה לי פרפרים ונדפק. לי. המוח. בכנות אין לי מושג אם המערכת הזו פתוחה כרגע לכל מי שרוצה אבל אני כל כך שונאת מערכות CRM ואישה אחת משוגעת פשוט יוצאת בימים אלו את כל החלומות שלי במערכת אחת. אני מעריצה.",
+    en: "I hate CRM systems so much, and one crazy woman is <b>building everything I ever dreamed of in one system.</b>",
+  },
+  {
+    id: "genius", width: 1290, height: 265,
+    he: "מדובר באישה שהיא גאון ונכס לאנושות. אני כבר שם ומחכה למפגש ברביעי!",
+    en: "This woman is <b>a genius and a gift to humanity.</b> I'm already in.",
+  },
+];
+
+// Three columns of about the same height, before and after "more" is pressed.
+// VOICES itself is in order of strength: the order of the row on a phone.
+export const VOICE_COLUMNS = [
+  { show: ["dream", "ten"], more: ["genius"] },
+  { show: ["dreamcome", "focus", "every"], more: ["dreams"] },
+  { show: ["snob", "days"], more: ["enjoy"] },
+];
+
+const COPY = {
+  he: { h: "מה בעלות עסקים כמוך <b>אומרות על קופלו.</b>", note: "", more: "עוד עדויות" },
+  en: { h: "What business owners like you <b>say about Coflow.</b>", note: "Real messages from customers, translated from Hebrew.", more: "Read more" },
+} as const;
+
+export const getVoicesCopy = (locale: Locale) => COPY[locale];

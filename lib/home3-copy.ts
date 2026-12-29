@@ -16,6 +16,9 @@ export const HOME3 = {
     "nav": {
       "how": "איך זה עובד",
       "plans": "מסלולים",
+      "about": "אודות",
+      "menu": "פתיחת התפריט",
+      "close": "סגירת התפריט",
       "login": "כבר יש לי חשבון",
       "loginShort": "כניסה"
     },
@@ -33,20 +36,19 @@ export const HOME3 = {
       // The words inside the three small pictures.
       "pics": {
         "mailNo": "מייל 1 מתוך 3",
-        "mail": "המדריך שלך כאן",
-        "course": "הקורס שלי",
-        "lessons": ["שיעור 1", "שיעור 2", "שיעור 3"]
+        "mail": "המדריך שלך כאן"
       }
     },
     // Real screens and posts, per language.
     "shots": {
       "cal": "/home/hero/st-cal.jpg",
+      "board": "/home/hero/st-cal.jpg",
+      "courses": "/home/hero/courses.jpg",
       "posts": ["/home/hero/p1.jpg", "/home/hero/p2.jpg", "/home/hero/p3.jpg"]
     },
     "demo": {
       "h": "ככה זה נראה <b>בפנים</b>",
       "video": "סיור בקופלו",
-      "post": "קופלו בונה פוסט בסטודיו תוכן: גוררים רפרנס ליום בלוח, בוחרים נושא, והפוסט נבנה",
       "play": "הפעלת הסרטון",
       "stop": "עצירת הסרטון"
     },
@@ -96,41 +98,10 @@ export const HOME3 = {
       "bubbleAsk": "אין דף נחיתה לקורס, ואין פוסטים לשבוע הבא. לבנות לך?",
       "bubbleDone": "בניתי. תעברי ותאשרי"
     },
-    "leads": {
-      "eye": "לידים ולקוחות",
-      "h": "כל מי שנרשם נכנס ללידים שלך. <b>וקופלו ממשיך איתו.</b>",
-      "sub": "עוקב, מזכיר לך מי מחכה, ושולח את ההמשך בעצמו.",
-      "head": "אנשי קשר",
-      "rows": [
-        {
-          "initial": "נ",
-          "name": "נועה כהן",
-          "did": "נרשמה מהמתנה",
-          "status": "קיבלה מייל 2",
-          "waiting": false
-        },
-        {
-          "initial": "ש",
-          "name": "שירה אדלר",
-          "did": "קבעה שיחה",
-          "status": "תזכורת נשלחה",
-          "waiting": false
-        },
-        {
-          "initial": "ד",
-          "name": "דנה לוי",
-          "did": "ענתה על השאלון",
-          "status": "מחכה לתשובה",
-          "waiting": true
-        },
-        {
-          "initial": "מ",
-          "name": "מיכל אברהם",
-          "did": "קנתה את הקורס",
-          "status": "מייל תודה נשלח",
-          "waiting": false
-        }
-      ]
+    "features": {
+      "next": "לפיצ'רים הבאים",
+      "prev": "לפיצ'רים הקודמים",
+      "instead": "במקום"
     },
     "examples": {
       "eye": "דוגמאות",
@@ -172,6 +143,7 @@ export const HOME3 = {
       ]
     },
     "plans": {
+      "go": "למסלולים",
       "h": "המסלולים",
       "sub": "דפי נחיתה, לקוחות, דיוור ומכירות במקום אחד. מתחילים בחינם ומשדרגים כשהעסק גדל.",
       "cycle": "תשלום חודשי או שנתי",
@@ -346,6 +318,9 @@ export const HOME3 = {
     "nav": {
       "how": "How it works",
       "plans": "Plans",
+      "about": "About",
+      "menu": "Open menu",
+      "close": "Close menu",
       "login": "Log in",
       "loginShort": "Log in"
     },
@@ -362,19 +337,18 @@ export const HOME3 = {
       ],
       "pics": {
         "mailNo": "Email 1 of 3",
-        "mail": "Your guide is here",
-        "course": "My course",
-        "lessons": ["Lesson 1", "Lesson 2", "Lesson 3"]
+        "mail": "Your guide is here"
       }
     },
     "shots": {
       "cal": "/home/hero/en/cal.jpg",
+      "board": "/home/hero/en/board.jpg",
+      "courses": "/home/hero/en/courses.jpg",
       "posts": ["/home/hero/en/p1.jpg", "/home/hero/en/p2.jpg", "/home/hero/en/p3.jpg"]
     },
     "demo": {
       "h": "See Coflow <b>in action</b>",
       "video": "A tour of Coflow",
-      "post": "Coflow builds a post in the content studio: a reference is dragged onto a day, a topic is picked, and the post is built",
       "play": "Play the video",
       "stop": "Pause the video"
     },
@@ -423,41 +397,10 @@ export const HOME3 = {
       "bubbleAsk": "No course page, and no posts for next week. Build them?",
       "bubbleDone": "Built. Take a look and approve"
     },
-    "leads": {
-      "eye": "Leads and clients",
-      "h": "Every sign-up becomes a lead. <b>And Coflow follows up.</b>",
-      "sub": "It tracks every lead, reminds you who’s waiting, and sends the next email for you.",
-      "head": "Contacts",
-      "rows": [
-        {
-          "initial": "N",
-          "name": "Noa Cohen",
-          "did": "Got the free gift",
-          "status": "Got email 2",
-          "waiting": false
-        },
-        {
-          "initial": "S",
-          "name": "Shira Adler",
-          "did": "Booked a call",
-          "status": "Reminder sent",
-          "waiting": false
-        },
-        {
-          "initial": "D",
-          "name": "Dana Levi",
-          "did": "Took the quiz",
-          "status": "Waiting for a reply",
-          "waiting": true
-        },
-        {
-          "initial": "M",
-          "name": "Michal Avraham",
-          "did": "Bought the course",
-          "status": "Thank-you sent",
-          "waiting": false
-        }
-      ]
+    "features": {
+      "next": "Next features",
+      "prev": "Previous features",
+      "instead": "Instead of"
     },
     "examples": {
       "eye": "Examples",
@@ -499,6 +442,7 @@ export const HOME3 = {
       ]
     },
     "plans": {
+      "go": "See the plans",
       "h": "Plans",
       "sub": "Landing pages, clients, email and sales in one place. Start for free and upgrade as your business grows.",
       "cycle": "Monthly or yearly billing",

@@ -6,14 +6,20 @@ import type { Home3Copy } from "@/lib/home3-copy";
 import { freeSignupUrl } from "@/lib/plans";
 import { LocaleSwitcher } from "@/components/locale-switcher";
 import { ArrowUp } from "./icons";
+import { PhoneMenu } from "./phone-menu";
 import { Rich } from "./rich";
 
 /** Where "how it works" goes: its own page, in the page's language. */
 export const howHref = (locale: Locale) => localizedPath("/how-it-works", locale);
 
 /** `current` marks the page she is on, when it is in the menu. */
-export function TopBar({ t, locale, current }: { t: Home3Copy; locale: Locale; current?: "how" | "plans" }) {
+export function TopBar({ t, locale, current }: { t: Home3Copy; locale: Locale; current?: "how" | "plans" | "about" }) {
   const home = localizedPath("/", locale);
+  // Guides and the help centre join once Batel has gone over them; terms and privacy belong in the footer.
+  const menu = [
+    { href: howHref(locale), label: t.nav.how },
+    { href: localizedPath("/about", locale), label: t.nav.about },
+  ];
   return (
     <header className="co3-sbar">
       <div className="co3-sbin">
@@ -27,11 +33,15 @@ export function TopBar({ t, locale, current }: { t: Home3Copy; locale: Locale; c
           <a href={localizedPath("/pricing", locale)} aria-current={current === "plans" ? "page" : undefined}>
             {t.nav.plans}
           </a>
+          <a href={localizedPath("/about", locale)} aria-current={current === "about" ? "page" : undefined} className="co3-sbhow">
+            {t.nav.about}
+          </a>
           <a href={`${SITE.studioAppUrl}/login?lang=${locale}`} className="co3-sblogin">
             <span className="co3-sbwide">{t.nav.login}</span>
             <span className="co3-sbshort">{t.nav.loginShort}</span>
           </a>
           <LocaleSwitcher locale={locale} className="co3-sblang" />
+          <PhoneMenu links={menu} open={t.nav.menu} close={t.nav.close} />
         </nav>
       </div>
     </header>

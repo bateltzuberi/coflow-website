@@ -28,26 +28,15 @@ export function Hero({ t, locale }: { t: Home3Copy; locale: Locale }) {
         <i />
       </span>
     </span>,
+    // Her own screens: the courses page and the content board.
     <span key="course" className="co3-vz" aria-hidden="true">
-      <span className="co3-v-les">
-        <b>{pics.course}</b>
-        {pics.lessons.map((l, i) => (
-          <em key={l}>
-            <i>{i < 2 ? "✓" : "▶"}</i>
-            {l}
-          </em>
-        ))}
-      </span>
-      <span className="co3-v-club">
-        <Image src="/home/examples/club.jpg" alt="" width={882} height={448} sizes="240px" />
+      <span className="co3-v-shot">
+        <Image src={t.shots.courses} alt="" width={714} height={420} sizes="340px" />
       </span>
     </span>,
     <span key="content" className="co3-vz" aria-hidden="true">
-      <span className="co3-v-cal">
-        <Image src={t.shots.cal} alt="" width={700} height={410} sizes="260px" />
-      </span>
-      <span className="co3-v-new">
-        <Image src={t.shots.posts[2]} alt="" width={190} height={234} sizes="120px" />
+      <span className="co3-v-shot">
+        <Image src={t.shots.board} alt="" width={700} height={410} sizes="340px" />
       </span>
     </span>,
   ];
@@ -166,34 +155,3 @@ export function HowSteps({ t, locale }: { t: Home3Copy; locale: Locale }) {
   );
 }
 
-/** Leads and clients: a full-bleed yellow band with the contacts list. */
-export function Leads({ t, locale }: { t: Home3Copy; locale: Locale }) {
-  const c = t.leads;
-  return (
-    <section className="co3-ct">
-      <div className="co3-wrap co3-ctin">
-        <div className="co3-rv">
-          <span className="co3-eye">{c.eye}</span>
-          <h2 className="co3-h2">
-            <Rich text={c.h} locale={locale} />
-          </h2>
-          <p className="co3-l">{c.sub}</p>
-        </div>
-        <div className="co3-list co3-rvs" aria-hidden="true">
-          <div className="co3-hd">{c.head}</div>
-          {c.rows.map((r) => (
-            <div key={r.name} className={r.waiting ? "co3-row co3-wait" : "co3-row co3-ok"}>
-              <span className="co3-av">{r.initial}</span>
-              <span>
-                <b>{r.name}</b>
-                <small>{r.did}</small>
-              </span>
-              <em>{r.status}</em>
-            </div>
-          ))}
-          <Orb />
-        </div>
-      </div>
-    </section>
-  );
-}

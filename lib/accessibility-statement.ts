@@ -8,11 +8,12 @@
 // statement, in the owner's name (shebossit-cms, /u/<name>/accessibility).
 
 import type { LegalDoc } from "./legal-content";
+import { SUPPORT_EMAIL } from "./site";
 
 export const ACCESSIBILITY_STATEMENT: Record<"he" | "en", LegalDoc> = {
   he: {
     title: "הצהרת נגישות",
-    updated: "עודכן לאחרונה: 23 באוקטובר 2026",
+    updated: "עודכן לאחרונה: 29 בדצמבר 2026",
     blocks: [
       { t: "p", x: "אנחנו בקופלו רוצות שכל מי שמגיעה לאתר, כולל אנשים עם מוגבלות, תוכל לקרוא אותו, לנווט בו ולהשתמש בו בקלות." },
       { t: "h2", x: "התקן" },
@@ -46,13 +47,13 @@ export const ACCESSIBILITY_STATEMENT: Record<"he" | "en", LegalDoc> = {
       },
       { t: "h2", x: "פנייה בנושא נגישות" },
       { t: "p", x: "נתקלת בבעיה, או שמשהו באתר לא נגיש לך? כתבי לנו ונטפל בזה." },
-      { t: "p", label: "אימייל", x: "contact@shebossit.com" },
+      { t: "p", label: "אימייל", x: SUPPORT_EMAIL },
       { t: "p", label: "החברה", x: "SheBossIt LTD" },
     ],
   },
   en: {
     title: "Accessibility statement",
-    updated: "Last updated: October 23, 2026",
+    updated: "Last updated: December 29, 2026",
     blocks: [
       { t: "p", x: "At Coflow we want everyone who comes to this site, including people with disabilities, to be able to read it, find their way around it and use it easily." },
       { t: "h2", x: "Standard" },
@@ -86,7 +87,7 @@ export const ACCESSIBILITY_STATEMENT: Record<"he" | "en", LegalDoc> = {
       },
       { t: "h2", x: "Accessibility contact" },
       { t: "p", x: "Found a problem, or something on the site you can't use? Write to us and we'll fix it." },
-      { t: "p", label: "Email", x: "contact@shebossit.com" },
+      { t: "p", label: "Email", x: SUPPORT_EMAIL },
       { t: "p", label: "Company", x: "SheBossIt LTD" },
     ],
   },

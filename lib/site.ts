@@ -1,4 +1,8 @@
 
+// The one address customers write to (owner, 2026-12-26). Every page prints this,
+// never contact@shebossit.com, the mailbox it arrives in.
+export const SUPPORT_EMAIL = "support@coflow.social";
+
 export const SITE = {
   name: "Coflow",
   tagline: "The business behind your brand",

@@ -15,6 +15,9 @@
 // are the lawyer's update of 2026-12-23. His files were again built on an older
 // copy (old address, no 9A, 30 days in 13.2, Israeli law in the English 16.1),
 // so only the new clauses were taken.
+// The contact email is Coflow's support address since 2026-12-29 (Batel).
+
+import { SUPPORT_EMAIL } from "./site";
 
 export type LegalBlock =
   | { t: "h2" | "h3"; x: string }
@@ -331,7 +334,7 @@ export const LEGAL: Record<"terms" | "privacy", Record<"he" | "en", LegalDoc>> =
     {
      "t": "p",
      "label": "דואר אלקטרוני",
-     "x": "contact@shebossit.com"
+     "x": SUPPORT_EMAIL
     },
     {
      "t": "p",
@@ -644,7 +647,7 @@ export const LEGAL: Record<"terms" | "privacy", Record<"he" | "en", LegalDoc>> =
     {
      "t": "p",
      "label": "Email",
-     "x": "contact@shebossit.com"
+     "x": SUPPORT_EMAIL
     },
     {
      "t": "p",
@@ -657,7 +660,7 @@ export const LEGAL: Record<"terms" | "privacy", Record<"he" | "en", LegalDoc>> =
  "privacy": {
   "he": {
    "title": "מדיניות פרטיות — קופלו (Coflow)",
-   "updated": "תאריך עדכון אחרון: 28/12/2026",
+   "updated": "תאריך עדכון אחרון: 29/12/2026",
    "blocks": [
     {
      "t": "h2",
@@ -1131,7 +1134,7 @@ export const LEGAL: Record<"terms" | "privacy", Record<"he" | "en", LegalDoc>> =
     {
      "t": "p",
      "label": "דואר אלקטרוני",
-     "x": "contact@shebossit.com"
+     "x": SUPPORT_EMAIL
     },
     {
      "t": "p",
@@ -1142,7 +1145,7 @@ export const LEGAL: Record<"terms" | "privacy", Record<"he" | "en", LegalDoc>> =
   },
   "en": {
    "title": "Privacy Policy — Coflow",
-   "updated": "Last updated: 28/12/2026",
+   "updated": "Last updated: 29/12/2026",
    "blocks": [
     {
      "t": "h2",
@@ -1612,7 +1615,7 @@ export const LEGAL: Record<"terms" | "privacy", Record<"he" | "en", LegalDoc>> =
     {
      "t": "p",
      "label": "Email",
-     "x": "contact@shebossit.com"
+     "x": SUPPORT_EMAIL
     },
     {
      "t": "p",

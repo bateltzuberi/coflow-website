@@ -3,9 +3,9 @@ import type { Locale } from "./locale-path";
 // The product videos, in one place: parts of them are filmed again now and then,
 // and only this file changes when that happens.
 //
-// The files are NOT in the repo (up to 12 MB each): they are in our Cloudflare R2
+// The files are NOT in the repo (1920x1200, about 22 MB each: smaller ones looked soft, bigger ones were slow to jump between chapters): they are in our Cloudflare R2
 // bucket, cached for a year. A new version goes in a new dated folder.
-export const VIDEO_BASE = "https://pub-575d64e5bf9e4e1fbfea3821a8ae0351.r2.dev/site/tour/2026-12-29";
+export const VIDEO_BASE = "https://pub-575d64e5bf9e4e1fbfea3821a8ae0351.r2.dev/site/tour/2026-12-29c";
 
 export type Clip = {
   src: string;
@@ -41,10 +41,4 @@ export const TOUR: Record<Locale, Clip & { chapters: { name: string; at: number 
       { name: "Clients", at: 140.23 },
     ],
   },
-};
-
-/** Building a post, on "How it works". English plays the first chapter of the tour. */
-export const POST_CLIP: Record<Locale, Clip> = {
-  he: { src: `${VIDEO_BASE}/post-he.mp4`, poster: TOUR.he.poster, end: 53.8 },
-  en: { src: TOUR.en.src, poster: TOUR.en.poster, end: TOUR.en.chapters[1].at },
 };

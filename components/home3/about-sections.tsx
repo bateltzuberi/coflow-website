@@ -1,10 +1,28 @@
-import type { Locale } from "@/lib/locale-path";
-import type { getAboutCopy } from "@/lib/about-copy";
+import Image from "next/image";
+
+import { localizedPath, type Locale } from "@/lib/locale-path";
+import type { AboutCopy } from "@/lib/about-copy";
+import type { Home3Copy } from "@/lib/home3-copy";
+import { freeSignupUrl } from "@/lib/plans";
+import { SUPPORT_EMAIL } from "@/lib/site";
+import { Cancelled } from "./cancelled";
 import { Orb } from "./icons";
 import { Rich } from "./rich";
+import { Terms } from "./shell";
 
-/** /about: her story, the yellow band that answers it, two cards, the company line. */
-export function AboutSections({ a, locale }: { a: ReturnType<typeof getAboutCopy>; locale: Locale }) {
+const Portrait = ({ a }: { a: AboutCopy }) => (
+  <Image className="co3-abpic" src="/founder/batel.jpg" alt={a.sign.name} width={1000} height={1500} sizes="(max-width: 900px) 220px, 360px" />
+);
+
+const Sign = ({ a }: { a: AboutCopy }) => (
+  <p className="co3-absign">
+    <b>{a.sign.name}</b>
+    <span>{a.sign.role}</span>
+  </p>
+);
+
+/** /about: her story, the yellow band, two cards, the systems she cancelled. */
+export function AboutSections({ a, locale }: { a: AboutCopy; locale: Locale }) {
   return (
     <>
       <section className="co3-wrap co3-hh co3-ab">
@@ -42,15 +60,78 @@ export function AboutSections({ a, locale }: { a: ReturnType<typeof getAboutCopy
             </p>
           </article>
         ))}
-        <p className="co3-abco">
-          <span>
-            {a.company} <span dir="ltr">SHEBOSSIT LTD</span>
-          </span>
-          <a href="mailto:contact@shebossit.com" dir="ltr">
-            contact@shebossit.com
-          </a>
+      </section>
+      <section className="co3-wrap co3-abmoney co3-rv">
+        <h2 className="co3-h2">
+          <Rich text={a.money.h} locale={locale} />
+        </h2>
+        <Cancelled m={a.money} locale={locale} />
+        <p>
+          <Rich text={a.money.text} locale={locale} />
         </p>
       </section>
     </>
+  );
+}
+
+/** The end of /about: her photo, her last words, her name, the free sign-up. */
+export function AboutClosing({ a, t, locale }: { a: AboutCopy; t: Home3Copy; locale: Locale }) {
+  return (
+    <section className="co3-close co3-abend">
+      <div className="co3-glow co3-glow-fill" aria-hidden="true" />
+      <div className="co3-wrap co3-rv co3-rel co3-abduo">
+        <Portrait a={a} />
+        <div>
+          <p className="co3-ablast">
+            <Rich text={a.closing} locale={locale} />
+          </p>
+          <Sign a={a} />
+          <a className="co3-signup" href={freeSignupUrl(locale)}>
+            {t.hero.signup}
+          </a>
+          <Terms t={t} />
+        </div>
+      </div>
+      <p className="co3-abco">
+        <span>
+          {a.company} <span dir="ltr">SHEBOSSIT LTD</span>
+        </span>
+        <a href={`mailto:${SUPPORT_EMAIL}`} dir="ltr">
+          {SUPPORT_EMAIL}
+        </a>
+      </p>
+    </section>
+  );
+}
+
+/** On the home page, before the plans: who built it, and the way to her story. */
+export function Founder({ a, locale }: { a: AboutCopy; locale: Locale }) {
+  return (
+    <section className="co3-founder">
+      <div className="co3-wrap co3-rv co3-abduo">
+        <Portrait a={a} />
+        <div>
+          <h2 className="co3-h2">
+            <Rich text={a.home.h} locale={locale} />
+          </h2>
+          <p className="co3-ablast">
+            <Rich text={a.home.text} locale={locale} />
+          </p>
+          <Sign a={a} />
+          <a className="co3-abmore" href={localizedPath("/about", locale)}>
+            {a.home.link}
+          </a>
+        </div>
+      </div>
+      <div className="co3-wrap co3-abmoney co3-abhome co3-rv">
+        <h3>
+          <Rich text={a.money.h} locale={locale} />
+        </h3>
+        <Cancelled m={a.money} locale={locale} receipts={false} />
+        <p>
+          <Rich text={a.money.text} locale={locale} />
+        </p>
+      </div>
+    </section>
   );
 }
