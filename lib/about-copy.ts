@@ -31,7 +31,7 @@ const ABOUT = {
         text: "צוות של אנשי שיווק. מומחים בשיווק אורגני, במשפכים, בקמפיינים. האנליטיקות, הפיקסלים, מפות החום, כלי התוכן האורגני, דפי הנחיתה, הכול נבנה על ידי אנשים שעושים את זה לפרנסתם ויודעים מה צריך.",
       },
       {
-        h: "למי זה לא מתאים?",
+        h: "למי זה <b>לא</b> מתאים?",
         text: "למי שהעסק הוא תחביב. למי שמנהל הכול בוואטסאפ, מעלה תוכן כשיש כוח, ושולח מייל כשהוא נזכר בסוף השנה. אם אין לך כוונה לעשות את הדברים שיטתיים, קופלו לא בשבילך.",
       },
     ],
@@ -40,7 +40,7 @@ const ABOUT = {
       systems: CANCELLED,
       text: "עלו לי <b>446 אירו</b> כל חודש. היום הכול במקום אחד.",
     },
-    closing: "אם גם את שמונה שנים בעסק ועדיין בונה תשתית, בואי תראי איך זה נראה כשהכול במקום אחד. <b>ההרשמה בחינם.</b>",
+    closing: "אם גם את שנים בעסק ועדיין בונה תשתית, בואי תראי איך זה נראה כשהכול במקום אחד. <b>ההרשמה בחינם.</b>",
     sign: { name: "בתאל צוברי", role: "מייסדת קופלו" },
     company: "קופלו מופעל על ידי",
     // The strip on the home page that leads here: sentences from the story above.
@@ -73,7 +73,7 @@ const ABOUT = {
         text: "A team of marketers. Experts in organic marketing, funnels, campaigns. The analytics, the pixels, the heatmaps, the organic content tools, the landing pages, all built by people who do this for a living and know what's needed.",
       },
       {
-        h: "Who is it not for?",
+        h: "Who is it <b>not</b> for?",
         text: "Anyone treating their business as a hobby. Anyone running everything on WhatsApp, posting when they feel like it, sending an email when they remember at the end of the year. If you don't plan to make things systematic, Coflow isn't for you.",
       },
     ],
