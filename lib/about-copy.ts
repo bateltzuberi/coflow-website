@@ -1,7 +1,7 @@
 import type { Locale } from "@/lib/locale-path";
 
 // The words of /about, from Batel's email "קופי עמוד אודות" of 2026-12-29. Hers
-// word for word; never reword without her. The cancelled systems and their
+// word for word (her edits of the same evening included); never reword without her. The cancelled systems and their
 // monthly sum are from her own list of the same day. In Hebrew the product is
 // "קופלו", masculine, as everywhere else. Strings may hold <b> and <br>, drawn by
 // components/home3/rich.tsx.
@@ -40,7 +40,7 @@ const ABOUT = {
       systems: CANCELLED,
       text: "עלו לי <b>446 אירו</b> כל חודש. היום הכול במקום אחד.",
     },
-    closing: "אם גם את שנים בעסק ועדיין בונה תשתית, בואי תראי איך זה נראה כשהכול במקום אחד. <b>ההרשמה בחינם.</b>",
+    closing: "אם גם את רוצה לגדול, ולהפסיק להרגיש שאת כל הזמן בונה תשתית, בואי תראי איך זה נראה כשהכול במקום אחד. <b>ההרשמה בחינם.</b>",
     sign: { name: "בתאל צוברי", role: "מייסדת קופלו" },
     company: "קופלו מופעל על ידי",
     // The strip on the home page that leads here: sentences from the story above.
@@ -82,7 +82,7 @@ const ABOUT = {
       systems: CANCELLED,
       text: "They cost me <b>€446</b> every month. Today it's all in one place.",
     },
-    closing: "If you're also years into your business and still building infrastructure, come see what it looks like when everything is in one place. <b>Start free.</b>",
+    closing: "If you want to grow, and stop feeling like you're always building infrastructure, come see what it looks like when everything is in one place. <b>Start free.</b>",
     sign: { name: "Batel Tzuberi", role: "Founder of Coflow" },
     company: "Coflow is operated by",
     home: {
