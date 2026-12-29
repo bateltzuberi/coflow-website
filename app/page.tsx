@@ -15,8 +15,9 @@ import { getHomeCopy } from "@/lib/home-copy";
 import { getHome3Copy } from "@/lib/home3-copy";
 
 // The home page, as Batel approved it on 2026-12-29: one thing to do here, sign
-// up for free. Order: hero, the tour, three steps, leads and clients, examples,
-// what customers wrote, who built it, the plans. On a laptop each section is a panel the next one slides over
+// up for free. Order (hers, 2026-12-29): hero, the tour, what
+// customers wrote, three steps, examples, leads and clients, who built it, the
+// plans. On a laptop each section is a panel the next one slides over
 // (co3-deck, motion-root). Every button goes to Studio's /join.
 // Words: lib/home3-copy.ts. Look: app/home3.css. Video: lib/tour.ts.
 
@@ -50,10 +51,10 @@ export default async function Home() {
       <main className="co3-deck">
         <Hero t={t} locale={locale} />
         <Demo t={t} locale={locale} />
-        <HowSteps t={t} locale={locale} />
-        <Leads t={t} locale={locale} />
-        <Examples t={t} locale={locale} />
         <Voices locale={locale} />
+        <HowSteps t={t} locale={locale} />
+        <Examples t={t} locale={locale} />
+        <Leads t={t} locale={locale} />
         <Founder a={getAboutCopy(locale)} locale={locale} />
         <Plans t={t} locale={locale} />
       </main>
