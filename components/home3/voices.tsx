@@ -25,9 +25,12 @@ export function Voices({ signup, locale }: { signup: string; locale: Locale }) {
         {locale === "he" ? (
           <Image src={`/voices/${id}.webp`} alt={v.he} width={v.width} height={v.height} sizes="(max-width:900px) 300px, 380px" />
         ) : (
-          <blockquote>
-            “<Rich text={v.en} locale={locale} />”
-          </blockquote>
+          <figure>
+            <blockquote>
+              “<Rich text={v.en} locale={locale} />”
+            </blockquote>
+            {v.by && <figcaption>{v.by}</figcaption>}
+          </figure>
         )}
       </li>
     );

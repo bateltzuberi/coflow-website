@@ -401,7 +401,7 @@ export const HOME3 = {
     "features": {
       "next": "Next features",
       "prev": "Previous features",
-      "instead": "Instead of"
+      "instead": "instead of"
     },
     "examples": {
       "eye": "Examples",
