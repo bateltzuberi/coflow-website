@@ -6,32 +6,22 @@ import { useRef } from "react";
 import type { Locale } from "@/lib/locale-path";
 import type { Home3Copy } from "@/lib/home3-copy";
 import { TOOLS } from "@/lib/tools-copy";
-import { HowPic } from "./how-pics";
 import { ArrowDown } from "./icons";
 import { Rich } from "./rich";
 
-// The cards of /how-it-works, in the order she listed them for the home page.
-const ORDER = ["crm", "mail", "content", "forms", "book", "land", "course", "club", "pay", "auto", "trig", "blog", "ins"];
-
 /**
- * What is inside, one row of cards with two arrows. The card is that of /how-it-works; where there are
- * screenshots (tools-copy.ts) it shows them, with the system each one replaces.
+ * What is inside, one row of cards with two arrows: the card of /how-it-works with a screenshot
+ * (tools-copy.ts) and the system it replaces.
  */
 export function Features({ t, locale }: { t: Home3Copy; locale: Locale }) {
   const row = useRef<HTMLUListElement>(null);
-  const tools = TOOLS[locale].map((x) => ({
+  const cards = TOOLS[locale].map((x) => ({
     id: x.id,
     title: x.name,
     instead: x.instead,
     text: x.text,
-    pic: <Image src={`/home/tools/${x.id}.webp`} alt="" width={960} height={640} sizes="(max-width:620px) 84vw, 360px" />,
+    pic: <Image src={`/home/${locale === "he" ? "tools" : "tools-en"}/${x.id}.webp`} alt="" width={960} height={640} sizes="(max-width:620px) 84vw, 360px" />,
   }));
-  const cards = tools.length
-    ? tools
-    : t.howPage.sections
-        .flatMap((s) => [...s.cards])
-        .sort((a, b) => ORDER.indexOf(a.pic) - ORDER.indexOf(b.pic))
-        .map((c) => ({ id: c.pic, title: c.title, instead: undefined, text: c.text, pic: <HowPic kind={c.pic} p={t.pic} shots={t.shots} /> }));
 
   // Steps by the cards in view; past the last one it starts again, so an arrow always does something.
   const go = (by: 1 | -1) => {

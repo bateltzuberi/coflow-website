@@ -816,6 +816,8 @@
 .co3 .co3-vquotes li{padding-top:20px;border-top:1px solid var(--co3-tone-d8c9b1)}
 .co3 .co3-vquotes blockquote{margin:0;font-size:20px;line-height:1.5;color:var(--co3-cocoa-2)}
 .co3 .co3-vquotes b{font-weight:500;color:var(--co3-cocoa)}
+.co3 .co3-vquotes figure{margin:0}
+.co3 .co3-vquotes figcaption{margin-top:12px;font-size:15px;color:var(--co3-cocoa-2)}
 .co3 .co3-vbtn{display:block;margin:24px auto 0;padding:12px 28px;border:1px solid var(--co3-cocoa);border-radius:999px;background:none;color:var(--co3-cocoa);font:inherit;font-size:17px;font-weight:500;cursor:pointer}
 .co3 .co3-vbtn:hover{background:var(--co3-white)}
 .co3 .co3-vbtn:focus-visible,.co3 .co3-vrow:focus-visible{outline:3px solid var(--co3-pink);outline-offset:2px}

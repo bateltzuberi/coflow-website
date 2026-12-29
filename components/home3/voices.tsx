@@ -10,7 +10,7 @@ import { Rich } from "./rich";
 
 /** What customers wrote: the real screenshots in Hebrew, plain translated
  *  quotes in English. Three columns, each with its extra ones at the end; a
- *  button opens those. On a phone all of them are one row, strongest first,
+ *  button opens those (Hebrew only: English has just the first ones). On a phone all of them are one row, strongest first,
  *  swiped sideways, so there is no button. */
 export function Voices({ signup, locale }: { signup: string; locale: Locale }) {
   const t = getVoicesCopy(locale);
@@ -25,9 +25,12 @@ export function Voices({ signup, locale }: { signup: string; locale: Locale }) {
         {locale === "he" ? (
           <Image src={`/voices/${id}.webp`} alt={v.he} width={v.width} height={v.height} sizes="(max-width:900px) 300px, 380px" />
         ) : (
-          <blockquote>
-            “<Rich text={v.en} locale={locale} />”
-          </blockquote>
+          <figure>
+            <blockquote>
+              “<Rich text={v.en} locale={locale} />”
+            </blockquote>
+            {v.by && <figcaption>{v.by}</figcaption>}
+          </figure>
         )}
       </li>
     );
@@ -44,7 +47,7 @@ export function Voices({ signup, locale }: { signup: string; locale: Locale }) {
           {VOICE_COLUMNS.map((c) => (
             <ul key={c.show[0]}>
               {c.show.map((id) => item(id, false))}
-              {c.more.map((id) => item(id, true))}
+              {t.more && c.more.map((id) => item(id, true))}
             </ul>
           ))}
         </div>
@@ -52,7 +55,7 @@ export function Voices({ signup, locale }: { signup: string; locale: Locale }) {
           <a className="co3-signup" href={freeSignupUrl(locale)}>
             {signup}
           </a>
-          {!open && (
+          {t.more && !open && (
             <button
               type="button"
               className="co3-vbtn"

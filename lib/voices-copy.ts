@@ -4,42 +4,50 @@ import type { Locale } from "@/lib/locale-path";
 // Hebrew shows the real screenshots (public/voices): name, picture and phone number
 // blurred, the strongest sentence marked. English shows plain quotes that say they are
 // translated: never chat bubbles, which would pass for a screenshot (owner, 2026-12-29).
+// `by` is the name and work under an English quote, first names only (Batel, 2026-12-29).
 // The words are theirs: never improve them, never add one nobody wrote.
-export const VOICES: { id: string; width: number; height: number; he: string; en: string }[] = [
+export const VOICES: { id: string; width: number; height: number; he: string; en: string; by?: string }[] = [
   {
     id: "dream", width: 1069, height: 645,
     he: "היה מהמם ואני ממש מתרגשת להתחיל לבנות הכל בקופלו. אני לא חושבת שאת בעצמך מבינה מה עשית כאן. הפלטפורמה הזו זה החלום הרטוב שלי. מעבר לזה שנמאס לי לשלם על 700 כלים ואתרים שגם ככה לא מתממשקים אחד עם השני, יותר מזה זה הסדר שהכל במקום אחד זה ליטרלי החלום שלי.",
     en: "I'm sick of paying for 700 tools and sites that don't even talk to each other. <b>Having everything in one place is literally my dream.</b>",
+    by: "Asia, business consultant",
   },
   {
     id: "ten", width: 1289, height: 752,
     he: "זו המערכת הכי מושלמת שיצרו לעצמאיות ויוצרות תוכן, וזה חייב להפוך להיות בינלאומי! אני פחות מ-10 דק בה והתאהבתי. חסר לכן אם אי פעם תורידו אותה. מוכנה להיות שגרירה בכיף.",
     en: "<b>The most perfect system ever made for freelancers and content creators.</b> Less than 10 minutes in and I'm in love.",
+    by: "Yarden, content creator",
   },
   {
     id: "dreamcome", width: 1290, height: 280,
     he: "ואגב זה פשוט מדהים מה שבנית. מטורף, פשוט התגשמות חלום זה שהכל מרוכז במקום אחד.",
     en: "What you built is just amazing. <b>It's a dream come true, having everything in one place.</b>",
+    by: "Doron, yoga teacher",
   },
   {
     id: "focus", width: 1031, height: 795,
     he: "אבל תדעי שזה ממש עושה לי סדר ומפקס אותי. אני אשת מקצוע מטורפת, אבל עסק וכל המשמעויות שלו הן מאמץ בשבילי. ובמוח סופר יצירתי, של מלא יצירה ורעיונות. הפלטפורמה הזאת שאליה הכל מתרכז, ויש עוד החזקה לכל הפלטפורמות השונות. ומרכז רעיונות וכיוון שמכוון להצעות. ממש עוזר לי.",
     en: "<b>It really keeps me organized and focused.</b> I'm brilliant at what I do, but running a business and everything that comes with it is hard work for me.",
+    by: "Dana, psychotherapist",
   },
   {
     id: "snob", width: 1289, height: 336,
     he: "אמרתי את זה כבר ואני גם אומרת את זה עכשיו: בתור סנובית מערכות טכנולוגית ששום דבר לא מספיק בשבילה ושום מערכת לא טובה דיה, סופסוף בנית את מערכת חלומותי. מי שעוד לא הצטרפה פראיירית.",
     en: "I'm a tech snob, and no system is ever good enough for me. <b>You finally built the system of my dreams.</b>",
+    by: "Noga, interior designer",
   },
   {
     id: "every", width: 1289, height: 288,
     he: "בא לי לצרוח שכל בעלת עסק צריכה את זה דחוף. איפה צועקים?",
     en: "I want to scream that <b>every business owner needs this, urgently.</b> Where do I shout it?",
+    by: "Lior, social media manager",
   },
   {
     id: "days", width: 1290, height: 980,
     he: "לא תקשיבי את לא נורמלית, מה הקמת. אני כבר יומיים יושבת על זה ורק מגלה עוד ועוד. זה אשכרה מכניס הכל. אני בשוק, תקשיבי. זה מטורף.",
     en: "<b>I've been on it for two days and I keep discovering more and more.</b> I'm in shock.",
+    by: "Tal, social media manager",
   },
   {
     id: "enjoy", width: 1290, height: 532,
@@ -67,11 +75,6 @@ export const VOICES: { id: string; width: number; height: number; he: string; en
     en: "Give yourself a pat on the back, right now. <b>This is insane. This is wow!</b>",
   },
   {
-    id: "live", width: 1286, height: 213,
-    he: "את המלכה. מחכה לראות את זה בלייב, אין כמו להשאיר כסף בכיס. וואו אין, זה הגן התימני.",
-    en: "Can't wait to see it live. <b>Nothing beats keeping money in your pocket.</b>",
-  },
-  {
     id: "buy", width: 1289, height: 215,
     he: "ברור שנרכוש! את מטורפת.",
     en: "<b>Of course we're buying!</b> You're incredible.",
@@ -79,16 +82,17 @@ export const VOICES: { id: string; width: number; height: number; he: string; en
 ];
 
 // Three columns of about the same height, before and after "more" is pressed.
+// English shows only `show`, with no "more" (owner, 2026-12-29).
 // VOICES itself is in order of strength: the order of the row on a phone.
 export const VOICE_COLUMNS = [
   { show: ["dream", "ten"], more: ["genius", "level"] },
   { show: ["dreamcome", "focus", "every"], more: ["dreams", "wow"] },
-  { show: ["snob", "days"], more: ["enjoy", "live", "buy"] },
+  { show: ["snob", "days"], more: ["enjoy", "buy"] },
 ];
 
 const COPY = {
   he: { h: "מה בעלות עסקים כמוך <b>אומרות על קופלו.</b>", note: "", more: "עוד עדויות" },
-  en: { h: "What business owners like you <b>say about Coflow.</b>", note: "Real messages from customers, translated from Hebrew.", more: "Read more" },
+  en: { h: "What business owners like you <b>say about Coflow.</b>", note: "Real messages from customers, translated from Hebrew.", more: "" },
 } as const;
 
 export const getVoicesCopy = (locale: Locale) => COPY[locale];

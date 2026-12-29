@@ -1,9 +1,10 @@
 import type { Locale } from "./locale-path";
 
-/** One tool inside Coflow: what it is, what it replaced, and a real screenshot of it (public/home/tools). */
+/** One tool inside Coflow: what it is, what it replaced, and a real screenshot of it (public/home/tools, tools-en). */
 export type Tool = { id: string; name: string; instead?: string; text: string };
 
-// The screenshots are of the Hebrew studio, so English has none yet and keeps the cards of /how-it-works.
+// Both languages show the same twelve screens of Batel's own studio. In the English pictures the interface
+// is Coflow's own English and her content is translated in the picture only.
 // "instead" only names systems Batel really cancelled (about-copy.ts).
 export const TOOLS: Record<Locale, Tool[]> = {
   he: [
@@ -20,5 +21,18 @@ export const TOOLS: Record<Locale, Tool[]> = {
     { id: "podcast", name: "פודקאסט", instead: "Podbean", text: "מעלים פרק, והוא יוצא לאפליקציות הפודקאסטים." },
     { id: "bio", name: "עמוד קישורים לביו", instead: "Hopp", text: "קישור אחד לביו, עם כל מה שיש לך להציע." },
   ],
-  en: [],
+  en: [
+    { id: "tasks", name: "Task management", instead: "Asana", text: "Boards, dates and tasks, for you and your team." },
+    { id: "mail", name: "Email marketing", instead: "ActiveCampaign", text: "Newsletters and email series that send themselves." },
+    { id: "crm", name: "Leads and customers", instead: "ActiveCampaign", text: "Everyone who left their details, and where each conversation stands." },
+    { id: "content", name: "Content board", text: "Everything going up this week, on every platform, on one board." },
+    { id: "courses", name: "Online courses", instead: "Wix", text: "Upload your lessons and sell. Access opens after payment." },
+    { id: "book", name: "Consulting calls", instead: "Calendly", text: "One page to pick a day and time, pay and book." },
+    { id: "forms", name: "Forms and questionnaires", instead: "Typeform", text: "Sign-up forms, fit questionnaires, and every answer in one place." },
+    { id: "auto", name: "Automations", instead: "Zapier", text: "Someone signs up, and the email, the list and the reminder happen on their own." },
+    { id: "land", name: "Landing pages", text: "Sales pages, sign-up pages and a website, in your own design." },
+    { id: "club", name: "Membership club", text: "A monthly membership, with a member area and content just for members." },
+    { id: "podcast", name: "Podcast", instead: "Podbean", text: "Upload an episode, and it goes out to the podcast apps." },
+    { id: "bio", name: "Link in bio page", instead: "Hopp", text: "One link in your bio, with everything you offer." },
+  ],
 };
