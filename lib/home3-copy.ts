@@ -50,26 +50,6 @@ export const HOME3 = {
       "play": "הפעלת הסרטון",
       "stop": "עצירת הסרטון"
     },
-    "picks": [
-      {
-        "choice": "funnel",
-        "icon": "gift",
-        "title": "מתנה שמביאה לקוחות",
-        "sub": "דף נחיתה, מתנה ו־3 מיילים"
-      },
-      {
-        "choice": "emails",
-        "icon": "mail",
-        "title": "סדרת מיילים",
-        "sub": "שמוכרת את המוצר שלך"
-      },
-      {
-        "choice": "diagnosis",
-        "icon": "compass",
-        "title": "אבחון מותג",
-        "sub": "מה עובד, ומה לבנות עכשיו"
-      }
-    ],
     // Under the closing section of the inner pages.
     "terms": [
       "מתחילים בחינם",
@@ -198,9 +178,6 @@ export const HOME3 = {
       "compare": "השוואה בין כל המסלולים",
       // Hebrew never mentions VAT (owner, 2026-12-22).
       "vat": ""
-    },
-    "close": {
-      "h": "מה נבנה לך <b>עכשיו?</b>"
     },
     "footer": [
       {
@@ -401,26 +378,6 @@ export const HOME3 = {
       "play": "Play the video",
       "stop": "Pause the video"
     },
-    "picks": [
-      {
-        "choice": "funnel",
-        "icon": "gift",
-        "title": "A free gift that wins clients",
-        "sub": "Landing page, gift and 3 emails"
-      },
-      {
-        "choice": "emails",
-        "icon": "mail",
-        "title": "An email series",
-        "sub": "That sells your offer"
-      },
-      {
-        "choice": "diagnosis",
-        "icon": "compass",
-        "title": "A brand check-up",
-        "sub": "What works, and what to build next"
-      }
-    ],
     "terms": [
       "Start for free",
       "No card needed"
@@ -547,9 +504,6 @@ export const HOME3 = {
       "cycle": "Monthly or yearly billing",
       "compare": "Compare all the plans",
       "vat": "Prices are in euros and exclude VAT. VAT may apply depending on your location."
-    },
-    "close": {
-      "h": "What should Coflow <b>build for you?</b>"
     },
     "footer": [
       {

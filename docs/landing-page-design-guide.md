@@ -37,7 +37,7 @@ Order is fixed: **top bar → hero (orb, headline, typed "Built for …" line, t
 video tour → three steps → leads and clients → examples → plans → footer.**
 
 - **After the plans comes only the footer** (2026-12-29). No links to Studio's `/build` or `/2027`
-  on the home page or `/how-it-works`.
+  anywhere on the site.
 - The videos and their chapter times are in `lib/tour.ts`. The files are not in the repo.
 - Do not add blocks, link lists, SEO text, FAQs or "what you can build" to the home page.
   They go on `/guides` (or a new page), and the home page links there from the footer only.
@@ -53,7 +53,7 @@ Every inner page is in the home page's design (Batel, 2026-12-23). Build it with
 `components/home3/inner-page.tsx`, never with a menu or footer of its own:
 
 ```
-<InnerPage closing>            top bar, glow, footer; `closing` adds the three start cards
+<InnerPage closing>            top bar, glow, footer; `closing` adds the free sign-up button
   <InnerHero h1 sub />         index pages: orb, centred h1 (<b> marks the heavier words), one sentence
   <section co3-wrap co3-ipsec> h2 + co3-ipcards > co3-ipcard
   <article co3-wrap co3-doc>   reading pages: h1, co3-lede, then a co3-prose body

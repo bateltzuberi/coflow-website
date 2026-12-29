@@ -40,7 +40,7 @@ try {
       }
       assert.ok(!html.includes("Free forever for your first brand"));
       if (!["/terms", "/privacy"].includes(path) && !path.startsWith("/academy")) assert.doesNotMatch(html, /free trial|14.day|ימי ניסיון|ניסיון בחינם/i, `${url}: there is no trial`);
-      if (["/", "/how-it-works"].includes(path)) assert.doesNotMatch(html, /studio\.coflow\.social\/(build|2027)/, `${url}: leads to sign-up only`);
+      assert.doesNotMatch(html, /studio\.coflow\.social\/(build|2027)/, `${url}: no link to /build or /2027`);
       if (!["/terms", "/privacy"].includes(path)) assert.ok(!html.includes(locale === "he" ? "בפיתוח" : "in development"), `${url}: courses are live`);
     }
   }
