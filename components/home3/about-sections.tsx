@@ -71,6 +71,7 @@ export function AboutSections({ a, locale }: { a: AboutCopy; locale: Locale }) {
                 {s.name}
               </s>
               <span>{s.use}</span>
+              <b>{locale === "he" ? `€${s.price} לחודש` : `€${s.price} a month`}</b>
             </li>
           ))}
         </ul>
