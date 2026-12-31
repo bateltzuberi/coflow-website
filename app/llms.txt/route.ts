@@ -114,9 +114,11 @@ More about each area:
 - [Blog](${u}/en/blog): English articles for coaches and course creators.
 - [How to Price an Online Course in 2027](${u}/en/blog/how-to-price-an-online-course-in-2027)
 - [All-in-One vs Separate Tools: What Course Creators Actually Need](${u}/en/blog/all-in-one-vs-separate-tools-course-creators)
+- [Teachable Alternatives in 2027: What to Compare Before You Switch](${u}/en/blog/teachable-alternatives-2027)
 - [הבלוג בעברית](${u}/he/blog): מאמרים לבעלות קורסים, מאמנות ונותנות שירות.
 - [איך לתמחר קורס דיגיטלי ב-2027](${u}/he/blog/how-to-price-a-digital-course-2027)
 - [מערכת אחת או כמה כלים נפרדים](${u}/he/blog/one-system-or-separate-tools)
+- [סל מוצרים לנותנות שירות](${u}/he/blog/product-ladder-for-service-providers)
 
 ## Help centre
 

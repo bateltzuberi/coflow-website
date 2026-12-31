@@ -52,7 +52,7 @@ try {
   }
   const sitemap = await (await fetch(origin + "/sitemap.xml")).text();
   for (const path of paths) for (const locale of ["he", "en"]) assert.ok(sitemap.includes(`<loc>https://coflow.social/${locale}${path === "/" ? "" : path}</loc>`));
-  for (const path of ["/en/blog", "/he/blog", "/en/blog/how-to-price-an-online-course-in-2027", "/he/blog/how-to-price-a-digital-course-2027", "/en/compare/kajabi", "/en/alternatives/kajabi", "/en/alternatives/stan-store"]) assert.ok(sitemap.includes(`<loc>https://coflow.social${path}</loc>`), path);
+  for (const path of ["/en/blog", "/he/blog", "/en/blog/how-to-price-an-online-course-in-2027", "/en/blog/teachable-alternatives-2027", "/he/blog/how-to-price-a-digital-course-2027", "/he/blog/product-ladder-for-service-providers", "/en/compare/kajabi", "/en/alternatives/kajabi", "/en/alternatives/stan-store"]) assert.ok(sitemap.includes(`<loc>https://coflow.social${path}</loc>`), path);
   for (const path of paths) assert.ok(sitemap.includes(`hreflang="x-default" href="https://coflow.social/en${path === "/" ? "" : path}"`), `sitemap x-default ${path}`);
   const newsletter = await (await fetch(origin + "/en/academy/newsletter")).text();
   assert.doesNotMatch(newsletter.match(/<meta name="description" content="[^"]*"/)?.[0] ?? "", /Rav Messer/);
@@ -73,7 +73,7 @@ try {
   assert.ok(home.includes('"@type":"Organization"') && home.includes('"name":"Coflow"') && home.includes('"url":"https://coflow.social/en"'));
   assert.ok(home.includes('"@type":"SoftwareApplication"') && home.includes('"applicationCategory":"BusinessApplication"') && home.includes('"operatingSystem":"Web"'));
   assert.ok(home.includes("<title>Coflow | All-in-one platform for coaches and course creators"));
-  for (const path of ["/en/blog", "/he/blog", "/en/blog/how-to-price-an-online-course-in-2027", "/en/blog/all-in-one-vs-separate-tools-course-creators", "/he/blog/how-to-price-a-digital-course-2027", "/he/blog/one-system-or-separate-tools", "/en/compare/kajabi", "/en/alternatives/kajabi", "/en/alternatives/stan-store"]) {
+  for (const path of ["/en/blog", "/he/blog", "/en/blog/how-to-price-an-online-course-in-2027", "/en/blog/all-in-one-vs-separate-tools-course-creators", "/en/blog/teachable-alternatives-2027", "/he/blog/how-to-price-a-digital-course-2027", "/he/blog/one-system-or-separate-tools", "/he/blog/product-ladder-for-service-providers", "/en/compare/kajabi", "/en/alternatives/kajabi", "/en/alternatives/stan-store"]) {
     const response = await fetch(origin + path);
     assert.equal(response.status, 200, path);
     const html = await response.text();
@@ -89,8 +89,10 @@ try {
   assert.ok((await (await fetch(origin + "/he")).text()).includes('href="/he/blog"'));
   const llms = await (await fetch(origin + "/llms.txt")).text();
   assert.ok(llms.includes("/en/blog/how-to-price-an-online-course-in-2027"));
+  assert.ok(llms.includes("/en/blog/teachable-alternatives-2027"));
   assert.ok(llms.includes("/en/compare/kajabi"));
   assert.ok(llms.includes("/he/blog/how-to-price-a-digital-course-2027"));
+  assert.ok(llms.includes("/he/blog/product-ladder-for-service-providers"));
   const llmsEn = await (await fetch(origin + "/en/llms.txt")).text();
   assert.equal(llms, llmsEn);
   assert.match(llms, /all-in-one platform for coaches, course creators and service providers/);
