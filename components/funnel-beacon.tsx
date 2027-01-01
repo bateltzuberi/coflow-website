@@ -24,6 +24,20 @@ import { SITE } from "@/lib/site";
 
 const ENDPOINT = `${SITE.studioAppUrl}/api/funnel`;
 
+// A partner's link can lead to a page here (studio.coflow.social/ref/<name>
+// sends the visitor on with ?ref=<name>). The name is handed to the Studio's
+// sign-up on the Join link, which is what credits the partner. It is kept in
+// this variable only: it lasts while she moves between pages here, and nothing
+// is stored on her device (the Studio asks before it stores anything).
+const PARTNER_REF = /^[a-z0-9][a-z0-9_-]{1,38}[a-z0-9]$/;
+let partnerRef: string | null = null;
+
+/** The partner's name in an address, when it is one. */
+export function partnerRefFrom(search: string): string | null {
+  const ref = new URLSearchParams(search).get("ref")?.trim().toLowerCase() ?? "";
+  return PARTNER_REF.test(ref) ? ref : null;
+}
+
 function source(search: string, referrer: string): string {
   const utm = new URLSearchParams(search).get("utm_source")?.trim().toLowerCase();
   if (utm) return utm.slice(0, 80);
@@ -58,6 +72,7 @@ export function FunnelBeacon({ locale }: { locale: "he" | "en" }) {
     // Where she came from is decided on the first page of the visit and kept
     // for the rest of it, so a click through to /guides still counts as
     // Instagram. sessionStorage only; gone when the tab closes.
+    partnerRef = partnerRefFrom(window.location.search) ?? partnerRef;
     let src = source(window.location.search, document.referrer);
     let campaign = new URLSearchParams(window.location.search).get("utm_campaign");
     try {
@@ -107,6 +122,7 @@ export function FunnelBeacon({ locale }: { locale: "he" | "en" }) {
         if (!url.searchParams.has("utm_source")) url.searchParams.set("utm_source", src);
         if (campaign && !url.searchParams.has("utm_campaign")) url.searchParams.set("utm_campaign", campaign);
         url.searchParams.set("cf_v", visitId);
+        if (partnerRef && /^\/(join|signup)\b/.test(to)) url.searchParams.set("ref", partnerRef);
         a.href = url.toString();
       } catch {
         // Leave the link as it was.

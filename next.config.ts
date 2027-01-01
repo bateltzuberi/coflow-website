@@ -24,7 +24,9 @@ const nextConfig: NextConfig = {
         headers: [
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          // Only this site and Coflow's own admin and Studio may draw a page
+          // here inside a frame (the admin shows each marketing page as a card).
+          { key: "Content-Security-Policy", value: "frame-ancestors 'self' https://admin.coflow.social https://studio.coflow.social" },
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
         ],
       },
