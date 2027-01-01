@@ -44,7 +44,7 @@ The content is based on staging code and current marketing copy, including the c
 
 ## Technical changes
 
-Language-specific canonicals/hreflang; actual bilingual sitemap entries; Organisation/WebSite/SoftwareApplication/WebPage/FAQ/Breadcrumb JSON-LD describing visible facts. The false free-forever offer is removed; the application offer matches the site's monthly €24 price and invitation access. There are no fabricated ratings or unverified social identity links. FAQ markup does not imply eligibility for Google FAQ rich results.
+Language-specific canonicals/hreflang; actual bilingual sitemap entries; Organisation/WebSite/SoftwareApplication/WebPage/FAQ/Breadcrumb JSON-LD describing visible facts. The false free-forever offer is removed; the application offer shows the lowest monthly plan price (€36, Freelancer) with open sign-up; the price lives in `lib/seo.tsx` and must follow Studio's plan lineup. There are no fabricated ratings or unverified social identity links. FAQ markup does not imply eligibility for Google FAQ rich results.
 
 Search preview controls allow full text and large image snippets. Netlify preview/branch deployments are noindex and have a disallow-all robots policy and empty sitemap. Structured data safely escapes `<` to prevent an embedded closing script tag from breaking the document.
 
