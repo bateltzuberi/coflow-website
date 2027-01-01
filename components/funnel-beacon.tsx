@@ -29,6 +29,8 @@ const ENDPOINT = `${SITE.studioAppUrl}/api/funnel`;
 // sign-up on the Join link, which is what credits the partner. It is kept in
 // this variable only: it lasts while she moves between pages here, and nothing
 // is stored on her device (the Studio asks before it stores anything).
+// It is also sent with the visit's count, so the Studio's admin can show the
+// visits by partner: the name of a link, nothing about the visitor.
 const PARTNER_REF = /^[a-z0-9][a-z0-9_-]{1,38}[a-z0-9]$/;
 let partnerRef: string | null = null;
 
@@ -106,17 +108,17 @@ export function FunnelBeacon({ locale }: { locale: "he" | "en" }) {
       visitId = crypto.randomUUID();
     }
 
-    if (once("visit")) send({ step: "visit", path: window.location.pathname, source: src, campaign, locale, visitId });
+    if (once("visit")) send({ step: "visit", path: window.location.pathname, source: src, campaign, locale, visitId, ref: partnerRef });
 
     const path = window.location.pathname;
-    if (once(`page:${path}`)) send({ step: "page_view", path, source: src, campaign, locale, visitId });
+    if (once(`page:${path}`)) send({ step: "page_view", path, source: src, campaign, locale, visitId, ref: partnerRef });
 
     const onClick = (e: MouseEvent) => {
       const a = (e.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
       if (!a || !a.href.startsWith(`${SITE.studioAppUrl}/`)) return;
       const to = a.href.slice(SITE.studioAppUrl.length);
       if (!/^\/(join|signup|build|2027)\b/.test(to)) return;
-      if (/^\/(join|signup)\b/.test(to) && once("join_click")) send({ step: "join_click", path: window.location.pathname, source: src, campaign, locale, visitId });
+      if (/^\/(join|signup)\b/.test(to) && once("join_click")) send({ step: "join_click", path: window.location.pathname, source: src, campaign, locale, visitId, ref: partnerRef });
       try {
         const url = new URL(a.href);
         if (!url.searchParams.has("utm_source")) url.searchParams.set("utm_source", src);
